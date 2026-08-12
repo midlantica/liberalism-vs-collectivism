@@ -20,12 +20,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type EventCategory =
-  | 'tyranny'
-  | 'liberty'
-  | 'collectivist'
-  | 'war'
-  | 'idea'
-  | 'civilization'
+  'tyranny' | 'liberty' | 'collectivist' | 'war' | 'idea' | 'civilization'
 
 export interface TimelineEvent {
   id: string
@@ -221,7 +216,7 @@ export const events: TimelineEvent[] = [
     yearLabel: 'c. 335 BC',
     era: 'classical',
     track: 'world',
-    title: 'Aristotle\'s Politics',
+    title: "Aristotle's Politics",
     blurb:
       'The first systematic comparison of constitutions. Aristotle classifies governments by who rules and for whose benefit — and warns that every pure form decays. The syllabus for every founder since.',
     category: 'idea',
@@ -293,7 +288,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Christianity: Every Soul Equal Before God',
     blurb:
-      'A crucified carpenter\'s movement teaches that slave and emperor stand equal before God, and that Caesar\'s claim on you has limits. The idea of the individual — sacred, rights-bearing — is planted here.',
+      "A crucified carpenter's movement teaches that slave and emperor stand equal before God, and that Caesar's claim on you has limits. The idea of the individual — sacred, rights-bearing — is planted here.",
     category: 'idea',
     freedom: 25,
     magnitude: 3,
@@ -321,7 +316,7 @@ export const events: TimelineEvent[] = [
     yearLabel: '529',
     era: 'medieval',
     track: 'world',
-    title: 'Justinian\'s Code',
+    title: "Justinian's Code",
     blurb:
       'The Eastern Empire codifies a thousand years of Roman law. Buried inside: concepts of contracts, property, and legal personhood that Europe will rediscover centuries later and build upon.',
     category: 'idea',
@@ -337,7 +332,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Rise of Islam and the Caliphates',
     blurb:
-      'Within a century of the Hijra, a new faith rules from Spain to Persia. The caliphates preserve Greek learning and build brilliant cities — under theocratic monarchy, the era\'s standard equipment.',
+      "Within a century of the Hijra, a new faith rules from Spain to Persia. The caliphates preserve Greek learning and build brilliant cities — under theocratic monarchy, the era's standard equipment.",
     category: 'civilization',
     freedom: 8,
     magnitude: 2,
@@ -365,7 +360,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Althing of Iceland',
     blurb:
-      'Norse settlers with no king establish an annual assembly of free men to make law — arguably the world\'s oldest surviving parliament. A flicker of self-rule at the frozen edge of the world.',
+      "Norse settlers with no king establish an annual assembly of free men to make law — arguably the world's oldest surviving parliament. A flicker of self-rule at the frozen edge of the world.",
     category: 'liberty',
     freedom: 35,
     magnitude: 1,
@@ -379,7 +374,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Norman Conquest',
     blurb:
-      'William takes England and audits it down to the last pig (the Domesday Book — history\'s most thorough tax survey). Yet Norman kings must govern through law and custom. England\'s long argument with its kings begins.',
+      "William takes England and audits it down to the last pig (the Domesday Book — history's most thorough tax survey). Yet Norman kings must govern through law and custom. England's long argument with its kings begins.",
     category: 'tyranny',
     freedom: 12,
     magnitude: 2,
@@ -405,9 +400,9 @@ export const events: TimelineEvent[] = [
     yearLabel: '1265',
     era: 'medieval',
     track: 'world',
-    title: 'De Montfort\'s Parliament',
+    title: "De Montfort's Parliament",
     blurb:
-      'For the first time, commoners — knights and burgesses — are summoned to consent to the king\'s business. The Commons is born. Kings will spend the next four centuries regretting it.',
+      "For the first time, commoners — knights and burgesses — are summoned to consent to the king's business. The Commons is born. Kings will spend the next four centuries regretting it.",
     category: 'liberty',
     freedom: 32,
     magnitude: 2,
@@ -449,7 +444,7 @@ export const events: TimelineEvent[] = [
     yearLabel: 'c. 1440',
     era: 'earlymodern',
     track: 'world',
-    title: 'Gutenberg\'s Printing Press',
+    title: "Gutenberg's Printing Press",
     blurb:
       'Information escapes the control of church and crown. Within fifty years there are more books than in the previous thousand. Every revolution of thought that follows rides on this machine.',
     category: 'idea',
@@ -477,7 +472,7 @@ export const events: TimelineEvent[] = [
     yearLabel: '1513',
     era: 'earlymodern',
     track: 'world',
-    title: 'Machiavelli\'s The Prince',
+    title: "Machiavelli's The Prince",
     blurb:
       'Politics analysed as it is, not as it ought to be. Power has its own logic, and rulers will follow it. Reading him is the first step toward designing systems that assume rulers cannot be trusted.',
     category: 'idea',
@@ -491,7 +486,7 @@ export const events: TimelineEvent[] = [
     yearLabel: '1517',
     era: 'earlymodern',
     track: 'world',
-    title: 'Luther\'s 95 Theses — The Reformation',
+    title: "Luther's 95 Theses — The Reformation",
     blurb:
       'A monk with a hammer declares that conscience answers to God, not to the institution. Christendom splits; wars follow. But the precedent — the individual conscience defying authority — is priceless.',
     category: 'idea',
@@ -577,7 +572,7 @@ export const events: TimelineEvent[] = [
     yearLabel: '1651',
     era: 'enlightenment',
     track: 'world',
-    title: 'Hobbes\' Leviathan',
+    title: "Hobbes' Leviathan",
     blurb:
       'Government justified not by God but by contract: men trade obedience for order. Hobbes wanted an absolute sovereign — but he had let the genie out. If consent creates the state, consent can limit it.',
     category: 'idea',
@@ -593,7 +588,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Glorious Revolution',
     blurb:
-      'England fires another king — this time without a war — and hires a replacement on conditions. The message to every future monarch: you serve at Parliament\'s pleasure.',
+      "England fires another king — this time without a war — and hires a replacement on conditions. The message to every future monarch: you serve at Parliament's pleasure.",
     category: 'liberty',
     freedom: 52,
     magnitude: 3,
@@ -633,7 +628,7 @@ export const events: TimelineEvent[] = [
     yearLabel: '1762',
     era: 'enlightenment',
     track: 'world',
-    title: 'Rousseau\'s Social Contract',
+    title: "Rousseau's Social Contract",
     blurb:
       'Man is born free, yet everywhere in chains — stirring stuff. But note the machinery: individuals dissolved into a "general will" that may "force men to be free." The Jacobins will take this literally. So will others.',
     category: 'idea',
@@ -649,7 +644,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Adam Smith — The Wealth of Nations',
     blurb:
-      'Prosperity comes not from kings hoarding gold but from free people trading freely. Published the same year as the Declaration — liberty\'s political and economic arguments arrive together.',
+      "Prosperity comes not from kings hoarding gold but from free people trading freely. Published the same year as the Declaration — liberty's political and economic arguments arrive together.",
     category: 'idea',
     freedom: 65,
     magnitude: 3,
@@ -735,7 +730,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Britain Abolishes the Slave Trade, Then Slavery',
     blurb:
-      'The world\'s strongest navy turns from protecting the slave trade to hunting it, at ruinous cost and no profit. An institution as old as civilization is dismantled by the very liberal ideas its critics call hypocrisy.',
+      "The world's strongest navy turns from protecting the slave trade to hunting it, at ruinous cost and no profit. An institution as old as civilization is dismantled by the very liberal ideas its critics call hypocrisy.",
     category: 'liberty',
     freedom: 60,
     magnitude: 3,
@@ -777,7 +772,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'The Civil War & the 13th Amendment',
     blurb:
-      'Six hundred thousand dead to resolve the Founding\'s great contradiction. The 13th Amendment abolishes slavery; the 14th and 15th promise citizenship and the vote. The promissory note of 1776 is finally — partially — honoured.',
+      "Six hundred thousand dead to resolve the Founding's great contradiction. The 13th Amendment abolishes slavery; the 14th and 15th promise citizenship and the vote. The promissory note of 1776 is finally — partially — honoured.",
     category: 'liberty',
     freedom: 75,
     magnitude: 3,
@@ -805,7 +800,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Das Kapital',
     blurb:
-      'Marx gives his revolution the prestige of a science. History, he says, is on socialism\'s side — inevitable as gravity. Inevitability is a marvelous recruiting tool; it relieves believers of the burden of evidence.',
+      "Marx gives his revolution the prestige of a science. History, he says, is on socialism's side — inevitable as gravity. Inevitability is a marvelous recruiting tool; it relieves believers of the burden of evidence.",
     category: 'collectivist',
     freedom: 25,
     magnitude: 2,
@@ -833,7 +828,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Bismarck Invents the Welfare State',
     blurb:
-      'The first state pensions and social insurance — built not by a socialist but by an arch-monarchist, explicitly to make workers dependent on the state and steal the socialists\' thunder. The welfare state is born as a tool of state power. It never forgets its parentage.',
+      "The first state pensions and social insurance — built not by a socialist but by an arch-monarchist, explicitly to make workers dependent on the state and steal the socialists' thunder. The welfare state is born as a tool of state power. It never forgets its parentage.",
     category: 'collectivist',
     freedom: 35,
     magnitude: 2,
@@ -903,7 +898,7 @@ export const events: TimelineEvent[] = [
     yearLabel: '1922',
     era: 'modern',
     track: 'world',
-    title: 'Mussolini\'s March on Rome',
+    title: "Mussolini's March on Rome",
     blurb:
       'A former socialist editor invents Fascism: collectivism in national colours. "Everything within the State, nothing outside the State, nothing against the State" — his words. The quarrel with communism is a family feud over which collective gets your life.',
     category: 'collectivist',
@@ -919,7 +914,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'The New Deal',
     blurb:
-      'FDR answers the Depression with alphabet agencies, Social Security, the NLRB, and a Supreme Court bullied into blessing it all. Much of it is popular; all of it is permanent. The federal government\'s share of American life roughly doubles and never returns.',
+      "FDR answers the Depression with alphabet agencies, Social Security, the NLRB, and a Supreme Court bullied into blessing it all. Much of it is popular; all of it is permanent. The federal government's share of American life roughly doubles and never returns.",
     category: 'collectivist',
     freedom: 55,
     magnitude: 3,
@@ -933,7 +928,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Holodomor',
     blurb:
-      'Stalin collectivizes agriculture; Ukraine\'s harvest is confiscated at gunpoint. Roughly four million starve in Europe\'s breadbasket. Western intellectuals visiting on guided tours report that the future works.',
+      "Stalin collectivizes agriculture; Ukraine's harvest is confiscated at gunpoint. Roughly four million starve in Europe's breadbasket. Western intellectuals visiting on guided tours report that the future works.",
     category: 'collectivist',
     freedom: 2,
     magnitude: 3,
@@ -947,7 +942,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Hitler Takes Power',
     blurb:
-      'National Socialism: race replaces class as the sacred collective, but the machinery is familiar — one party, one leader, the individual as raw material for the state\'s great project. Within months: censorship, camps, and the Führerprinzip.',
+      "National Socialism: race replaces class as the sacred collective, but the machinery is familiar — one party, one leader, the individual as raw material for the state's great project. Within months: censorship, camps, and the Führerprinzip.",
     category: 'collectivist',
     freedom: 2,
     magnitude: 3,
@@ -959,7 +954,7 @@ export const events: TimelineEvent[] = [
     yearLabel: '1936–38',
     era: 'modern',
     track: 'world',
-    title: 'Stalin\'s Great Terror',
+    title: "Stalin's Great Terror",
     blurb:
       'The revolution eats its own: show trials, quotas for executions, a knock at the door at 3 a.m. Roughly 750,000 shot in two years. Terror is not the system malfunctioning; it is the system.',
     category: 'collectivist',
@@ -1057,9 +1052,9 @@ export const events: TimelineEvent[] = [
     yearLabel: '1964–1968',
     era: 'modern',
     track: 'america',
-    title: 'LBJ\'s Great Society',
+    title: "LBJ's Great Society",
     blurb:
-      'Medicare, Medicaid, the War on Poverty, HUD, federal education programs — the largest expansion of the state since the New Deal, sold as poverty\'s cure. Sixty years and over $25 trillion later, the poverty rate is roughly where it started; the programs, of course, are eternal.',
+      "Medicare, Medicaid, the War on Poverty, HUD, federal education programs — the largest expansion of the state since the New Deal, sold as poverty's cure. Sixty years and over $25 trillion later, the poverty rate is roughly where it started; the programs, of course, are eternal.",
     category: 'collectivist',
     freedom: 55,
     magnitude: 3,
@@ -1115,7 +1110,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Khmer Rouge — Year Zero',
     blurb:
-      'Paris-educated Marxists empty Cambodia\'s cities overnight to build agrarian communism from scratch. Roughly a quarter of the population is worked, starved, or beaten to death. Wearing glasses is evidence of bourgeois tendencies. The purest experiment, and the fastest to mass graves.',
+      "Paris-educated Marxists empty Cambodia's cities overnight to build agrarian communism from scratch. Roughly a quarter of the population is worked, starved, or beaten to death. Wearing glasses is evidence of bourgeois tendencies. The purest experiment, and the fastest to mass graves.",
     category: 'collectivist',
     freedom: 0,
     magnitude: 3,
@@ -1143,7 +1138,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Soviet Union Dissolves',
     blurb:
-      'The red flag comes down over the Kremlin. Total tally of communism\'s peacetime dead across the century: an estimated 100 million. The ideology, however, is not buried with them — it has already changed clothes.',
+      "The red flag comes down over the Kremlin. Total tally of communism's peacetime dead across the century: an estimated 100 million. The ideology, however, is not buried with them — it has already changed clothes.",
     category: 'liberty',
     freedom: 75,
     magnitude: 3,
@@ -1159,7 +1154,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: '"The End of History"',
     blurb:
-      'Fukuyama declares liberal democracy the final form of government; the argument is over. The West relaxes, stops teaching its own story, and assumes the inheritance maintains itself. Inheritances don\'t.',
+      "Fukuyama declares liberal democracy the final form of government; the argument is over. The West relaxes, stops teaching its own story, and assumes the inheritance maintains itself. Inheritances don't.",
     category: 'idea',
     freedom: 78,
     magnitude: 2,

@@ -1,47 +1,47 @@
 <script setup lang="ts">
-import type { TimelineEvent } from '~/data/events'
-import { freedomColor } from '~/utils/freedom'
+  import type { TimelineEvent } from '~/data/events'
+  import { freedomColor } from '~/utils/freedom'
 
-const props = defineProps<{
-  event: TimelineEvent
-  side: 'left' | 'right'
-  /** When set, the row belongs to a lane in a forked (dual-spine) era */
-  lane?: 'world' | 'america' | null
-  /** Dim this row because the reader is focusing the other lane */
-  dimmed?: boolean
-}>()
+  const props = defineProps<{
+    event: TimelineEvent
+    side: 'left' | 'right'
+    /** When set, the row belongs to a lane in a forked (dual-spine) era */
+    lane?: 'world' | 'america' | null
+    /** Dim this row because the reader is focusing the other lane */
+    dimmed?: boolean
+  }>()
 
-const dotColor = computed(() => freedomColor(props.event.freedom))
+  const dotColor = computed(() => freedomColor(props.event.freedom))
 
-const categoryLabel: Record<string, string> = {
-  tyranny: 'Concentrated Power',
-  liberty: 'Liberty Milestone',
-  collectivist: 'Collectivism',
-  war: 'War & Catastrophe',
-  idea: 'Idea',
-  civilization: 'Civilization',
-}
+  const categoryLabel: Record<string, string> = {
+    tyranny: 'Concentrated Power',
+    liberty: 'Liberty Milestone',
+    collectivist: 'Collectivism',
+    war: 'War & Catastrophe',
+    idea: 'Idea',
+    civilization: 'Civilization',
+  }
 
-const hasSplat = computed(
-  () => props.event.category === 'collectivist' && props.event.magnitude >= 2,
-)
-
-// Reveal-on-scroll handled as component state so re-renders (e.g. lane-focus
-// toggling) can never wipe the visibility class.
-const rootEl = ref<HTMLElement | null>(null)
-const revealed = ref(false)
-onMounted(() => {
-  const io = new IntersectionObserver(
-    (entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        revealed.value = true
-        io.disconnect()
-      }
-    },
-    { threshold: 0.15 },
+  const hasSplat = computed(
+    () => props.event.category === 'collectivist' && props.event.magnitude >= 2
   )
-  if (rootEl.value) io.observe(rootEl.value)
-})
+
+  // Reveal-on-scroll handled as component state so re-renders (e.g. lane-focus
+  // toggling) can never wipe the visibility class.
+  const rootEl = ref<HTMLElement | null>(null)
+  const revealed = ref(false)
+  onMounted(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          revealed.value = true
+          io.disconnect()
+        }
+      },
+      { threshold: 0.15 }
+    )
+    if (rootEl.value) io.observe(rootEl.value)
+  })
 </script>
 
 <template>
@@ -56,17 +56,28 @@ onMounted(() => {
     ]"
   >
     <!-- red blob splat for collectivist events -->
-    <span v-if="hasSplat" class="splat" :class="`m${event.magnitude}`" aria-hidden="true" />
+    <span
+      v-if="hasSplat"
+      class="splat"
+      :class="`m${event.magnitude}`"
+      aria-hidden="true"
+    />
     <!-- spine dot -->
     <div class="dot-wrap">
       <span
         class="dot"
         :class="{ 'dot-blob': event.category === 'collectivist' }"
-        :style="{ background: dotColor, boxShadow: `0 0 14px 2px ${freedomColor(event.freedom, 0.55)}` }"
+        :style="{
+          background: dotColor,
+          boxShadow: `0 0 14px 2px ${freedomColor(event.freedom, 0.55)}`,
+        }"
       />
     </div>
     <!-- connector -->
-    <div class="connector" :style="{ background: freedomColor(event.freedom, 0.45) }" />
+    <div
+      class="connector"
+      :style="{ background: freedomColor(event.freedom, 0.45) }"
+    />
     <!-- card -->
     <article class="card">
       <header class="card-head">
@@ -75,228 +86,251 @@ onMounted(() => {
           <div class="meta">
             <span class="year">{{ event.yearLabel }}</span>
             <span class="cat">{{ categoryLabel[event.category] }}</span>
-            <span v-if="event.track === 'america' && !lane" class="track-flag" title="American track">🇺🇸</span>
+            <span
+              v-if="event.track === 'america' && !lane"
+              class="track-flag"
+              title="American track"
+              >🇺🇸</span
+            >
           </div>
           <h3 class="title">{{ event.title }}</h3>
         </div>
       </header>
-      <img v-if="event.image" class="card-img" :src="event.image" :alt="event.title" loading="lazy" />
+      <img
+        v-if="event.image"
+        class="card-img"
+        :src="event.image"
+        :alt="event.title"
+        loading="lazy"
+      />
       <p class="blurb">{{ event.blurb }}</p>
     </article>
   </div>
 </template>
 
 <style scoped>
-.event-row {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  padding: clamp(1.4rem, 3vh, 2.6rem) 0;
-  transition: opacity 0.45s ease, filter 0.45s ease;
-}
-
-/* lane focus dimming */
-.event-row.dimmed {
-  opacity: 0.14;
-  filter: grayscale(0.9);
-}
-
-/* dual-lane positioning (desktop only; mobile falls back to section default) */
-@media (min-width: 761px) {
-  .lane-world {
-    --spine-x: 30%;
-    --card-cap: calc(30% - var(--connector-w, 3.2rem) - 0.75rem);
+  .event-row {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    padding: clamp(1.4rem, 3vh, 2.6rem) 0;
+    transition:
+      opacity 0.45s ease,
+      filter 0.45s ease;
   }
-  .lane-america {
-    --spine-x: 70%;
-    --card-cap: calc(30% - var(--connector-w, 3.2rem) - 0.75rem);
+
+  /* lane focus dimming */
+  .event-row.dimmed {
+    opacity: 0.14;
+    filter: grayscale(0.9);
   }
-}
 
-/* spine dot centred on the spine */
-.dot-wrap {
-  position: absolute;
-  left: var(--spine-x);
-  top: calc(clamp(1.4rem, 3vh, 2.6rem) + 1.1rem);
-  transform: translateX(-50%);
-  z-index: 2;
-}
-.dot {
-  display: block;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.55);
-}
-.dot-blob {
-  border-radius: 58% 42% 55% 45% / 45% 58% 42% 55%;
-  transform: scale(1.35);
-  border-color: rgba(255, 120, 120, 0.6);
-}
-
-/* red blob splat behind collectivist events */
-.splat {
-  position: absolute;
-  left: var(--spine-x);
-  top: calc(clamp(1.4rem, 3vh, 2.6rem) + 1.5rem);
-  width: 150px;
-  height: 120px;
-  transform: translate(-50%, -50%) rotate(-8deg);
-  background: radial-gradient(
-    closest-side,
-    rgba(190, 30, 30, 0.42),
-    rgba(150, 20, 20, 0.2) 48%,
-    transparent 76%
-  );
-  border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
-  filter: blur(7px);
-  pointer-events: none;
-  z-index: 0;
-}
-.splat.m3 {
-  width: 250px;
-  height: 210px;
-  transform: translate(-50%, -50%) rotate(11deg);
-  border-radius: 42% 58% 47% 53% / 58% 41% 59% 42%;
-}
-
-/* connector from spine to card */
-.connector {
-  position: absolute;
-  top: calc(clamp(1.4rem, 3vh, 2.6rem) + 1.5rem);
-  height: 1px;
-  width: var(--connector-w, 3.2rem);
-  z-index: 1;
-}
-.side-right .connector {
-  left: var(--spine-x);
-}
-.side-left .connector {
-  right: calc(100% - var(--spine-x));
-}
-
-.card {
-  width: min(
-    var(--card-w, 27rem),
-    var(--card-cap, calc(50% - var(--connector-w, 3.2rem) - 1rem))
-  );
-  background: rgba(0, 0, 0, 0.34);
-  border: 1px solid color-mix(in srgb, var(--era-accent) 22%, transparent);
-  border-radius: 10px;
-  padding: 1rem 1.15rem 1.05rem;
-  backdrop-filter: blur(2px);
-  position: relative;
-  z-index: 1;
-}
-.side-right .card {
-  margin-left: calc(var(--spine-x) + var(--connector-w, 3.2rem));
-}
-.side-left .card {
-  margin-left: auto;
-  margin-right: calc(100% - var(--spine-x) + var(--connector-w, 3.2rem));
-}
-
-.cat-collectivist .card {
-  border-color: rgba(190, 60, 60, 0.45);
-  background:
-    radial-gradient(ellipse 130% 90% at 15% 0%, rgba(150, 30, 30, 0.28), transparent 60%),
-    rgba(0, 0, 0, 0.36);
-}
-.cat-liberty .card {
-  border-color: rgba(80, 130, 220, 0.45);
-  background:
-    radial-gradient(ellipse 130% 90% at 15% 0%, rgba(40, 85, 180, 0.22), transparent 60%),
-    rgba(0, 0, 0, 0.36);
-}
-
-.card-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-.icon {
-  font-size: 1.7rem;
-  line-height: 1.2;
-  flex: none;
-  filter: saturate(0.85);
-}
-.meta {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
-.year {
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--era-accent);
-  text-transform: uppercase;
-}
-.cat {
-  font-family: var(--font-ui);
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--era-muted);
-}
-.track-flag {
-  font-size: 0.75rem;
-}
-.title {
-  margin: 0.15rem 0 0;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 650;
-  line-height: 1.25;
-  color: var(--era-text);
-}
-.card-img {
-  display: block;
-  width: 100%;
-  margin-top: 0.7rem;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-.blurb {
-  margin: 0.65rem 0 0;
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: color-mix(in srgb, var(--era-text) 82%, transparent);
-}
-
-/* reveal animation */
-.reveal {
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-.reveal.visible {
-  opacity: 1;
-  transform: none;
-}
-.reveal.visible.dimmed {
-  opacity: 0.14;
-}
-
-/* ── mobile: spine hugs the left, all cards to the right ── */
-@media (max-width: 760px) {
-  .card,
-  .side-left .card,
-  .side-right .card {
-    width: auto;
-    margin-left: calc(var(--spine-x) + 1.6rem);
-    margin-right: 0.25rem;
+  /* dual-lane positioning (desktop only; mobile falls back to section default) */
+  @media (min-width: 761px) {
+    .lane-world {
+      --spine-x: 30%;
+      --card-cap: calc(30% - var(--connector-w, 3.2rem) - 0.75rem);
+    }
+    .lane-america {
+      --spine-x: 70%;
+      --card-cap: calc(30% - var(--connector-w, 3.2rem) - 0.75rem);
+    }
   }
-  .side-left .connector,
+
+  /* spine dot centred on the spine */
+  .dot-wrap {
+    position: absolute;
+    left: var(--spine-x);
+    top: calc(clamp(1.4rem, 3vh, 2.6rem) + 1.1rem);
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+  .dot {
+    display: block;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+  }
+  .dot-blob {
+    border-radius: 58% 42% 55% 45% / 45% 58% 42% 55%;
+    transform: scale(1.35);
+    border-color: rgba(255, 120, 120, 0.6);
+  }
+
+  /* red blob splat behind collectivist events */
+  .splat {
+    position: absolute;
+    left: var(--spine-x);
+    top: calc(clamp(1.4rem, 3vh, 2.6rem) + 1.5rem);
+    width: 150px;
+    height: 120px;
+    transform: translate(-50%, -50%) rotate(-8deg);
+    background: radial-gradient(
+      closest-side,
+      rgba(190, 30, 30, 0.42),
+      rgba(150, 20, 20, 0.2) 48%,
+      transparent 76%
+    );
+    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+    filter: blur(7px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .splat.m3 {
+    width: 250px;
+    height: 210px;
+    transform: translate(-50%, -50%) rotate(11deg);
+    border-radius: 42% 58% 47% 53% / 58% 41% 59% 42%;
+  }
+
+  /* connector from spine to card */
+  .connector {
+    position: absolute;
+    top: calc(clamp(1.4rem, 3vh, 2.6rem) + 1.5rem);
+    height: 1px;
+    width: var(--connector-w, 3.2rem);
+    z-index: 1;
+  }
   .side-right .connector {
     left: var(--spine-x);
-    right: auto;
-    width: 1.6rem;
   }
-  .splat {
-    display: none;
+  .side-left .connector {
+    right: calc(100% - var(--spine-x));
   }
-}
+
+  .card {
+    width: min(
+      var(--card-w, 27rem),
+      var(--card-cap, calc(50% - var(--connector-w, 3.2rem) - 1rem))
+    );
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid color-mix(in srgb, var(--era-accent) 22%, transparent);
+    border-radius: 10px;
+    padding: 1rem 1.15rem 1.05rem;
+    backdrop-filter: blur(2px);
+    position: relative;
+    z-index: 1;
+  }
+  .side-right .card {
+    margin-left: calc(var(--spine-x) + var(--connector-w, 3.2rem));
+  }
+  .side-left .card {
+    margin-left: auto;
+    margin-right: calc(100% - var(--spine-x) + var(--connector-w, 3.2rem));
+  }
+
+  .cat-collectivist .card {
+    border-color: rgba(190, 60, 60, 0.45);
+    background:
+      radial-gradient(
+        ellipse 130% 90% at 15% 0%,
+        rgba(150, 30, 30, 0.28),
+        transparent 60%
+      ),
+      rgba(0, 0, 0, 0.36);
+  }
+  .cat-liberty .card {
+    border-color: rgba(80, 130, 220, 0.45);
+    background:
+      radial-gradient(
+        ellipse 130% 90% at 15% 0%,
+        rgba(40, 85, 180, 0.22),
+        transparent 60%
+      ),
+      rgba(0, 0, 0, 0.36);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .icon {
+    font-size: 1.7rem;
+    line-height: 1.2;
+    flex: none;
+    filter: saturate(0.85);
+  }
+  .meta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .year {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--era-accent);
+    text-transform: uppercase;
+  }
+  .cat {
+    font-family: var(--font-ui);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--era-muted);
+  }
+  .track-flag {
+    font-size: 0.75rem;
+  }
+  .title {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.25;
+    color: var(--era-text);
+  }
+  .card-img {
+    display: block;
+    width: 100%;
+    margin-top: 0.7rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .blurb {
+    margin: 0.65rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--era-text) 82%, transparent);
+  }
+
+  /* reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal.visible.dimmed {
+    opacity: 0.14;
+  }
+
+  /* ── mobile: spine hugs the left, all cards to the right ── */
+  @media (max-width: 760px) {
+    .card,
+    .side-left .card,
+    .side-right .card {
+      width: auto;
+      margin-left: calc(var(--spine-x) + 1.6rem);
+      margin-right: 0.25rem;
+    }
+    .side-left .connector,
+    .side-right .connector {
+      left: var(--spine-x);
+      right: auto;
+      width: 1.6rem;
+    }
+    .splat {
+      display: none;
+    }
+  }
 </style>

@@ -171,7 +171,7 @@ export const eras: Era[] = [
     end: 2026,
     forked: true,
     tagline:
-      'The Wall falls; history is declared over. It wasn\'t. The language changes — equality becomes equity, liberalism means its opposite — but the question is the one Sumer asked: how much of your life belongs to the state?',
+      "The Wall falls; history is declared over. It wasn't. The language changes — equality becomes equity, liberalism means its opposite — but the question is the one Sumer asked: how much of your life belongs to the state?",
     theme: {
       bg: 'linear-gradient(180deg, #1d1a26 0%, #26202f 40%, #2b2231 75%, #201b28 100%)',
       accent: '#c4a3d4',

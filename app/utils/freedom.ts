@@ -25,7 +25,9 @@ export function freedomColor(freedom: number, alpha = 1): string {
   const r = lerp(from[0]!, to[0]!, t)
   const g = lerp(from[1]!, to[1]!, t)
   const b = lerp(from[2]!, to[2]!, t)
-  return alpha >= 1 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${alpha})`
+  return alpha >= 1
+    ? `rgb(${r}, ${g}, ${b})`
+    : `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
 
 /** Build a vertical CSS gradient from a list of freedom values, evenly spaced. */
