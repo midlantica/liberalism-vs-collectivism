@@ -55,7 +55,11 @@ export interface Era {
   end: number
   /** Atmospheric line shown on the Era Gate */
   tagline: string
-  /** True once the timeline has forked into World + America lanes (1789+) */
+  /**
+   * Set true on an era to split it into two parallel roads, World and America
+   * (the layout still exists in EraSection). Currently no era uses it: the
+   * timeline runs as ONE road and American events simply carry a flag.
+   */
   forked?: boolean
   /** The ordinary person of the age. Forked eras carry two: the same man, two roads. */
   commonMan: CommonMan[]
@@ -151,7 +155,7 @@ export const eras: Era[] = [
       muted: '#a6a399',
       surface: 'linear-gradient(175deg, #4b4e56 0%, #3d4047 100%)',
       chip: '#26282d',
-      display: "'Uncial Antiqua', 'Palatino', Georgia, serif",
+      display: "'Almendra', 'Palatino', Georgia, serif",
       // coarse grain, the joints of big blocks, and a ghost of stained glass
       texture:
         "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .75 -.12'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E\"), repeating-linear-gradient(0deg, rgba(0,0,0,0.35) 0px, rgba(255,255,255,0.05) 3px, transparent 5px, transparent 210px), repeating-linear-gradient(90deg, rgba(0,0,0,0.28) 0px, transparent 3px, transparent 340px), repeating-linear-gradient(115deg, rgba(150,40,60,0.07) 0px, rgba(150,40,60,0.07) 3px, transparent 3px, transparent 80px), repeating-linear-gradient(65deg, rgba(50,90,180,0.07) 0px, rgba(50,90,180,0.07) 3px, transparent 3px, transparent 100px)",
@@ -226,7 +230,6 @@ export const eras: Era[] = [
     dates: '1789 – 1914',
     start: 1789,
     end: 1914,
-    forked: true,
     tagline:
       'Steam, steel, and unprecedented prosperity — and, in its shadow, a new idea: that the state should engineer society. One revolution builds a republic of laws. The other builds the guillotine.',
     commonMan: [
@@ -264,7 +267,6 @@ export const eras: Era[] = [
     dates: '1914 – 1991',
     start: 1914,
     end: 1991,
-    forked: true,
     tagline:
       'The century of the total state. Collectivism — national and international — kills over one hundred million people in peacetime. Meanwhile, in the free world, the state grows quietly, program by program.',
     commonMan: [
@@ -303,7 +305,6 @@ export const eras: Era[] = [
     dates: '1991 – Today',
     start: 1991,
     end: 2026,
-    forked: true,
     tagline:
       "The Wall falls; history is declared over. It wasn't. The language changes — equality becomes equity, liberalism means its opposite — but the question is the one Sumer asked: how much of your life belongs to the state?",
     commonMan: [

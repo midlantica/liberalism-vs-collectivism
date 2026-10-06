@@ -71,20 +71,6 @@ export const events: TimelineEvent[] = [
     icon: '𓂀',
   },
   {
-    id: 'harappa',
-    year: -2600,
-    yearLabel: 'c. 2600 BC',
-    era: 'ancient',
-    track: 'world',
-    title: 'The Indus Valley — Harappa & Mohenjo-daro',
-    blurb:
-      'Planned cities, standardized weights, sophisticated plumbing — and, curiously, no obvious palaces or god-king monuments. We still cannot read their script. A civilizational mystery.',
-    category: 'civilization',
-    freedom: 12,
-    magnitude: 2,
-    icon: '🐂',
-  },
-  {
     id: 'hammurabi',
     year: -1754,
     yearLabel: 'c. 1754 BC',
@@ -97,20 +83,6 @@ export const events: TimelineEvent[] = [
     freedom: 10,
     magnitude: 3,
     icon: '⚖️',
-  },
-  {
-    id: 'shang',
-    year: -1600,
-    yearLabel: 'c. 1600 BC',
-    era: 'ancient',
-    track: 'world',
-    title: 'Shang Dynasty China',
-    blurb:
-      'Bronze, oracle bones, and the Mandate of Heaven. Chinese civilization begins its long, brilliant history — under a pattern of centralized dynastic rule that will prove remarkably durable.',
-    category: 'civilization',
-    freedom: 5,
-    magnitude: 2,
-    icon: '🐉',
   },
   {
     id: 'bronze-collapse',
@@ -155,20 +127,6 @@ export const events: TimelineEvent[] = [
     freedom: 20,
     magnitude: 3,
     icon: '🦉',
-  },
-  {
-    id: 'cyrus',
-    year: -539,
-    yearLabel: '539 BC',
-    era: 'classical',
-    track: 'world',
-    title: 'Cyrus the Great, King of Kings',
-    blurb:
-      'Persia becomes the largest empire yet seen. Cyrus tolerates local religions and frees the Jews from Babylon — enlightened, by the standards of god-kings. Still a man who owns an empire.',
-    category: 'tyranny',
-    freedom: 10,
-    magnitude: 3,
-    icon: '👑',
   },
   {
     id: 'roman-republic',
@@ -241,20 +199,6 @@ export const events: TimelineEvent[] = [
     icon: '⚔️',
   },
   {
-    id: 'qin',
-    year: -221,
-    yearLabel: '221 BC',
-    era: 'classical',
-    track: 'world',
-    title: 'Qin Shi Huang Unifies China',
-    blurb:
-      'The First Emperor unifies China under Legalism: total state power, uniform everything, books burned, scholars buried. The most complete blueprint for the total state until the twentieth century.',
-    category: 'tyranny',
-    freedom: 2,
-    magnitude: 3,
-    icon: '🏯',
-  },
-  {
     id: 'rubicon',
     year: -49,
     yearLabel: '49 BC',
@@ -325,20 +269,6 @@ export const events: TimelineEvent[] = [
     freedom: 15,
     magnitude: 1,
     icon: '📖',
-  },
-  {
-    id: 'islam',
-    year: 622,
-    yearLabel: '622',
-    era: 'medieval',
-    track: 'world',
-    title: 'The Rise of Islam and the Caliphates',
-    blurb:
-      "Within a century of the Hijra, a new faith rules from Spain to Persia. The caliphates preserve Greek learning and build brilliant cities — under theocratic monarchy, the era's standard equipment.",
-    category: 'civilization',
-    freedom: 8,
-    magnitude: 2,
-    icon: '☪️',
   },
   {
     id: 'charlemagne',
@@ -1296,21 +1226,6 @@ export const events: TimelineEvent[] = [
       'Appian, Civil Wars 1.120. Share of Italy enslaved is a modern estimate and debated (roughly 15–35%).',
   },
   {
-    id: 'zanj',
-    year: 869,
-    yearLabel: '869–883',
-    era: 'medieval',
-    track: 'world',
-    title: 'The Zanj Rebellion',
-    blurb:
-      'For centuries Arab traders carry East Africans north across the Sahara and the Indian Ocean. In the salt marshes of southern Iraq, tens of thousands of them rise against the Abbasid Caliphate and hold out for fourteen years. The trade itself outlasts the caliphate by a thousand years.',
-    category: 'war',
-    freedom: 6,
-    magnitude: 2,
-    icon: '⛓️',
-    source: 'al-Tabari, History, vols. 36–37.',
-  },
-  {
     id: 'domesday',
     year: 1086,
     yearLabel: '1086',
@@ -1356,6 +1271,86 @@ export const events: TimelineEvent[] = [
     magnitude: 2,
     icon: '🔓',
     source: 'Emancipation Manifesto, 3 March 1861 (O.S. 19 February).',
+  },
+
+  // ══════════════ THE CRUSADES ══════════════
+  {
+    id: 'crusades',
+    year: 1095,
+    yearLabel: '1095–1099',
+    era: 'medieval',
+    track: 'world',
+    title: 'The First Crusade',
+    blurb:
+      'At Clermont, Pope Urban II calls the knights of Europe to retake Jerusalem; four years later they storm its walls. Whatever one makes of the cause, notice the machinery. A pope can raise armies across a continent, and kings must reckon with him. In the West, power has two heads — crown and altar — and neither ever quite swallows the other. In that gap, liberty will one day find room.',
+    category: 'war',
+    freedom: 12,
+    magnitude: 3,
+    icon: '✝️',
+    source: 'Council of Clermont, November 1095; Jerusalem taken 15 July 1099.',
+  },
+
+  // ══════════════ THE AMERICAN FRONTIER ══════════════
+  {
+    id: 'manifest-destiny',
+    year: 1845,
+    yearLabel: '1845',
+    era: 'industrial',
+    track: 'america',
+    title: 'Manifest Destiny',
+    blurb:
+      "A New York editor gives a name to what Americans are already doing: spreading across a continent, not as an emperor's army but family by family, wagon by wagon. No king grants the land and no lord waits at the end of the trail. For the common man of Europe it is something new under the sun — a place to go where nobody owns you.",
+    category: 'civilization',
+    freedom: 72,
+    magnitude: 3,
+    icon: '🌄',
+    source:
+      'John L. O\'Sullivan, "Annexation," Democratic Review, July–August 1845.',
+  },
+  {
+    id: 'gold-rush',
+    year: 1849,
+    yearLabel: '1848–1855',
+    era: 'industrial',
+    track: 'america',
+    title: 'The Gold Rush',
+    blurb:
+      "Gold at Sutter's Mill. Some three hundred thousand people — farmhands, clerks, sailors, immigrants from every monarchy on Earth — drop everything and go. No one assigns them a claim; they stake their own. Most never strike it rich. They build California anyway.",
+    category: 'civilization',
+    freedom: 74,
+    magnitude: 2,
+    icon: '⛏️',
+  },
+  {
+    id: 'go-west',
+    year: 1862,
+    yearLabel: '1862',
+    era: 'industrial',
+    track: 'america',
+    title: '"Go West, Young Man" — The Homestead Act',
+    blurb:
+      "One hundred and sixty acres to any citizen who will live on the land and farm it for five years. Over the next decades some 1.6 million families take the offer — a tenth of all the land in the United States, handed not to nobles or companies but to whoever would work it. The serf's dream, written into law.",
+    category: 'liberty',
+    freedom: 78,
+    magnitude: 2,
+    icon: '🌾',
+    source:
+      'Homestead Act, 20 May 1862. The phrase is attributed to Horace Greeley; the attribution is disputed.',
+  },
+  {
+    id: 'chief-joseph',
+    year: 1877.5,
+    yearLabel: '1830–1877',
+    era: 'industrial',
+    track: 'america',
+    title: 'The Price of the Frontier',
+    blurb:
+      'The land was not empty. From the Indian Removal Act and the Trail of Tears to the last free bands on the plains, the tribes are pushed off it — by treaty, by fraud, and by the army. In 1877 Chief Joseph leads the Nez Perce on a fighting retreat of more than a thousand miles and is stopped forty miles short of Canada. "From where the sun now stands, I will fight no more forever." The Republic\'s promise did not yet reach everyone inside its borders.',
+    category: 'war',
+    freedom: 40,
+    magnitude: 2,
+    icon: '🪶',
+    source: 'Indian Removal Act, 1830; surrender at Bear Paw, 5 October 1877.',
   },
 ]
 

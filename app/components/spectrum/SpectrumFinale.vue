@@ -91,10 +91,11 @@
     <div ref="storyEl" class="story">
       <header class="story-head">
         <p class="story-kicker">The finale</p>
-        <h2 class="story-title">The Spectrum</h2>
+        <h2 class="story-title">Dueling Spectrums</h2>
         <p class="story-lede">
-          You have been told politics runs from left to right. It does not.
-          Scroll, and watch the chart being built.
+          You have been told politics runs from left to right. There are two
+          spectrums, and they run across each other. We are not on the Left's
+          line at all — and we want our word back.
         </p>
       </header>
 

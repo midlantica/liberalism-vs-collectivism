@@ -35,12 +35,16 @@
     })),
     {
       id: 'spectrum',
-      label: 'The Spectrum',
+      label: 'Dueling Spectrums',
       targetId: 'spectrum',
       accent: '#e05252',
       bg: 'linear-gradient(135deg, #101426 0%, #3a1010 100%)',
     },
   ]
+
+  function toTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   function jumpTo(item: RailItem) {
     document
@@ -90,6 +94,16 @@
         {{ item.label }}
       </button>
     </div>
+    <Transition name="top-fade">
+      <button
+        v-if="activeEra && activeEra !== 'intro'"
+        class="to-top"
+        title="Back to the top"
+        @click="toTop"
+      >
+        <span aria-hidden="true">▲</span> Top
+      </button>
+    </Transition>
   </nav>
 </template>
 
@@ -133,7 +147,6 @@
     line-height: 1;
     letter-spacing: 0.09em;
     text-transform: uppercase;
-    white-space: nowrap;
     color: #e9e2d4;
     cursor: pointer;
     transition:
@@ -149,6 +162,35 @@
   .rail-box.active {
     background: color-mix(in srgb, var(--rail-accent) 38%, #2a0500);
     color: #fff;
+  }
+
+  /* back to the top — at the foot of the rail's own column */
+  .to-top {
+    flex: none;
+    width: 100%;
+    padding: 0.9rem 0.2rem 0.85rem;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.3);
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #cfc7b4;
+    cursor: pointer;
+    transition:
+      background 0.3s ease,
+      color 0.3s ease,
+      opacity 0.4s ease;
+  }
+  .to-top:hover {
+    background: color-mix(in srgb, var(--chrome-accent) 30%, #1b1413);
+    color: #fff;
+  }
+  .top-fade-enter-from,
+  .top-fade-leave-to {
+    opacity: 0;
   }
 
   /* ═════════ phone: a strip along the bottom, scrolling sideways ═════════ */
@@ -179,6 +221,21 @@
     .rail-box:last-child {
       border-bottom: none;
       border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .rail-box {
+      white-space: nowrap;
+    }
+    /* on a phone it floats in the corner, just above the strip */
+    .to-top {
+      position: fixed;
+      right: 0.7rem;
+      bottom: calc(var(--rail-h) + 0.7rem);
+      width: auto;
+      padding: 0.6rem 0.8rem 0.55rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      background: rgba(16, 14, 13, 0.9);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
     }
   }
 </style>

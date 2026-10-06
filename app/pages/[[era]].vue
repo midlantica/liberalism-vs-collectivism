@@ -175,47 +175,42 @@
     </EraRail>
 
     <!-- ═══════════════ INTRODUCTION (top of page — where you start) ═══════════════ -->
-    <header id="intro" class="hero" data-era="intro">
-      <p class="hero-kicker">
-        Introduction · {{ eventCount }} moments · 5,500 years
+    <header id="intro" class="plinth hero" data-era="intro">
+      <p class="plinth-kicker">
+        {{ eventCount }} moments · 5,500 years · one civilization
       </p>
-      <h1 class="hero-title">The Long Road to Freedom</h1>
-      <p class="hero-sub">— and the slow slide back —</p>
+      <h1 class="plinth-title">The West's Long Road to Freedom</h1>
+      <p class="plinth-sub">— and the slow slide back —</p>
 
-      <div class="hero-thesis">
+      <div class="plinth-text">
         <p>
           For nearly all of recorded history, the question "who rules?" had one
-          answer: someone else. Kings, pharaohs, emperors, and chiefs — power
-          concentrated, the individual owned. Liberty, where it appeared at all,
-          appeared as a flicker: Athens for a century, Rome for a few, a
-          merchant republic here, an island parliament there.
+          answer: someone else. Kings, pharaohs, emperors — power concentrated,
+          the individual owned. Liberty appeared only as a flicker: Athens for a
+          century, Rome for a few, an island parliament here, a merchant
+          republic there.
         </p>
         <p>
           Then, for one brief moment, an entire nation was founded on the
-          opposite answer:
-          <em>you rule yourself</em>. Government limited, rights unalienable,
-          power divided and chained. This site traces the whole road — how long
-          it took to get there, and how quickly, under new names and gentler
+          opposite answer: <em>you rule yourself</em>. Government limited,
+          rights unalienable, power divided and chained. This is how long it
+          took to get there — and how quickly, under new names and gentler
           slogans, the old answer has been creeping back.
+        </p>
+        <p class="plinth-aside">
+          A declaration first. This is the West's story, told from the West: the
+          line that runs from Athens and Rome through England to Philadelphia,
+          where limited government was worked out, lost, and fought for. Other
+          civilizations have their own roads and their own tellers. This is
+          ours.
         </p>
       </div>
 
-      <!-- the freedom axis legend -->
-      <div class="axis-legend">
-        <div class="axis-bar" />
-        <div class="axis-labels">
-          <span class="axis-left"
-            >TOTAL STATE<br /><small>tyranny · collectivism</small></span
-          >
-          <span class="axis-right"
-            >LIBERTY<br /><small>small govt · big individual</small></span
-          >
-        </div>
-        <p class="axis-note">
-          The timeline's spine is coloured by this axis. Watch its colour as you
-          travel through the centuries.
-        </p>
-      </div>
+      <FreedomAxis class="plinth-axis" />
+      <p class="plinth-note">
+        The timeline's spine is coloured by this axis. Watch it as you travel
+        through the centuries.
+      </p>
 
       <div class="scroll-hint">
         <span>Scroll — travel through 5,500 years</span>
@@ -235,21 +230,34 @@
 
     <TrackToggle v-model="trackFocus" :visible="inForkedEra" />
 
+    <!-- ═══════════════ THE RECKONING (what the total state cost) ═══════════════ -->
+    <TheReckoning />
+
     <!-- ═══════════════ THE SPECTRUM (animated finale) ═══════════════ -->
     <SpectrumFinale />
 
-    <!-- ═══════════════ CODA (bottom of page — the present day) ═══════════════ -->
-    <footer class="coda">
-      <div class="coda-inner reveal">
-        <h2>The Rarest Thing in History</h2>
+    <!-- ═══════════════ CODA — the page closes where it opened ═══════════════ -->
+    <footer class="plinth coda">
+      <p class="plinth-kicker">Full circle</p>
+      <h2 class="plinth-title">The Rarest Thing in History</h2>
+      <p class="plinth-sub">— and it is ours to keep, or to lose —</p>
+
+      <div class="plinth-text">
         <p>
-          Out of roughly 5,500 years of recorded civilization, government
-          limited by the consent of free individuals has existed for a handful
-          of generations, in a handful of places. It is not the default. It is
-          not self-sustaining. It is not guaranteed to your grandchildren.
+          Out of some 5,500 years of recorded civilization, government limited
+          by the consent of free individuals has existed for a handful of
+          generations, in a handful of places. It is not the default. It does
+          not sustain itself. It is not guaranteed to your grandchildren.
         </p>
-        <p class="coda-line">We must protect this inheritance.</p>
       </div>
+
+      <FreedomAxis class="plinth-axis" />
+      <p class="plinth-note">
+        The spine was red for five thousand years and blue for a moment. Which
+        way it turns next is not written anywhere. It is chosen.
+      </p>
+
+      <p class="coda-line">We must protect this inheritance.</p>
       <PictureCredits />
     </footer>
   </div>
@@ -265,129 +273,103 @@
     overflow-x: clip;
   }
 
-  /* ═══════════════ HERO / INTRODUCTION ═══════════════ */
-  .hero {
-    min-height: 100vh;
+  /* ═══════════════ THE PLINTH — introduction and coda share one look ═══════════════ */
+  .plinth {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     text-align: center;
-    padding: 2.5rem 1.5rem 3rem;
+    padding: 6rem 1.5rem 5rem;
     background:
       radial-gradient(
-        ellipse 90% 60% at 50% 0%,
-        rgba(60, 80, 130, 0.18),
+        ellipse 90% 60% at 100% 0%,
+        rgba(50, 90, 170, 0.22),
         transparent 65%
       ),
       radial-gradient(
-        ellipse 90% 55% at 50% 100%,
-        rgba(120, 30, 30, 0.16),
+        ellipse 90% 60% at 0% 0%,
+        rgba(140, 30, 30, 0.2),
         transparent 65%
       ),
       linear-gradient(180deg, #16141a 0%, #171412 100%);
   }
-  .hero-kicker {
+  .hero {
+    min-height: 100vh;
+    justify-content: center;
+  }
+  .plinth-kicker {
+    margin: 0 0 1.2rem;
     font-family: var(--font-ui);
-    font-size: 0.68rem;
+    font-size: 0.95rem;
     font-weight: 600;
     letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: #8d8778;
-    margin: 0 0 1rem;
+    color: #a39b8a;
   }
-  .hero-title {
+  .plinth-title {
     margin: 0;
+    max-width: 18em;
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+    font-size: clamp(2.3rem, 5.6vw, 4.2rem);
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.08;
     color: #ece5d3;
-    letter-spacing: 0.01em;
   }
-  .hero-sub {
-    margin: 0.35rem 0 0;
+  .plinth-sub {
+    margin: 0.6rem 0 0;
     font-family: var(--font-display);
     font-style: italic;
-    font-size: clamp(1.5rem, 3.2vw, 2.1rem);
-    font-weight: 400;
+    font-size: clamp(1.5rem, 3.4vw, 2.5rem);
     line-height: 1.15;
     color: #b09a8a;
-    letter-spacing: 0.01em;
   }
-  .hero-thesis {
-    max-width: 46rem;
-    margin: 1.8rem auto 0;
+  /* body copy: never more than about sixty characters to the line */
+  .plinth-text {
+    max-width: 26em;
+    margin: 2.6rem auto 0;
     text-align: left;
+    font-size: clamp(1.15rem, 1.7vw, 1.35rem);
   }
-  .hero-thesis p {
-    font-size: 0.95rem;
-    line-height: 1.65;
-    color: #c8c0ae;
-    margin: 0 0 0.9rem;
+  .plinth-text p {
+    margin: 0 0 1.1em;
+    line-height: 1.6;
+    color: #d3cbb9;
   }
-
-  /* freedom-axis legend */
-  .axis-legend {
-    width: min(30rem, 88vw);
-    margin: 1.4rem auto 0;
+  .plinth-text em {
+    color: #ece5d3;
   }
-  .axis-bar {
-    height: 10px;
-    border-radius: 5px;
-    background: linear-gradient(
-      to right,
-      #a32626 0%,
-      #7a2f7a 50%,
-      #2b6fd6 100%
-    );
-    box-shadow: 0 0 18px rgba(120, 70, 140, 0.35);
+  .plinth-aside {
+    padding-left: 1em;
+    border-left: 3px solid #e8d9a8;
+    font-size: 0.92em;
+    color: #b5ad9b !important;
   }
-  .axis-labels {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 0.55rem;
-    font-family: var(--font-ui);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
+  .plinth-axis {
+    margin-top: 3rem;
   }
-  .axis-left {
-    color: #c96a6a;
-    text-align: left;
-  }
-  .axis-right {
-    color: #7aa3e8;
-    text-align: right;
-  }
-  .axis-labels small {
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    color: #8d8778;
-    text-transform: lowercase;
-  }
-  .axis-note {
-    margin: 0.8rem 0 0;
-    font-size: 0.82rem;
+  .plinth-note {
+    max-width: 30em;
+    margin: 1.6rem auto 0;
+    font-size: clamp(1.02rem, 1.4vw, 1.15rem);
     font-style: italic;
-    color: #8d8778;
-    text-align: center;
+    line-height: 1.55;
+    color: #a39b8a;
   }
 
   .scroll-hint {
-    margin-top: 2.2rem;
+    margin-top: 3rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.2rem;
     font-family: var(--font-ui);
-    font-size: 0.7rem;
+    font-size: 0.9rem;
     letter-spacing: 0.26em;
     text-transform: uppercase;
-    color: #8d8778;
+    color: #a39b8a;
   }
   .chevron {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
     animation: bob 2s ease-in-out infinite;
   }
   @keyframes bob {
@@ -402,50 +384,14 @@
 
   /* ═══════════════ CODA ═══════════════ */
   .coda {
-    padding: 7rem 1.5rem 8rem;
-    text-align: center;
-    background:
-      radial-gradient(
-        ellipse 80% 60% at 50% 30%,
-        rgba(50, 80, 150, 0.14),
-        transparent 70%
-      ),
-      #14121a;
-  }
-  .coda-inner {
-    max-width: 40rem;
-    margin: 0 auto;
-  }
-  .coda h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
-    color: #e6dfcf;
-    margin: 0 0 1.4rem;
-  }
-  .coda p {
-    font-size: 1.02rem;
-    line-height: 1.8;
-    color: #beb6a4;
-    margin: 0 0 1.1rem;
+    padding-top: 8rem;
+    padding-bottom: 6rem;
   }
   .coda-line {
-    margin-top: 2rem !important;
+    margin: 3.2rem 0 0;
     font-family: var(--font-display);
-    font-size: 1.3rem;
+    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
     font-style: italic;
     color: #e8d9a8;
-  }
-
-  /* global reveal (coda uses it) */
-  .coda .reveal {
-    opacity: 0;
-    transform: translateY(26px);
-    transition:
-      opacity 0.9s ease,
-      transform 0.9s ease;
-  }
-  .coda .reveal.visible {
-    opacity: 1;
-    transform: none;
   }
 </style>

@@ -53,7 +53,7 @@
     font-family: 'Cinzel';
   }
   .era-face-2 {
-    font-family: 'Uncial Antiqua';
+    font-family: 'Almendra';
   }
   .era-face-3 {
     font-family: 'Cormorant Garamond';

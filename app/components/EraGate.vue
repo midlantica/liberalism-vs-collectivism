@@ -19,7 +19,6 @@
       aria-hidden="true"
     />
     <div class="gate-inner reveal">
-      <div class="gate-dates">{{ era.dates }}</div>
       <h2 class="gate-name">{{ era.name }}</h2>
       <div class="gate-rule" />
       <p class="gate-tagline">{{ era.tagline }}</p>
@@ -72,15 +71,6 @@
   .gate-tagline {
     max-width: 42rem;
     margin-inline: auto;
-  }
-  .gate-dates {
-    font-family: var(--font-ui);
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: var(--era-accent);
-    margin-bottom: 1.2rem;
   }
   .gate-name {
     margin: 0;

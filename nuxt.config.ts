@@ -7,7 +7,7 @@ export default defineNuxtConfig({
     families: [
       // era heading faces — one per material (see app/data/eras.ts)
       { name: 'Cinzel', provider: 'google', weights: [500, 700] },
-      { name: 'Uncial Antiqua', provider: 'google', weights: [400] },
+      { name: 'Almendra', provider: 'google', weights: [400, 700] },
       { name: 'Cormorant Garamond', provider: 'google', weights: [500, 700] },
       { name: 'IM Fell English', provider: 'google', weights: [400] },
       { name: 'Rokkitt', provider: 'google', weights: [500, 700] },
