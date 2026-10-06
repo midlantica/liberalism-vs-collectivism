@@ -13,6 +13,8 @@
    * finished chart — so a reader without scripts still gets the graphic.
    */
   const step = ref(steps.length - 1)
+  /** the reader may pin the whole chart instead of following the camera */
+  const whole = ref(false)
   const storyEl = ref<HTMLElement | null>(null)
   const stageEl = ref<HTMLElement | null>(null)
 
@@ -69,7 +71,7 @@
     <!-- ═════════ the pinned chart ═════════ -->
     <div ref="stageEl" class="stage-col">
       <div class="stage-box">
-        <SpectrumStage :step="step" />
+        <SpectrumStage :step="step" :whole="whole" />
       </div>
       <nav class="acts" aria-label="Acts of the Spectrum">
         <button
@@ -83,6 +85,19 @@
         >
           <b>{{ numerals[a] }}</b>
           <span>{{ name }}</span>
+        </button>
+
+        <button
+          class="view-toggle"
+          :aria-pressed="whole"
+          :title="
+            whole
+              ? 'Follow the story: zoom to the part being discussed'
+              : 'Hold the whole chart in view'
+          "
+          @click="whole = !whole"
+        >
+          {{ whole ? 'Follow the story' : 'Whole chart' }}
         </button>
       </nav>
     </div>
@@ -152,8 +167,28 @@
     gap: 0.7rem;
   }
   .stage-box {
+    position: relative;
     flex: 1;
     min-height: 0;
+  }
+  /* sits at the end of the acts row, under the chart */
+  .view-toggle {
+    margin-left: 0.8rem;
+    padding: 0.28rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: none;
+    color: #e9e2d4;
+    font-family: var(--font-ui);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .view-toggle:hover {
+    background: #e8d9a8;
+    color: #14120f;
   }
 
   .acts {
@@ -327,6 +362,14 @@
     }
     .act-chip span {
       display: none;
+    }
+    .view-toggle {
+      flex: none;
+      margin: 0;
+      border: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 0;
+      font-size: 0.6rem;
     }
     .act-chip.current {
       background: #e8d9a8;

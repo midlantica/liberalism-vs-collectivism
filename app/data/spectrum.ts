@@ -38,26 +38,50 @@ export interface Step {
 }
 
 export const acts = [
-  'One Crown',
-  'The Vertical Axis',
+  'The Line You Were Taught',
+  'The Other Axis',
   'The Other Revolution',
-  'Two Spectrums',
+  'Dueling Spectrums',
   'The Stolen Word',
   'The Slide — and the Climb',
 ]
 
 export const steps: Step[] = [
-  // ═══════════════════════════ I · ONE CROWN ═══════════════════════════
+  // ═════════════════ I · THE LINE YOU WERE TAUGHT ═════════════════
   {
-    id: 'crown',
+    id: 'taught',
     act: 0,
-    kicker: 'For five thousand years',
-    title: 'One crown.',
-    text: 'Pharaoh, emperor, king, tsar. Absolute rule was the system that had "stood the test of time": one crown, total power, and everyone else a subject. There was no spectrum. There was only this.',
-    cam: { x: 360, y: 860, w: 360, h: 301 },
+    kicker: 'What everyone knows',
+    title: 'Politics runs left to right.',
+    text: 'Communists at one end. Fascists at the other. Everybody else strung out in between, and the further you stand from the Left, the closer you must be to the Nazis. You have seen this line all your life. It is on every news channel and in every classroom.',
+    cam: { x: 0, y: 300, w: 1080, h: 470 },
+  },
+  {
+    id: 'ends',
+    act: 0,
+    kicker: 'Look at the two ends',
+    title: 'They are the same place.',
+    text: 'One party. One leader. Secret police, camps, a planned economy, and no part of your life the state does not claim. Mussolini, a socialist editor before he was a fascist, said it for both of them: "Everything within the state, nothing outside the state, nothing against the state." A line whose two ends meet is not measuring what it says it measures.',
+    cam: { x: 0, y: 300, w: 1080, h: 470 },
+  },
+  {
+    id: 'floor',
+    act: 0,
+    kicker: 'So put it where it belongs',
+    title: 'That line is the floor.',
+    text: 'Left to right, it only ever measured which kind of collective would own you: the international one — socialism, communism — or the national one — fascism, National Socialism. Every point on it is big government. Both ends are 100%. And it leaves a question hanging: where do the people go who want less of the state altogether?',
+    cam: { x: 0, y: 560, w: 1080, h: 601 },
   },
 
-  // ════════════════════════ II · THE VERTICAL AXIS ════════════════════════
+  // ════════════════════════ II · THE OTHER AXIS ════════════════════════
+  {
+    id: 'crown',
+    act: 1,
+    kicker: 'For five thousand years',
+    title: 'Everyone lived on the floor.',
+    text: 'Pharaoh, emperor, king, tsar. Before there were parties there was the crown: one man, total power, and everyone else a subject. Monarchy sits at the dead centre of the floor, and for nearly all of history there was nowhere else to stand.',
+    cam: { x: 330, y: 840, w: 420, h: 321 },
+  },
   {
     id: 'spark',
     act: 1,
@@ -69,10 +93,10 @@ export const steps: Step[] = [
   {
     id: 'axis',
     act: 1,
-    kicker: 'A new direction',
-    title: 'Straight up, out of Monarchy.',
-    text: "Not left. Not right. Up. Rights come before rulers, and the state exists only to protect them. At the top: 0% government, total liberty — the anarchists' country, where nobody actually lives. Just below it is where the Founders aimed.",
-    cam: { x: 280, y: 80, w: 520, h: 560 },
+    kicker: 'A second spectrum',
+    title: 'Straight up, across the first.',
+    text: "Not left. Not right. Up. It runs at right angles to the floor, because it measures something the floor cannot: how much of your life is your own. At the top, 0% government — the anarchists' country, where nobody actually lives. Just below it is where the Founders aimed.",
+    cam: { x: 240, y: 80, w: 600, h: 620 },
   },
   {
     id: 'republic',
@@ -97,7 +121,7 @@ export const steps: Step[] = [
     act: 2,
     kicker: '1789 · France',
     title: 'The revolution cannon fires.',
-    text: 'France follows America out of Monarchy. Liberté! Égalité! Fraternité! It soars — but it never built the restraints. It did not dissolve absolute power; it handed it from the crown to "the Nation, one and indivisible." Terror, then Napoleon. The ball falls back to earth and rolls off to the Left.',
+    text: 'France follows America out of Monarchy. Liberté! Égalité! Fraternité! It soars — but it never built the restraints. It did not dissolve absolute power; it handed it from the crown to "the Nation, one and indivisible." Terror, then Napoleon. The ball falls back to the floor and rolls off to the Left.',
     cam: { x: 0, y: 200, w: 640, h: 961 },
   },
   {
@@ -105,56 +129,16 @@ export const steps: Step[] = [
     act: 2,
     kicker: 'Égalité over Liberté',
     title: 'The base spreads.',
-    text: 'When equality of outcome is the aim, somebody has to do the equalizing. At the foot of the freedom axis the state spreads — wide, red, and heavy. Big government, small individual.',
-    cam: { x: 180, y: 800, w: 720, h: 361 },
-  },
-  {
-    id: 'trueleft',
-    act: 2,
-    kicker: 'A second spectrum appears',
-    title: 'The true Left.',
-    text: 'It does not run up toward liberty. It runs sideways, along the floor. One way lies the international collective: workers of the world, class against class, the state as the engine of history.',
-    cam: { x: 0, y: 800, w: 640, h: 361 },
-  },
-  {
-    id: 'trueright',
-    act: 2,
-    kicker: '…and its mirror',
-    title: 'The true Right.',
-    text: 'The other way lies the national collective: the same total state, wrapped in a flag instead of a class. Two wings of one big-government bird.',
-    cam: { x: 440, y: 800, w: 640, h: 361 },
-  },
-  {
-    id: 'leftcamp',
-    act: 2,
-    kicker: 'Internationalism',
-    title: 'Socialism. Communism.',
-    text: 'The Jacobins, the Soviets, Mao, the CCP. On the order of a hundred million dead in a single century — not in battle, but at the hands of their own governments. Its softer heirs keep the method and change the vocabulary.',
-    cam: { x: 0, y: 800, w: 380, h: 361 },
-  },
-  {
-    id: 'rightcamp',
-    act: 2,
-    kicker: 'Nationalism',
-    title: 'Fascism. National Socialism.',
-    text: 'Mussolini said it plainly: "Everything within the state, nothing outside the state, nothing against the state." That is not too much liberty. It is the opposite of liberty — and it sits right beside the communists, on the same floor.',
-    cam: { x: 700, y: 800, w: 380, h: 361 },
-  },
-  {
-    id: 'tyranny',
-    act: 2,
-    kicker: '100% GOVT',
-    title: 'Every horizontal road ends here.',
-    text: 'Totalitarianism. Dictatorship. Tyranny. Left or right, the destination is the same and so is the fire. The two camps hate each other the way rival heirs do. The only way out is up.',
-    cam: { x: 140, y: 900, w: 800, h: 261 },
+    text: 'When equality of outcome is the aim, somebody has to do the equalizing. Most of the West followed France, not America: votes and some guaranteed rights, but an all-powerful state handing them down. At the foot of the freedom axis the state spreads — wide, red, and heavy. On the order of a hundred million dead in one century lie along that floor.',
+    cam: { x: 140, y: 780, w: 800, h: 381 },
   },
 
-  // ═════════════════════════ IV · TWO SPECTRUMS ═════════════════════════
+  // ═════════════════════════ IV · DUELING SPECTRUMS ═════════════════════════
   {
     id: 'parties',
     act: 3,
     kicker: 'The actual US political spectrum',
-    title: 'It is vertical.',
+    title: 'It runs up the other axis.',
     text: 'American politics is an argument about altitude. The Founders and the libertarians near the top. Republicans and conservatives below them. The uniparty in the mixed middle. Democrats and progressives down where government is big and the individual is small.',
     cam: { x: 300, y: 230, w: 640, h: 720 },
   },
@@ -297,7 +281,7 @@ const SX = -515
 const SY = 5
 
 export const layers: Layer[] = [
-  L('fire', 'webp', 0, 759.32, 1080, 401.68, 'tyranny'),
+  L('fire', 'webp', 0, 759.32, 1080, 401.68, 'floor'),
   L('flareA', 'svg', 217.04, 892.39, 652.49, 77.69, 'flare', { fx: 'spread' }),
   L('flareB', 'svg', 371.46, 892.39, 314.47, 87.53, 'flare', { fx: 'spread' }),
   L('clouds', 'webp', 0, 0, 1080, 339.84, 'axis'),
@@ -334,48 +318,48 @@ export const layers: Layer[] = [
     fx: 'drop',
     alt: 'US Founders — the Betsy Ross and Gadsden flags',
   }),
-  L('arrowbar', 'svg', 120.05, 976.91, 838.89, 165.09, 'trueleft'),
-  L('fascist', 'png', 973.36, 1058, 82.14, 82.79, 'rightcamp', {
+  L('arrowbar', 'svg', 120.05, 976.91, 838.89, 165.09, 'floor'),
+  L('fascist', 'png', 973.36, 1058, 82.14, 82.79, 'floor', {
     fx: 'drop',
     alt: 'Fascism',
   }),
-  L('nazi', 'svg', 973.36, 965.43, 82.14, 82.79, 'rightcamp', {
+  L('nazi', 'svg', 973.36, 965.43, 82.14, 82.79, 'floor', {
     fx: 'drop',
     alt: 'National Socialism',
   }),
-  L('communist', 'svg', 20.28, 1067.97, 84.7, 80.21, 'leftcamp', {
+  L('communist', 'svg', 20.28, 1067.97, 84.7, 80.21, 'floor', {
     fx: 'drop',
     alt: 'Communism',
   }),
-  L('socialist', 'png', 20.28, 976.91, 84.7, 80.21, 'leftcamp', {
+  L('socialist', 'png', 20.28, 976.91, 84.7, 80.21, 'floor', {
     fx: 'drop',
     alt: 'Socialism',
   }),
-  L('tyranny', 'svg', 202.98, 1110.57, 686.41, 38.57, 'tyranny', {
+  L('tyranny', 'svg', 202.98, 1110.57, 686.41, 38.57, 'floor', {
     alt: 'Totalitarianism / Dictatorship / Tyranny',
   }),
-  L('govt100', 'svg', 411.59, 1041.28, 269.23, 66.36, 'tyranny', {
+  L('govt100', 'svg', 411.59, 1041.28, 269.23, 66.36, 'floor', {
     fx: 'drop',
     alt: '100% government',
   }),
-  L('trueleft', 'svg', 190.88, 958.28, 296, 70, 'trueleft', {
+  L('trueleft', 'svg', 190.88, 958.28, 296, 70, 'floor', {
     alt: 'True Left',
   }),
   L('crown', 'svg', 496.88, 958.28, 82.65, 76.71, 'crown', {
     alt: 'Monarchy',
   }),
-  L('trueright', 'svg', 589.53, 958.28, 312, 70, 'trueright', {
+  L('trueright', 'svg', 589.53, 958.28, 312, 70, 'floor', {
     alt: 'True Right',
   }),
-  L('internationalism', 'svg', 22.35, 928.83, 182.17, 20.88, 'leftcamp', {
+  L('internationalism', 'svg', 22.35, 928.83, 182.17, 20.88, 'floor', {
     alt: 'Internationalism',
   }),
-  L('nationalism', 'svg', 931.69, 928.83, 125.62, 20.88, 'rightcamp', {
+  L('nationalism', 'svg', 931.69, 928.83, 125.62, 20.88, 'floor', {
     alt: 'Nationalism',
   }),
-  L('mao', 'png', 92.99, 1086.65, 78.47, 52.41, 'leftcamp', { fx: 'drop' }),
-  L('ccp', 'png', 745.59, 1031.63, 84.52, 54.14, 'rightcamp', { fx: 'drop' }),
-  L('title', 'svg', 0, 0, 1080, 90.99, 'crown', { alt: 'Political Spectrum' }),
+  L('mao', 'png', 92.99, 1086.65, 78.47, 52.41, 'floor', { fx: 'drop' }),
+  L('ccp', 'png', 745.59, 1031.63, 84.52, 54.14, 'floor', { fx: 'drop' }),
+  L('title', 'svg', 0, 0, 1080, 90.99, 'taught', { alt: 'Political Spectrum' }),
   L('anarchists', 'svg', 0, 90.34, 1080, 75.97, 'axis', { alt: 'Anarchists' }),
   L('zerogovt', 'svg', 421.85, 102.82, 234.31, 78.89, 'axis', {
     fx: 'drop',
@@ -384,20 +368,20 @@ export const layers: Layer[] = [
   L('freedom', 'svg', 370.84, 190.38, 338.33, 38.34, 'axis', {
     alt: 'Freedom / Liberty',
   }),
-  L('farright', 'svg', 900.92, 820, 170, 86, 'rightcamp', {
+  L('farright', 'svg', 900.92, 820, 170, 86, 'floor', {
     alt: 'Far Right — not liberals! They hate liberals!',
   }),
-  L('farleft', 'svg', 23, 820, 170, 86, 'leftcamp', {
+  L('farleft', 'svg', 23, 820, 170, 86, 'floor', {
     alt: 'Far Left — not liberals! They hate liberals!',
   }),
-  L('woke', 'svg', 137.96, 1030.06, 95.33, 53.86, 'leftcamp', {
+  L('woke', 'svg', 137.96, 1030.06, 95.33, 53.86, 'floor', {
     alt: 'ESG, DEI, CRT, BLM',
   }),
-  L('german', 'svg', 1034.79, 956.1, 40.15, 29.35, 'rightcamp'),
-  L('italy', 'svg', 1034.79, 1051.46, 40.15, 28.95, 'rightcamp'),
-  L('france', 'svg', 10.4, 963.99, 42.06, 30.93, 'leftcamp'),
-  L('russia', 'svg', 7.99, 1059.38, 44.19, 32.31, 'leftcamp'),
-  L('eu', 'svg', 229.84, 885.58, 56.86, 56.86, 'leftcamp', { alt: 'EU' }),
+  L('german', 'svg', 1034.79, 956.1, 40.15, 29.35, 'floor'),
+  L('italy', 'svg', 1034.79, 1051.46, 40.15, 28.95, 'floor'),
+  L('france', 'svg', 10.4, 963.99, 42.06, 30.93, 'floor'),
+  L('russia', 'svg', 7.99, 1059.38, 44.19, 32.31, 'floor'),
+  L('eu', 'svg', 229.84, 885.58, 56.86, 56.86, 'floor', { alt: 'EU' }),
   L(
     'stamparrow',
     'svg',
@@ -455,3 +439,20 @@ export const BALL_PATH =
   'M538 990 C 520 700, 500 420, 452 330 C 420 300, 400 420, 372 880 ' +
   'C 350 760, 318 740, 296 884 C 280 820, 258 812, 240 888 ' +
   'C 180 890, 110 930, 31 979'
+
+// ── Act I: the left–right line the reader was taught, before it is dropped
+//    to the floor. Tags sit along it at these x positions (artboard px). ──
+export const TAUGHT_Y = 520
+export const taughtTags: Array<{
+  x: number
+  label: string
+  end?: boolean
+  orphan?: boolean
+}> = [
+  { x: 110, label: 'Communists', end: true },
+  { x: 285, label: 'Socialists' },
+  { x: 440, label: 'Democrats', orphan: true },
+  { x: 628, label: 'Republicans', orphan: true },
+  { x: 808, label: 'Conservatives', orphan: true },
+  { x: 980, label: 'Fascists', end: true },
+]

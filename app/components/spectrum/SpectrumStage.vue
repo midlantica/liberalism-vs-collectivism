@@ -1,6 +1,9 @@
 <script setup lang="ts">
   import {
     ARTBOARD,
+    FULL,
+    TAUGHT_Y,
+    taughtTags,
     BALL_PATH,
     CARD,
     FLAG,
@@ -23,7 +26,11 @@
    * Everything on the chart is a pure function of `step`, so scrolling back,
    * or landing in the middle of the story, always shows the right picture.
    */
-  const props = defineProps<{ step: number }>()
+  const props = defineProps<{
+    step: number
+    /** show the whole chart and hold the camera still */
+    whole?: boolean
+  }>()
 
   const viewEl = ref<HTMLElement | null>(null)
   const view = reactive({ w: 0, h: 0 })
@@ -47,7 +54,7 @@
 
   const camera = computed(() => {
     if (!view.w || !view.h) return null
-    const r = steps[props.step]!.cam
+    const r = props.whole ? FULL : steps[props.step]!.cam
     const s = Math.min(view.w / r.w, view.h / r.h, MAX_ZOOM)
     // centre the region — but where the scaled chart is larger than the box,
     // never slide far enough to show empty space beyond its edge
@@ -151,7 +158,6 @@
           `l-${l.id}`,
           {
             on: l.on,
-            half: l.id === 'arrowbar' && !on('trueright'),
             sober: l.id === 'founders' && at('slavery'),
           },
         ]"
@@ -161,6 +167,38 @@
         :aria-hidden="l.alt ? undefined : 'true'"
         draggable="false"
       />
+
+      <!-- ═════════ Act I: the line the reader was taught ═════════
+           It is drawn across the middle of the board, shown to end in the same
+           place at both ends, and then dropped to the floor — where the real
+           collectivist bar takes over from it. -->
+      <div
+        class="taught"
+        :class="{
+          on: !on('crown'),
+          ends: on('ends'),
+          dropped: on('floor'),
+        }"
+        :style="{ top: `${TAUGHT_Y}px` }"
+      >
+        <p class="taught-title">The spectrum you were taught</p>
+        <div class="taught-line">
+          <span class="taught-side side-l">LEFT</span>
+          <span class="taught-side side-r">RIGHT</span>
+        </div>
+        <span
+          v-for="t in taughtTags"
+          :key="t.label"
+          class="taught-tag"
+          :class="{ end: t.end, orphan: t.orphan }"
+          :style="{ left: `${t.x}px` }"
+        >
+          {{ t.label }}
+          <i v-if="t.end">total state</i>
+        </span>
+        <p class="taught-same">the same thing</p>
+        <p class="taught-ask">…so where do these people go?</p>
+      </div>
 
       <!-- ═════════ the Liberalism card: two artboards, cross-faded ═════════ -->
       <button
@@ -200,7 +238,7 @@
       <!-- ═════════ the French cannonball ═════════ -->
       <div
         class="ball"
-        :class="{ flown: on('france'), landed: on('leftcamp') }"
+        :class="{ flown: on('france'), landed: on('flare') }"
         :style="{ offsetPath: `path('${BALL_PATH}')` }"
         aria-hidden="true"
       />
@@ -332,16 +370,202 @@
     clip-path: inset(0 0 0 0);
   }
 
-  /* the collectivist bar drives out of the crown: left first, then right */
+  /* the collectivist bar opens out from the middle as the taught line lands */
   .l-arrowbar {
     opacity: 1;
     clip-path: inset(0 50% 0 50%);
-  }
-  .l-arrowbar.on.half {
-    clip-path: inset(0 50% 0 0);
+    transition-delay: 0.5s;
   }
   .l-arrowbar.on {
     clip-path: inset(0 0 0 0);
+  }
+  /* the red base's centre stub would poke out beside the foot of the axis */
+  .l-flareA,
+  .l-flareB {
+    clip-path: inset(34px 0 0 0);
+  }
+
+  /* ═════════ Act I: the line the reader was taught ═════════ */
+  .taught {
+    position: absolute;
+    left: 0;
+    width: 1080px;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
+    font-family: var(--font-ui);
+    transition:
+      opacity 0.7s ease,
+      transform 1.3s cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  .taught.on {
+    opacity: 1;
+  }
+  /* it falls to the floor, where the collectivist bar is drawn */
+  .taught.dropped {
+    transform: translateY(520px);
+  }
+  .taught-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -150px;
+    margin: 0;
+    text-align: center;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1d1d1d;
+    transition: opacity 0.5s ease;
+  }
+  .taught-line {
+    position: absolute;
+    left: 70px;
+    right: 70px;
+    top: -5px;
+    height: 10px;
+    border-radius: 5px;
+    background: linear-gradient(
+      90deg,
+      #c8281c,
+      #9a9a9a 35%,
+      #9a9a9a 65%,
+      #1c1c1c
+    );
+    transition:
+      background 0.8s ease,
+      opacity 0.6s ease 0.5s;
+  }
+  .taught-side {
+    position: absolute;
+    top: -72px;
+    font-size: 54px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    transition: opacity 0.5s ease;
+  }
+  .side-l {
+    left: 0;
+    color: #c8281c;
+  }
+  .side-r {
+    right: 0;
+    color: #1c1c1c;
+  }
+  .taught-tag {
+    position: absolute;
+    top: 22px;
+    transform: translateX(-50%);
+    padding: 4px 12px 3px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
+    color: #fff;
+    background: #555;
+    border-radius: 4px;
+    transition:
+      background 0.7s ease,
+      opacity 0.6s ease,
+      transform 1.3s cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  .taught-tag::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -22px;
+    width: 3px;
+    height: 22px;
+    margin-left: -1.5px;
+    background: inherit;
+  }
+  /* two rows, alternating, so the names can be large enough to read on a phone */
+  .taught-tag:nth-of-type(even) {
+    top: 84px;
+  }
+  .taught-tag:nth-of-type(even)::before {
+    top: -84px;
+    height: 84px;
+  }
+  .taught-tag i {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    font-style: normal;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #ffe500;
+    transition: max-height 0.6s ease;
+  }
+  .taught-same,
+  .taught-ask {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0;
+    text-align: center;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 36px;
+    color: #a31a12;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+  }
+  .taught-same {
+    top: 168px;
+  }
+  .taught-ask {
+    top: -112px;
+    color: #1d1d1d;
+  }
+
+  /* step two: the ends are shown for what they are */
+  .taught.ends .taught-tag.end {
+    background: #a31a12;
+  }
+  .taught.ends .taught-tag.end i {
+    max-height: 30px;
+  }
+  .taught.ends .taught-line {
+    background: linear-gradient(
+      90deg,
+      #a31a12,
+      #9a9a9a 35%,
+      #9a9a9a 65%,
+      #a31a12
+    );
+  }
+  .taught.ends .side-r {
+    color: #a31a12;
+  }
+  .taught.ends:not(.dropped) .taught-same {
+    opacity: 1;
+  }
+
+  /* step three: the line has landed. Its ends become the real camps, and the
+     people in the middle are left hanging where the line used to be. */
+  .taught.dropped .taught-title,
+  .taught.dropped .taught-side,
+  .taught.dropped .taught-line,
+  .taught.dropped .taught-tag:not(.orphan) {
+    opacity: 0;
+  }
+  .taught.dropped .taught-tag.orphan {
+    transform: translateX(-50%) translateY(-520px);
+    background: #2a5fd0;
+  }
+  .taught.dropped .taught-tag.orphan::before {
+    display: none;
+  }
+  .taught.dropped .taught-ask {
+    opacity: 1;
+    transform: translateY(-520px);
   }
 
   .l-fire {
