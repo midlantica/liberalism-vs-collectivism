@@ -38,6 +38,24 @@
     )
   )
 
+  /**
+   * Before the fork, wherever two neighbouring events lie centuries apart the
+   * road between them is marked as such (see TimeGap). `gapBefore[i]` is the
+   * number of years that pass before event i, or 0.
+   */
+  const GAP_MIN_YEARS = 200
+  const gapBefore = computed(() =>
+    displayEvents.value.map((ev, i, all) => {
+      const years = i === 0 ? 0 : ev.year - all[i - 1]!.year
+      return years >= GAP_MIN_YEARS ? Math.round(years) : 0
+    })
+  )
+
+  /** the ordinary person's standing in this age, for the sticky header */
+  const standing = computed(() =>
+    props.era.commonMan.map((m) => m.status).join(' · ')
+  )
+
   /** The Industrial era is where the single road forks into two (1789). */
   const isForkStart = computed(
     () => props.era.forked && props.era.id === 'industrial'
@@ -54,6 +72,12 @@
     '--era-accent': props.era.theme.accent,
     '--era-text': props.era.theme.text,
     '--era-muted': props.era.theme.muted,
+    // material — only set where the era defines it, so the fallbacks apply
+    '--era-surface': props.era.theme.surface,
+    '--era-chip': props.era.theme.chip,
+    '--era-display': props.era.theme.display,
+    '--era-chrome-accent':
+      props.era.theme.chromeAccent ?? props.era.theme.accent,
   }))
 </script>
 
@@ -67,7 +91,7 @@
     <div
       v-if="era.theme.texture"
       class="texture"
-      :style="{ backgroundImage: era.theme.texture }"
+      :style="{ background: era.theme.texture }"
     />
 
     <!-- sticky era header — pinned to the top of the viewport -->
@@ -75,6 +99,7 @@
       <span class="era-pill">
         <span class="es-name">{{ era.name }}</span>
         <span class="es-dates">{{ era.dates }}</span>
+        <span class="es-man">the common man: {{ standing }}</span>
       </span>
     </div>
 
@@ -102,14 +127,14 @@
             </linearGradient>
           </defs>
           <path
-            d="M500,0 C500,85 300,95 300,190"
+            d="M500,0 C500,95 455,95 455,190"
             fill="none"
             stroke="url(#fork-world)"
             stroke-width="5"
             vector-effect="non-scaling-stroke"
           />
           <path
-            d="M500,0 C500,85 700,95 700,190"
+            d="M500,0 C500,95 545,95 545,190"
             fill="none"
             stroke="url(#fork-america)"
             stroke-width="5"
@@ -149,12 +174,10 @@
     <!-- ═════════ SINGLE-SPINE ERAS (before the fork) ═════════ -->
     <div v-else class="era-body">
       <div class="spine" :style="{ background: spineGradient }" />
-      <EventCard
-        v-for="(ev, i) in displayEvents"
-        :key="ev.id"
-        :event="ev"
-        :side="i % 2 === 0 ? 'right' : 'left'"
-      />
+      <template v-for="(ev, i) in displayEvents" :key="ev.id">
+        <TimeGap v-if="gapBefore[i]" :years="gapBefore[i]!" :index="i" />
+        <EventCard :event="ev" :side="i % 2 === 0 ? 'right' : 'left'" />
+      </template>
     </div>
   </section>
 </template>
@@ -163,6 +186,8 @@
   .era-section {
     position: relative;
     --spine-x: 50%;
+    /* how far apart the World and America roads run after the fork */
+    --lane-gap: 9%;
   }
   .texture {
     position: absolute;
@@ -201,10 +226,11 @@
       transform 0.4s ease;
   }
   .es-name {
-    font-family: var(--font-display);
+    font-family: var(--era-display, var(--font-display));
     font-size: 1.875rem;
     font-weight: 700;
-    color: var(--era-text);
+    /* the header sits on the dark page frame, not on the era's own ground */
+    color: #ece5d3;
     letter-spacing: 0.03em;
   }
   .es-dates {
@@ -213,7 +239,16 @@
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--era-accent);
+    color: var(--era-chrome-accent);
+  }
+
+  .es-man {
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a39b8a;
   }
 
   .era-body {
@@ -236,10 +271,10 @@
 
   /* ── forked layout ── */
   .spine-world {
-    left: 30%;
+    left: calc(50% - var(--lane-gap) / 2);
   }
   .spine-america {
-    left: 70%;
+    left: calc(50% + var(--lane-gap) / 2);
   }
   .spine-mobile {
     display: none;
@@ -280,7 +315,9 @@
     top: 5.2rem;
     z-index: 5;
     display: flex;
-    justify-content: space-between;
+    /* centred as a pair, each label just outside its own road */
+    justify-content: center;
+    gap: calc(var(--lane-gap) + 1.8rem);
     pointer-events: none;
     padding: 0.1rem 0 0.6rem;
   }
@@ -290,23 +327,49 @@
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--era-muted);
-    background: rgba(0, 0, 0, 0.45);
+    color: #cfc7b4;
+    background: rgba(0, 0, 0, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 999px;
     padding: 0.3rem 0.85rem;
     backdrop-filter: blur(4px);
   }
-  .lh-world {
-    margin-left: calc(30% - 4.5rem);
+  /* equal widths, so the pair centres exactly on the gap between the roads */
+  .lane-head {
+    flex: none;
+    width: 8.4rem;
+    text-align: center;
   }
-  .lh-america {
-    margin-right: calc(30% - 4.5rem);
+
+  /* the header is one line: as the page narrows, the least essential part goes */
+  @media (max-width: 1250px) {
+    .es-man {
+      display: none;
+    }
   }
 
   @media (max-width: 760px) {
     .era-section {
       --spine-x: 1.4rem;
+    }
+    /* the header must fit a phone: one compact line, never wider than the page */
+    .era-pill {
+      gap: 0.6rem;
+      padding: 0.55rem 0.8rem;
+      overflow: hidden;
+    }
+    .es-name {
+      font-size: 1.05rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .es-dates {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      flex: none;
+    }
+    .es-man {
+      display: none;
     }
     .era-body {
       padding-bottom: 3rem;

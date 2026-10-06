@@ -14,10 +14,33 @@ export interface EraTheme {
   text: string
   /** Muted / secondary text colour */
   muted: string
-  /** Optional subtle texture overlay (CSS background-image value) */
+  /** Optional texture overlay (a full CSS `background` value: layers may carry their own position / size) */
   texture?: string
+  // ── material (optional — an era without these keeps the plain dark look) ──
+  /** What cards and plates are made of (CSS background) */
+  surface?: string
+  /** Ground for small labels that sit directly on the era background */
+  chip?: string
+  /** Heading typeface for this era */
+  display?: string
+  /** Accent as used on the dark page frame (rail, sticky header), where the
+   *  era's own accent may not read. Defaults to `accent`. */
+  chromeAccent?: string
   /** Optional hero image shown behind the Era Gate (path under /public) */
   heroImage?: string
+}
+
+export interface CommonMan {
+  /** which road, in a forked era */
+  lane?: 'world' | 'america'
+  /** one or two words: his standing — shown in the sticky header too */
+  status: string
+  /** who he is */
+  who: string
+  /** who owns his labour */
+  owner: string
+  /** Optional picture (path under /public) */
+  image?: string
 }
 
 export interface Era {
@@ -34,6 +57,8 @@ export interface Era {
   tagline: string
   /** True once the timeline has forked into World + America lanes (1789+) */
   forked?: boolean
+  /** The ordinary person of the age. Forked eras carry two: the same man, two roads. */
+  commonMan: CommonMan[]
   theme: EraTheme
 }
 
@@ -47,13 +72,28 @@ export const eras: Era[] = [
     end: -800,
     tagline:
       'The first cities rise from the river mud. With them rise the first kings, the first taxes — and the first slaves. Freedom is not yet an idea. It is not even a word.',
+    commonMan: [
+      {
+        status: 'Slave',
+        who: "A field hand or a hauler of stone. He works the land of a god-king he will never see, and is drafted to build that king's tomb.",
+        owner: 'Pharaoh and the temple',
+      },
+    ],
+    // SUN-BAKED SANDSTONE — light ground, dark incised lettering, lapis accent.
+    // The first era finished in its own material; the pattern for the rest.
     theme: {
-      bg: 'linear-gradient(180deg, #2b2416 0%, #3a2f1b 30%, #40331d 70%, #33291a 100%)',
-      accent: '#d9b968',
-      text: '#e8dcc0',
-      muted: '#a89a78',
+      // eased in from the dark introduction above, and out to the next era below
+      bg: 'linear-gradient(180deg, #171412 0, #b08a52 13rem, #c8a568 32rem, #c29d60 60%, #b28c54 calc(100% - 16rem), #d9d5cc 100%)',
+      accent: '#1c4a86',
+      chromeAccent: '#d9b968',
+      text: '#2a1b0b',
+      muted: '#614a2a',
+      surface: 'linear-gradient(175deg, #e6cf9e 0%, #d9bd85 100%)',
+      chip: '#e6cf9e',
+      display: "'Cinzel', 'Palatino', Georgia, serif",
+      // grain, then the joints between courses of cut stone
       texture:
-        'repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 1px, transparent 1px, transparent 90px), repeating-linear-gradient(90deg, rgba(0,0,0,0.10) 0px, rgba(0,0,0,0.10) 1px, transparent 1px, transparent 140px)',
+        "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .13 0 0 0 0 .04 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E\"), repeating-linear-gradient(0deg, rgba(70,40,10,0.22) 0px, rgba(255,240,200,0.18) 2px, transparent 3px, transparent 150px), repeating-linear-gradient(90deg, rgba(70,40,10,0.14) 0px, transparent 2px, transparent 260px)",
     },
   },
   {
@@ -65,13 +105,26 @@ export const eras: Era[] = [
     end: 476,
     tagline:
       'Bronze gives way to iron. In a few small city-states on the Aegean, men begin to ask a dangerous question: by what right does one man rule another?',
+    commonMan: [
+      {
+        status: 'Slave',
+        who: 'Captured in war or born in the household. In Athens he mines the silver; in Rome he rows, farms, and fights in the arena. The citizens debating liberty are a small minority above him.',
+        owner: 'His master',
+      },
+    ],
+    // WHITE MARBLE, with bronze fittings — light ground, veined.
     theme: {
-      bg: 'linear-gradient(180deg, #1f2420 0%, #2a3028 35%, #2e2c24 70%, #241f19 100%)',
-      accent: '#b8a26a',
-      text: '#ddd8c8',
-      muted: '#96917d',
+      bg: 'linear-gradient(180deg, #d9d5cc 0, #e4e1da 28%, #d8d4ca 70%, #cdc8bd calc(100% - 16rem), #3a3d44 100%)',
+      accent: '#7c541a',
+      chromeAccent: '#c9a45a',
+      text: '#22211e',
+      muted: '#5c5950',
+      surface: 'linear-gradient(170deg, #f6f4ef 0%, #e8e4db 100%)',
+      chip: '#f3f0ea',
+      display: "'Cinzel', 'Palatino', Georgia, serif",
+      // long grey veins, then the fluting of a column
       texture:
-        'repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 120px)',
+        "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009 .034' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .39 0 0 0 0 .42 1.1 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='640' height='640' filter='url(%23n)'/%3E%3C/svg%3E\"), repeating-linear-gradient(90deg, rgba(60,55,45,0.07) 0px, rgba(255,255,255,0.25) 3px, transparent 6px, transparent 190px)",
     },
   },
   {
@@ -83,13 +136,25 @@ export const eras: Era[] = [
     end: 1400,
     tagline:
       'Rome falls and the lights dim. Kings rule by the grace of God, serfs are bound to the soil — yet in charters, parliaments, and free cities, the first cracks appear in the wall of absolute power.',
+    commonMan: [
+      {
+        status: 'Serf',
+        who: "Bound to the soil he was born on. He may not leave, marry, or mill his own grain without his lord's leave, and owes days of labour every week.",
+        owner: 'His lord',
+      },
+    ],
+    // ROUGH-HEWN GREY STONE, lit like an illuminated page — dark ground, gold lettering.
     theme: {
-      bg: 'linear-gradient(180deg, #171a24 0%, #1d2230 40%, #201d2c 75%, #181520 100%)',
-      accent: '#8fa3c8',
-      text: '#d5d9e4',
-      muted: '#8a8fa3',
+      bg: 'linear-gradient(180deg, #3a3d44 0, #33363d 30%, #2f3138 70%, #2c2d34 calc(100% - 16rem), #5a1420 100%)',
+      accent: '#e0b04a',
+      text: '#e6e3da',
+      muted: '#a6a399',
+      surface: 'linear-gradient(175deg, #4b4e56 0%, #3d4047 100%)',
+      chip: '#26282d',
+      display: "'Uncial Antiqua', 'Palatino', Georgia, serif",
+      // coarse grain, the joints of big blocks, and a ghost of stained glass
       texture:
-        'repeating-linear-gradient(115deg, rgba(120,60,140,0.05) 0px, rgba(120,60,140,0.05) 3px, transparent 3px, transparent 80px), repeating-linear-gradient(65deg, rgba(60,90,160,0.05) 0px, rgba(60,90,160,0.05) 3px, transparent 3px, transparent 100px)',
+        "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .75 -.12'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E\"), repeating-linear-gradient(0deg, rgba(0,0,0,0.35) 0px, rgba(255,255,255,0.05) 3px, transparent 5px, transparent 210px), repeating-linear-gradient(90deg, rgba(0,0,0,0.28) 0px, transparent 3px, transparent 340px), repeating-linear-gradient(115deg, rgba(150,40,60,0.07) 0px, rgba(150,40,60,0.07) 3px, transparent 3px, transparent 80px), repeating-linear-gradient(65deg, rgba(50,90,180,0.07) 0px, rgba(50,90,180,0.07) 3px, transparent 3px, transparent 100px)",
     },
   },
   {
@@ -101,13 +166,26 @@ export const eras: Era[] = [
     end: 1650,
     tagline:
       'Print breaks the monopoly on knowledge. Conscience breaks the monopoly on faith. Merchants and republics grow rich while the Sun King builds the most absolute state Europe has ever seen.',
+    commonMan: [
+      {
+        status: 'Subject',
+        who: "A peasant with a king above his lord. If he lives on the wrong coast, a corsair's captive at the oar; on the wrong continent, cargo.",
+        owner: 'King, landlord — or corsair',
+      },
+    ],
+    // CRIMSON DAMASK SILK, gilt-edged — a woven figure and a sheen across it.
     theme: {
-      bg: 'linear-gradient(180deg, #262220 0%, #322c26 35%, #38302a 70%, #2a2521 100%)',
-      accent: '#d3b384',
-      text: '#e6ddd0',
-      muted: '#a3988a',
+      bg: 'linear-gradient(180deg, #5a1420 0, #6d1a29 26%, #5e1522 68%, #4d101b calc(100% - 16rem), #e9dfc6 100%)',
+      accent: '#e6c675',
+      text: '#f6e9d2',
+      muted: '#d3ae95',
+      surface:
+        'linear-gradient(165deg, rgba(38, 6, 12, 0.72) 0%, rgba(64, 12, 22, 0.72) 100%)',
+      chip: '#3a0b14',
+      display: "'Cormorant Garamond', 'Palatino', Georgia, serif",
+      // the sheen first, then the damask figure in two offset repeats
       texture:
-        'repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 70px)',
+        'linear-gradient(112deg, transparent 0%, rgba(255,210,190,0.10) 28%, transparent 46%, transparent 62%, rgba(255,210,190,0.07) 80%, transparent 100%), radial-gradient(ellipse 26px 44px at 50% 50%, rgba(255,170,150,0.09) 0 58%, transparent 61%) 0 0 / 96px 150px, radial-gradient(ellipse 12px 20px at 50% 50%, rgba(40,0,6,0.22) 0 58%, transparent 61%) 0 0 / 96px 150px, radial-gradient(ellipse 26px 44px at 50% 50%, rgba(255,170,150,0.09) 0 58%, transparent 61%) 48px 75px / 96px 150px, radial-gradient(ellipse 12px 20px at 50% 50%, rgba(40,0,6,0.22) 0 58%, transparent 61%) 48px 75px / 96px 150px',
     },
   },
   {
@@ -119,11 +197,26 @@ export const eras: Era[] = [
     end: 1789,
     tagline:
       'The sky brightens. Locke, Montesquieu, Smith. Rights come before rulers; power must be divided; markets can be free. For the first time in history, an entire nation is founded on these ideas.',
+    commonMan: [
+      {
+        status: 'Subject → Citizen',
+        who: 'A farmer or tradesman who can read, own land, and speak his mind — and is beginning to suspect he does not need a king. Not yet true of everyone. For the first time, true of someone.',
+        owner: 'Increasingly, himself',
+      },
+    ],
+    // PARCHMENT AND IRON-GALL INK — light ground, navy and sepia lettering.
     theme: {
-      bg: 'linear-gradient(180deg, #22262b 0%, #2c3239 35%, #333a42 70%, #272d34 100%)',
-      accent: '#e8d9a8',
-      text: '#e9e6dc',
-      muted: '#a2a49e',
+      bg: 'linear-gradient(180deg, #e9dfc6 0, #f0e7d0 28%, #eadfc4 70%, #dfd2b4 calc(100% - 16rem), #2a2622 100%)',
+      accent: '#1f3a6b',
+      chromeAccent: '#e8d9a8',
+      text: '#2a2316',
+      muted: '#6b5d43',
+      surface: 'linear-gradient(172deg, #f9f3e2 0%, #f0e6cd 100%)',
+      chip: '#f7f0dd',
+      display: "'IM Fell English', 'Palatino', Georgia, serif",
+      // paper grain, then the foxing of age
+      texture:
+        "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23n)'/%3E%3C/svg%3E\"), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .15 1 0 0 0 -.56'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23n)'/%3E%3C/svg%3E\")",
     },
   },
   {
@@ -136,13 +229,32 @@ export const eras: Era[] = [
     forked: true,
     tagline:
       'Steam, steel, and unprecedented prosperity — and, in its shadow, a new idea: that the state should engineer society. One revolution builds a republic of laws. The other builds the guillotine.',
+    commonMan: [
+      {
+        lane: 'world',
+        status: 'Freed serf',
+        who: "Emancipated on paper, a subject still. He trades the lord's field for the factory, the colony, or the conscript army.",
+        owner: 'Tsar, Kaiser, empire',
+      },
+      {
+        lane: 'america',
+        status: 'Free man',
+        who: 'A farmer on his own land, a wage worker, an immigrant just off the boat from one of those empires — and, after 1865, the slave made a citizen.',
+        owner: 'Himself',
+      },
+    ],
+    // BRASS, CAST IRON AND SOOT — riveted plate, dark ground, brass lettering.
     theme: {
-      bg: 'linear-gradient(180deg, #1e2022 0%, #26282b 40%, #2b2a2c 75%, #1f1e21 100%)',
-      accent: '#b9bec6',
-      text: '#dcdee2',
-      muted: '#8e9298',
+      bg: 'linear-gradient(180deg, #2a2622 0, #332a20 30%, #2b2520 70%, #25211e calc(100% - 16rem), #bdbab2 100%)',
+      accent: '#dba646',
+      text: '#ecdfc7',
+      muted: '#ab987a',
+      surface: 'linear-gradient(175deg, #3d332a 0%, #2c2620 100%)',
+      chip: '#1d1916',
+      display: "'Rokkitt', 'Rockwell', Georgia, serif",
+      // rivets at the corners of each plate, the seams between plates, soot
       texture:
-        'repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 40px)',
+        "radial-gradient(circle at 14px 14px, rgba(232,186,100,0.5) 0 2.5px, rgba(0,0,0,0.5) 3.5px, transparent 5px) 0 0 / 180px 180px, repeating-linear-gradient(0deg, rgba(0,0,0,0.4) 0px, rgba(255,220,160,0.06) 2px, transparent 4px, transparent 180px), repeating-linear-gradient(90deg, rgba(0,0,0,0.4) 0px, rgba(255,220,160,0.06) 2px, transparent 4px, transparent 180px), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 -.1'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E\")",
     },
   },
   {
@@ -155,11 +267,33 @@ export const eras: Era[] = [
     forked: true,
     tagline:
       'The century of the total state. Collectivism — national and international — kills over one hundred million people in peacetime. Meanwhile, in the free world, the state grows quietly, program by program.',
+    commonMan: [
+      {
+        lane: 'world',
+        status: 'Property of the Party',
+        who: "A collective farmer who may not leave his village; a prisoner in the Gulag; a soldier in someone's total war. The serf is back, with a red star on his cap.",
+        owner: 'The State',
+      },
+      {
+        lane: 'america',
+        status: 'Citizen',
+        who: 'He owns a house, a car, and a vote. No ordinary man in history has lived this well — and each decade a little more of his pay is spoken for before he sees it.',
+        owner: 'Himself — less the tax share',
+      },
+    ],
+    // NEWSPRINT AND POURED CONCRETE — grey ground, black ink, signal red.
     theme: {
-      bg: 'linear-gradient(180deg, #201b1e 0%, #2a1e22 40%, #2e1e23 75%, #221a1d 100%)',
-      accent: '#d98c8c',
-      text: '#e2d8d8',
-      muted: '#9d8b8b',
+      bg: 'linear-gradient(180deg, #bdbab2 0, #c7c4bc 28%, #bfbcb4 70%, #b3b0a8 calc(100% - 16rem), #0c0f18 100%)',
+      accent: '#b0120d',
+      chromeAccent: '#e0564e',
+      text: '#161616',
+      muted: '#55524c',
+      surface: 'linear-gradient(175deg, #edeae2 0%, #e2dfd6 100%)',
+      chip: '#eae7df',
+      display: "'Oswald', 'Arial Narrow', sans-serif",
+      // halftone dots, then the board-marks of shuttered concrete
+      texture:
+        "radial-gradient(circle at 50% 50%, rgba(0,0,0,0.13) 0 1px, transparent 1.4px) 0 0 / 6px 6px, repeating-linear-gradient(0deg, rgba(0,0,0,0.10) 0px, transparent 2px, transparent 120px), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 .4 -.05'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E\")",
     },
   },
   {
@@ -172,11 +306,32 @@ export const eras: Era[] = [
     forked: true,
     tagline:
       "The Wall falls; history is declared over. It wasn't. The language changes — equality becomes equity, liberalism means its opposite — but the question is the one Sumer asked: how much of your life belongs to the state?",
+    commonMan: [
+      {
+        lane: 'world',
+        status: 'It depends where',
+        who: 'Free and prosperous in Seoul, Warsaw or Tallinn. Watched, scored and silenced in Beijing or Pyongyang. The line between them is the one this timeline has been tracing.',
+        owner: 'Himself — or the Party',
+      },
+      {
+        lane: 'america',
+        status: 'Citizen?',
+        who: 'The most prosperous ordinary person who has ever lived, by a distance. Also the most taxed, regulated, licensed and monitored free man there has been.',
+        owner: 'The open question',
+      },
+    ],
+    // GLASS AND SCREEN-GLOW — near-black, a pixel grid, cyan and magenta light.
     theme: {
-      bg: 'linear-gradient(180deg, #1d1a26 0%, #26202f 40%, #2b2231 75%, #201b28 100%)',
-      accent: '#c4a3d4',
-      text: '#ded8e4',
-      muted: '#97909f',
+      bg: 'linear-gradient(180deg, #0c0f18 0, #101626 30%, #120f1f 70%, #0f0e14 calc(100% - 16rem), #100f0e 100%)',
+      accent: '#5fd4e6',
+      text: '#e6ecf5',
+      muted: '#8b96ab',
+      surface:
+        'linear-gradient(160deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 100%)',
+      chip: '#0e1320',
+      display: "'Barlow Semi Condensed', 'Helvetica Neue', Arial, sans-serif",
+      texture:
+        'radial-gradient(ellipse 60% 22% at 18% 12%, rgba(95,212,230,0.14), transparent 70%), radial-gradient(ellipse 55% 20% at 85% 55%, rgba(230,90,200,0.12), transparent 70%), repeating-linear-gradient(0deg, rgba(120,200,255,0.05) 0px, transparent 1px, transparent 44px), repeating-linear-gradient(90deg, rgba(120,200,255,0.05) 0px, transparent 1px, transparent 44px)',
     },
   },
 ]

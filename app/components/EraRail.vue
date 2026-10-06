@@ -14,8 +14,8 @@
 
   /**
    * The rail runs chronologically: Intro at the top, the Spectrum finale at
-   * the bottom. Each item is a rectangular "photo box" — it uses the era's
-   * hero image when one exists, otherwise its theme gradient.
+   * the bottom — a plain list of names between hairlines, the current one
+   * filled with its era's colour.
    */
   const railItems: RailItem[] = [
     {
@@ -29,7 +29,7 @@
       id: era.id,
       label: era.short,
       targetId: `era-${era.id}`,
-      accent: era.theme.accent,
+      accent: era.theme.chromeAccent ?? era.theme.accent,
       bg: era.theme.bg,
       heroImage: era.theme.heroImage,
     })),
@@ -42,208 +42,143 @@
     },
   ]
 
-  function scrollToId(targetId: string) {
-    const el = document.getElementById(targetId)
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-
   function jumpTo(item: RailItem) {
-    scrollToId(item.targetId)
+    document
+      .getElementById(item.targetId)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   /**
-   * On the Spectrum finale the whole history rail would only be noise — the
-   * reader has left the timeline behind. So every history step tucks itself up
-   * into a single "Back to History" button, which returns them to the last era
-   * of the timeline (the one sitting directly above the finale).
+   * On a phone the rail is a strip along the bottom that scrolls sideways, so
+   * the active era has to be brought into view by hand. Only the strip's own
+   * scrollLeft is touched — scrollIntoView would be free to move the page.
    */
-  const onSpectrum = computed(() => props.activeEra === 'spectrum')
-
-  /** the last era item — railItems ends with […, lastEra, spectrum] */
-  const historyTargetId = railItems[railItems.length - 2]!.targetId
-
-  function backToHistory() {
-    scrollToId(historyTargetId)
-  }
+  const stripEl = ref<HTMLElement | null>(null)
+  watch(
+    () => props.activeEra,
+    async () => {
+      await nextTick()
+      const strip = stripEl.value
+      const active = strip?.querySelector<HTMLElement>('.rail-box.active')
+      if (!strip || !active) return
+      if (strip.scrollWidth <= strip.clientWidth) return
+      strip.scrollTo({
+        left: active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2,
+        behavior: 'smooth',
+      })
+    }
+  )
 </script>
 
 <template>
-  <nav
-    class="era-rail"
-    :class="{ tucked: onSpectrum }"
-    aria-label="Era navigation"
-  >
-    <!-- ── the Spectrum finale: everything tucked into one way back ── -->
-    <button
-      v-if="onSpectrum"
-      class="back-to-history"
-      title="Back to the history timeline"
-      @click="backToHistory"
-    >
-      <img class="bth-art" src="/back-to-history.svg" alt="Back to History" />
-    </button>
-
-    <!-- ── everywhere else: the full chronological rail ── -->
-    <template v-else>
+  <!-- The rail owns its own column (--rail-w) or, on a phone, its own strip
+       (--rail-h). The page reserves that space, so nothing runs under it. -->
+  <nav class="era-rail" aria-label="Era navigation">
+    <div class="rail-head">
+      <slot />
+    </div>
+    <div ref="stripEl" class="rail-list">
       <button
         v-for="item in railItems"
         :key="item.id"
         class="rail-box"
         :class="{ active: activeEra === item.id }"
-        :style="{
-          '--rail-accent': item.accent,
-          background: item.heroImage ? undefined : item.bg,
-          backgroundImage: item.heroImage
-            ? `url(${item.heroImage})`
-            : undefined,
-        }"
+        :aria-current="activeEra === item.id ? 'true' : undefined"
+        :style="{ '--rail-accent': item.accent }"
         @click="jumpTo(item)"
       >
-        <span class="rail-shade" aria-hidden="true" />
-        <span class="rail-label">{{ item.label }}</span>
+        {{ item.label }}
       </button>
-    </template>
+    </div>
   </nav>
 </template>
 
 <style scoped>
   .era-rail {
     position: fixed;
-    right: 1.1rem;
-    top: 50%;
-    transform: translateY(-50%);
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--rail-w);
     z-index: 50;
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    /* the frame carries the colour of the age being read (see app.vue) */
+    background: color-mix(in srgb, var(--chrome-accent) 9%, #1b1413);
+    box-shadow: -6px 0 22px rgba(0, 0, 0, 0.45);
   }
+  .rail-list {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .rail-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* a name between two hairlines — nothing else */
   .rail-box {
-    position: relative;
-    width: 8.2rem;
-    height: 2.35rem;
-    padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 6px;
-    background-size: cover;
-    background-position: center;
+    flex: none;
+    width: 100%;
+    padding: 0.82rem 0.2rem 0.74rem;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    background: none;
+    font-family: 'Stint Ultra Condensed', var(--font-ui);
+    font-size: 1rem;
+    line-height: 1;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #e9e2d4;
     cursor: pointer;
-    overflow: hidden;
-    opacity: 0.62;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
     transition:
-      opacity 0.25s ease,
-      transform 0.25s ease,
-      border-color 0.25s ease,
-      box-shadow 0.25s ease;
+      background 0.4s ease,
+      color 0.3s ease;
+  }
+  .rail-box:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   }
   .rail-box:hover {
-    opacity: 1;
-    transform: translateX(-3px);
+    background: rgba(255, 255, 255, 0.06);
   }
   .rail-box.active {
-    opacity: 1;
-    transform: translateX(-6px) scale(1.04);
-    border-color: var(--rail-accent);
-    box-shadow:
-      0 3px 14px rgba(0, 0, 0, 0.6),
-      0 0 10px color-mix(in srgb, var(--rail-accent) 45%, transparent);
+    background: color-mix(in srgb, var(--rail-accent) 38%, #2a0500);
+    color: #fff;
   }
 
-  /* darkening layer so the name always reads over any photo */
-  .rail-shade {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.28),
-      rgba(0, 0, 0, 0.5)
-    );
-    pointer-events: none;
-  }
-
-  .rail-label {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-ui);
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #e6e0d3;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-    transition: color 0.25s ease;
-    padding: 0 0.4rem;
-    text-align: center;
-    line-height: 1.15;
-  }
-  .rail-box.active .rail-label {
-    color: var(--rail-accent);
-  }
-
-  /* ═════════ tucked state — the Spectrum's "Back to History" ═════════ */
-  .era-rail.tucked {
-    /* set into the top-right corner, alongside the beat head: it is a way
-     out, not a map */
-    top: 0;
-    right: 0;
-    transform: none;
-  }
-  /* The button IS the Figma export — /back-to-history.svg, 66×71, the arrow
-   and the two lines of type drawn white on nothing. So the button supplies
-   only the black ground it is meant to be read on, and the artwork sits in
-   the middle of it; nothing is rebuilt in CSS. */
-  .back-to-history {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 5.75rem;
-    padding: 0.65rem 0.5rem;
-    border: none;
-    border-radius: 0 0 0 4px;
-    background: #000;
-    cursor: pointer;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
-    transition:
-      background 0.25s ease,
-      box-shadow 0.25s ease;
-  }
-  .back-to-history:hover {
-    background: #14121a;
-    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.75);
-  }
-  .bth-art {
-    display: block;
-    width: 3.6rem;
-    height: auto;
-    transition: transform 0.25s ease;
-  }
-  .back-to-history:hover .bth-art {
-    transform: translateY(-2px);
-  }
-
+  /* ═════════ phone: a strip along the bottom, scrolling sideways ═════════ */
   @media (max-width: 900px) {
     .era-rail {
-      right: 0.5rem;
-      gap: 0.3rem;
+      top: auto;
+      left: 0;
+      width: auto;
+      height: var(--rail-h);
+      flex-direction: row;
+      align-items: stretch;
+      box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.45);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .rail-list {
+      flex-direction: row;
+      justify-content: flex-start;
+      overflow-x: auto;
+      overflow-y: hidden;
     }
     .rail-box {
-      width: 4.6rem;
-      height: 1.7rem;
-      border-radius: 4px;
+      width: auto;
+      padding: 0 0.95rem;
+      border-top: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.95rem;
     }
-    .rail-label {
-      font-size: 0.48rem;
-      letter-spacing: 0.1em;
-    }
-    .back-to-history {
-      width: 4.3rem;
-      padding: 0.45rem 0.35rem;
-    }
-    .bth-art {
-      width: 2.6rem;
+    .rail-box:last-child {
+      border-bottom: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
     }
   }
 </style>

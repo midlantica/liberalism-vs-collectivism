@@ -1,15 +1,21 @@
 <script setup lang="ts">
   import type { Era } from '~/data/eras'
 
-  defineProps<{ era: Era }>()
+  import { images } from '~/data/images'
+
+  const props = defineProps<{ era: Era }>()
+
+  const hero = computed(
+    () => props.era.theme.heroImage ?? images[`hero-${props.era.id}`]?.src
+  )
 </script>
 
 <template>
   <div class="era-gate">
     <div
-      v-if="era.theme.heroImage"
+      v-if="hero"
       class="gate-hero"
-      :style="{ backgroundImage: `url(${era.theme.heroImage})` }"
+      :style="{ backgroundImage: `url(${hero})` }"
       aria-hidden="true"
     />
     <div class="gate-inner reveal">
@@ -17,6 +23,7 @@
       <h2 class="gate-name">{{ era.name }}</h2>
       <div class="gate-rule" />
       <p class="gate-tagline">{{ era.tagline }}</p>
+      <CommonMan :men="era.commonMan" :era-id="era.id" />
     </div>
   </div>
 </template>
@@ -37,7 +44,8 @@
     inset: 0;
     background-size: cover;
     background-position: center;
-    opacity: 0.28;
+    opacity: 0.42;
+    filter: sepia(0.2) saturate(0.85);
     -webkit-mask-image: linear-gradient(
       180deg,
       transparent 0%,
@@ -59,7 +67,11 @@
     z-index: 1;
   }
   .gate-inner {
+    max-width: 46rem;
+  }
+  .gate-tagline {
     max-width: 42rem;
+    margin-inline: auto;
   }
   .gate-dates {
     font-family: var(--font-ui);
@@ -72,7 +84,7 @@
   }
   .gate-name {
     margin: 0;
-    font-family: var(--font-display);
+    font-family: var(--era-display, var(--font-display));
     font-size: clamp(2.04rem, 5.1vw, 3.57rem);
     font-weight: 700;
     line-height: 1.08;

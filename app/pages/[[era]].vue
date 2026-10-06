@@ -76,6 +76,22 @@
     }
   }
 
+  /** The page frame takes its colour from the era being read. */
+  const chromeAccent = computed(() => {
+    if (activeEra.value === 'spectrum') return '#e05252'
+    const era = eras.find((e) => e.id === activeEra.value)
+    return era ? (era.theme.chromeAccent ?? era.theme.accent) : '#e8d9a8'
+  })
+  watch(
+    chromeAccent,
+    (c) => {
+      if (import.meta.client) {
+        document.documentElement.style.setProperty('--chrome-accent', c)
+      }
+    },
+    { immediate: true }
+  )
+
   /** Keep the URL in sync with whichever section is on screen. */
   watch(activeEra, (id) => {
     if (!id) return
@@ -154,7 +170,9 @@
 
 <template>
   <div class="site">
-    <EraRail :active-era="activeEra" />
+    <EraRail :active-era="activeEra">
+      <YearOdometer v-show="activeEra !== 'spectrum'" />
+    </EraRail>
 
     <!-- ═══════════════ INTRODUCTION (top of page — where you start) ═══════════════ -->
     <header id="intro" class="hero" data-era="intro">
@@ -232,11 +250,21 @@
         </p>
         <p class="coda-line">We must protect this inheritance.</p>
       </div>
+      <PictureCredits />
     </footer>
   </div>
 </template>
 
 <style scoped>
+  /* the page keeps clear of the rail's column / strip (see app.vue) */
+  .site {
+    padding-right: var(--rail-w);
+    padding-bottom: var(--rail-h);
+    /* nothing may widen the page — a phone zooms the whole site out if it does.
+     (clip, not hidden: hidden would break every sticky element inside.) */
+    overflow-x: clip;
+  }
+
   /* ═══════════════ HERO / INTRODUCTION ═══════════════ */
   .hero {
     min-height: 100vh;

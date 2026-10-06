@@ -36,6 +36,8 @@ export interface TimelineEvent {
   icon: string
   /** Optional image (path under /public, e.g. '/images/events/lincoln.jpg') */
   image?: string
+  /** Optional citation, shown small under the blurb — use it for any number */
+  source?: string
 }
 
 export const events: TimelineEvent[] = [
@@ -1243,6 +1245,117 @@ export const events: TimelineEvent[] = [
     freedom: 48,
     magnitude: 3,
     icon: '⏳',
+  },
+
+  // ══════════════ THE COMMON MAN — slavery and serfdom, the constant ══════════════
+  // (kept together here; the timeline sorts by year, so order in this file is free)
+  {
+    id: 'ur-nammu',
+    year: -2100,
+    yearLabel: 'c. 2100 BC',
+    era: 'ancient',
+    track: 'world',
+    title: 'The Oldest Law Code Already Has Slaves In It',
+    blurb:
+      "The Code of Ur-Nammu is the earliest set of laws to survive anywhere. It does not introduce slavery. It assumes it — setting the reward for returning a runaway and the fine for injuring another man's slave. Before history can be read, people are already property.",
+    category: 'tyranny',
+    freedom: 4,
+    magnitude: 2,
+    icon: '⛓️',
+    source: 'Code of Ur-Nammu, Sumer, c. 2100–2050 BC.',
+  },
+  {
+    id: 'helots',
+    year: -700,
+    yearLabel: 'c. 700 BC',
+    era: 'classical',
+    track: 'world',
+    title: 'Sparta and the Helots',
+    blurb:
+      'Sparta conquers its neighbours in Messenia and turns an entire people into helots — serfs owned by the state, bound to the land, far outnumbering the citizens they feed. Each year Sparta formally declares war on them, so that killing one is no crime. The "free" Greek city rests on this.',
+    category: 'tyranny',
+    freedom: 6,
+    magnitude: 2,
+    icon: '🛡️',
+    source: 'Herodotus, Histories 9.28; Plutarch, Life of Lycurgus 28.',
+  },
+  {
+    id: 'spartacus',
+    year: -73,
+    yearLabel: '73–71 BC',
+    era: 'classical',
+    track: 'world',
+    title: 'Spartacus',
+    blurb:
+      'A gladiator leads tens of thousands of escaped slaves against Rome and beats legion after legion for two years. When the revolt is finally crushed, some six thousand survivors are crucified along the Appian Way, from Capua to Rome. By this time perhaps a third of Italy is enslaved.',
+    category: 'war',
+    freedom: 8,
+    magnitude: 2,
+    icon: '⚔️',
+    source:
+      'Appian, Civil Wars 1.120. Share of Italy enslaved is a modern estimate and debated (roughly 15–35%).',
+  },
+  {
+    id: 'zanj',
+    year: 869,
+    yearLabel: '869–883',
+    era: 'medieval',
+    track: 'world',
+    title: 'The Zanj Rebellion',
+    blurb:
+      'For centuries Arab traders carry East Africans north across the Sahara and the Indian Ocean. In the salt marshes of southern Iraq, tens of thousands of them rise against the Abbasid Caliphate and hold out for fourteen years. The trade itself outlasts the caliphate by a thousand years.',
+    category: 'war',
+    freedom: 6,
+    magnitude: 2,
+    icon: '⛓️',
+    source: 'al-Tabari, History, vols. 36–37.',
+  },
+  {
+    id: 'domesday',
+    year: 1086,
+    yearLabel: '1086',
+    era: 'medieval',
+    track: 'world',
+    title: 'Domesday: A Kingdom Counted',
+    blurb:
+      "William the Conqueror has every manor in England surveyed, to know exactly what he owns. The book records about one person in ten as a slave outright. Most of the rest are villeins and cottars: not sold at market, but bound to a lord's land and owing him their labour. The free are a minority.",
+    category: 'tyranny',
+    freedom: 12,
+    magnitude: 2,
+    icon: '📜',
+    source:
+      'Domesday Book, 1086 (roughly 10% servi; 70%+ villeins, bordars and cottars).',
+  },
+  {
+    id: 'barbary',
+    year: 1530,
+    yearLabel: 'c. 1530–1780',
+    era: 'earlymodern',
+    track: 'world',
+    title: 'The Barbary Corsairs',
+    blurb:
+      "From Algiers, Tunis and Tripoli, corsairs raid the coasts of Italy, Spain, France, England, Ireland — even Iceland — carrying off whole villages. The men are chained to the oars of galleys; the rest are sold in the markets of North Africa. Slavery has never been one people's burden or one people's crime. It was everyone's, everywhere.",
+    category: 'tyranny',
+    freedom: 10,
+    magnitude: 2,
+    icon: '🚣',
+    source:
+      'Robert C. Davis, Christian Slaves, Muslim Masters (2003), estimates 1–1.25 million Europeans enslaved; other historians put the figure lower.',
+  },
+  {
+    id: 'serfs-freed',
+    year: 1861.1,
+    yearLabel: '1861',
+    era: 'industrial',
+    track: 'world',
+    title: 'Russia Frees Its Serfs',
+    blurb:
+      'Tsar Alexander II emancipates some 23 million privately held serfs — people who until this year could be bought, sold, flogged and mortgaged along with the land. It comes the same year America goes to war over its own bondage. The oldest institution on Earth is dying inside a single lifetime.',
+    category: 'liberty',
+    freedom: 30,
+    magnitude: 2,
+    icon: '🔓',
+    source: 'Emancipation Manifesto, 3 March 1861 (O.S. 19 February).',
   },
 ]
 

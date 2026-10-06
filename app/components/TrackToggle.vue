@@ -40,8 +40,9 @@
 <style scoped>
   .track-toggle {
     position: fixed;
-    bottom: 1.4rem;
-    left: 50%;
+    /* centred on the content column, and clear of the rail's bottom strip */
+    bottom: calc(1.4rem + var(--rail-h));
+    left: calc((100% - var(--rail-w)) / 2);
     transform: translateX(-50%);
     z-index: 40;
     display: flex;

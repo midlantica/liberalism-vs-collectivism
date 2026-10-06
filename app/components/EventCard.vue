@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import type { TimelineEvent } from '~/data/events'
   import { freedomColor } from '~/utils/freedom'
+  import { images } from '~/data/images'
 
   const props = defineProps<{
     event: TimelineEvent
@@ -10,6 +11,25 @@
     /** Dim this row because the reader is focusing the other lane */
     dimmed?: boolean
   }>()
+
+  /**
+   * The event's picture. Before the fork there is open ground on the far side
+   * of the road from every card, and the picture hangs there as a framed
+   * plate. After the fork, and on a phone, it sits inside the card instead.
+   */
+  const picture = computed(() => {
+    const known = images[props.event.id]
+    const src = props.event.image ?? known?.src
+    if (!src) return null
+    return {
+      src,
+      w: known?.w,
+      h: known?.h,
+      credit: known
+        ? `${known.title} — ${known.artist} (${known.license})`
+        : '',
+    }
+  })
 
   const dotColor = computed(() => freedomColor(props.event.freedom))
 
@@ -47,12 +67,13 @@
 <template>
   <div
     ref="rootEl"
+    :data-year="event.year"
     class="event-row reveal"
     :class="[
       `side-${side}`,
       `cat-${event.category}`,
       lane ? `lane-${lane}` : '',
-      { dimmed, visible: revealed },
+      { dimmed, visible: revealed, 'has-plate': picture && !lane },
     ]"
   >
     <!-- red blob splat for collectivist events -->
@@ -78,6 +99,17 @@
       class="connector"
       :style="{ background: freedomColor(event.freedom, 0.45) }"
     />
+    <!-- the picture, across the road from the card -->
+    <figure v-if="picture && !lane" class="plate">
+      <img
+        :src="picture.src"
+        :width="picture.w"
+        :height="picture.h"
+        :alt="event.title"
+        :title="picture.credit"
+        loading="lazy"
+      />
+    </figure>
     <!-- card -->
     <article class="card">
       <header class="card-head">
@@ -97,13 +129,17 @@
         </div>
       </header>
       <img
-        v-if="event.image"
+        v-if="picture"
         class="card-img"
-        :src="event.image"
+        :src="picture.src"
+        :width="picture.w"
+        :height="picture.h"
         :alt="event.title"
+        :title="picture.credit"
         loading="lazy"
       />
       <p class="blurb">{{ event.blurb }}</p>
+      <p v-if="event.source" class="source">{{ event.source }}</p>
     </article>
   </div>
 </template>
@@ -127,13 +163,19 @@
 
   /* dual-lane positioning (desktop only; mobile falls back to section default) */
   @media (min-width: 761px) {
+    /* the two roads run side by side down the middle (--lane-gap apart, set
+     on the section); each one's cards hang off its outer side */
     .lane-world {
-      --spine-x: 30%;
-      --card-cap: calc(30% - var(--connector-w, 3.2rem) - 0.75rem);
+      --spine-x: calc(50% - var(--lane-gap) / 2);
+      --card-cap: calc(
+        50% - var(--lane-gap) / 2 - var(--connector-w, 3.2rem) - 0.75rem
+      );
     }
     .lane-america {
-      --spine-x: 70%;
-      --card-cap: calc(30% - var(--connector-w, 3.2rem) - 0.75rem);
+      --spine-x: calc(50% + var(--lane-gap) / 2);
+      --card-cap: calc(
+        50% - var(--lane-gap) / 2 - var(--connector-w, 3.2rem) - 0.75rem
+      );
     }
   }
 
@@ -204,7 +246,7 @@
       var(--card-w, 27rem),
       var(--card-cap, calc(50% - var(--connector-w, 3.2rem) - 1rem))
     );
-    background: rgba(0, 0, 0, 0.34);
+    background: var(--era-surface, rgba(0, 0, 0, 0.34));
     border: 1px solid color-mix(in srgb, var(--era-accent) 22%, transparent);
     border-radius: 10px;
     padding: 1rem 1.15rem 1.05rem;
@@ -228,7 +270,7 @@
         rgba(150, 30, 30, 0.28),
         transparent 60%
       ),
-      rgba(0, 0, 0, 0.36);
+      var(--era-surface, rgba(0, 0, 0, 0.36));
   }
   .cat-liberty .card {
     border-color: rgba(80, 130, 220, 0.45);
@@ -238,7 +280,7 @@
         rgba(40, 85, 180, 0.22),
         transparent 60%
       ),
-      rgba(0, 0, 0, 0.36);
+      var(--era-surface, rgba(0, 0, 0, 0.36));
   }
 
   .card-head {
@@ -278,7 +320,7 @@
   }
   .title {
     margin: 0.15rem 0 0;
-    font-family: var(--font-display);
+    font-family: var(--era-display, var(--font-display));
     font-size: 1rem;
     font-weight: 650;
     line-height: 1.25;
@@ -287,15 +329,80 @@
   .card-img {
     display: block;
     width: 100%;
+    height: auto;
+    max-height: 15rem;
+    object-fit: cover;
+    object-position: center 25%;
     margin-top: 0.7rem;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    border: 1px solid color-mix(in srgb, var(--era-accent) 30%, transparent);
+    /* a common tone, so pictures from forty centuries sit together */
+    filter: sepia(0.16) saturate(0.9);
+  }
+
+  /* ── the plate: a framed picture on the open side of the road ── */
+  .plate {
+    position: absolute;
+    top: clamp(1.4rem, 3vh, 2.6rem);
+    margin: 0;
+    width: min(23rem, calc(50% - var(--connector-w, 3.2rem) - 1.5rem));
+    display: flex;
+    z-index: 1;
+  }
+  .side-right .plate {
+    right: calc(100% - var(--spine-x) + var(--connector-w, 3.2rem));
+    justify-content: flex-end;
+  }
+  .side-left .plate {
+    left: calc(var(--spine-x) + var(--connector-w, 3.2rem));
+    justify-content: flex-start;
+  }
+  .plate img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 19rem;
+    padding: 0.4rem;
+    background: var(--era-surface, rgba(0, 0, 0, 0.4));
+    border: 1px solid color-mix(in srgb, var(--era-accent) 45%, transparent);
+    border-radius: 3px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+    filter: sepia(0.16) saturate(0.9);
+  }
+  /* hung by hand: never quite square */
+  .side-right .plate img {
+    transform: rotate(-1.2deg);
+  }
+  .side-left .plate img {
+    transform: rotate(1deg);
+  }
+  /* a row with a plate is at least as tall as the plate */
+  .has-plate {
+    min-height: 23rem;
+  }
+  /* where the plate hangs, the card does not repeat the picture */
+  @media (min-width: 761px) {
+    .has-plate .card-img {
+      display: none;
+    }
   }
   .blurb {
     margin: 0.65rem 0 0;
     font-size: 0.92rem;
     line-height: 1.6;
     color: color-mix(in srgb, var(--era-text) 82%, transparent);
+  }
+
+  .source {
+    margin: 0.6rem 0 0;
+    padding-top: 0.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--era-accent) 16%, transparent);
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: var(--era-muted);
   }
 
   /* reveal animation */
@@ -331,6 +438,12 @@
     }
     .splat {
       display: none;
+    }
+    .plate {
+      display: none;
+    }
+    .has-plate {
+      min-height: 0;
     }
   }
 </style>

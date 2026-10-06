@@ -1,0 +1,21 @@
+<svg width="43" height="31" viewBox="0 0 43 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Political-spectrum5">
+<g id="France-flag" filter="url(#filter0_d_0_1)">
+<path id="Vector" d="M41.0605 25.4813C41.0605 27.9394 39.0675 29.9324 36.6093 29.9324H27.707V1H36.6093C39.0675 1 41.0605 2.993 41.0605 5.45114V25.4813Z" fill="#ED2939"/>
+<path id="Vector_2" d="M5.45114 1C2.993 1 1 2.993 1 5.45114V25.4813C1 27.9394 2.993 29.9324 5.45114 29.9324H14.3534V1H5.45114Z" fill="#002495"/>
+<path id="Vector_3" d="M14.3535 1H27.7069V29.9324H14.3535V1Z" fill="#F8F8F8"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_1" x="0" y="0" width="42.0605" height="30.9324" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+</defs>
+</svg>

@@ -1,0 +1,9 @@
+<svg width="1080" height="516" viewBox="0 0 1080 516" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1080" height="516" fill="url(#g)" fill-opacity="0.4"/>
+<defs>
+<radialGradient id="g" cx="0" cy="0" r="1" gradientTransform="matrix(6.15242e-05 552.393 -1342.47 142.798 540.191 -12.782)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0073FF"/>
+<stop offset="1" stop-color="#0073FF" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
