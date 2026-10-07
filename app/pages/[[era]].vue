@@ -23,6 +23,7 @@
         'industrial',
         'modern',
         'now',
+        'reckoning',
         'spectrum',
       ].includes(String(p))
     },
@@ -79,6 +80,7 @@
   /** The page frame takes its colour from the era being read. */
   const chromeAccent = computed(() => {
     if (activeEra.value === 'spectrum') return '#e05252'
+    if (activeEra.value === 'reckoning') return '#c8362a'
     const era = eras.find((e) => e.id === activeEra.value)
     return era ? (era.theme.chromeAccent ?? era.theme.accent) : '#e8d9a8'
   })
@@ -112,7 +114,9 @@
     const target = route.params.era ? String(route.params.era) : ''
     if (target) {
       const el = document.getElementById(
-        target === 'spectrum' ? 'spectrum' : `era-${target}`
+        target === 'spectrum' || target === 'reckoning'
+          ? target
+          : `era-${target}`
       )
       if (el) {
         document.documentElement.style.scrollBehavior = 'auto'

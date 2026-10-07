@@ -34,6 +34,13 @@
       heroImage: era.theme.heroImage,
     })),
     {
+      id: 'reckoning',
+      label: 'The Reckoning',
+      targetId: 'reckoning',
+      accent: '#c8362a',
+      bg: '',
+    },
+    {
       id: 'spectrum',
       label: 'Dueling Spectrums',
       targetId: 'spectrum',
@@ -137,7 +144,8 @@
   .rail-box {
     flex: none;
     width: 100%;
-    padding: 0.82rem 0.2rem 0.74rem;
+    padding: clamp(0.4rem, 1.75vh, 0.82rem) 0.2rem
+      clamp(0.36rem, 1.6vh, 0.74rem);
     border: none;
     border-top: 1px solid rgba(255, 255, 255, 0.2);
     background: none;
