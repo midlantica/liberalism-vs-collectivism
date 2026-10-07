@@ -282,8 +282,9 @@ const SY = 5
 
 export const layers: Layer[] = [
   L('fire', 'webp', 0, 759.32, 1080, 401.68, 'floor'),
-  L('flareA', 'svg', 217.04, 892.39, 652.49, 77.69, 'flare', { fx: 'spread' }),
-  L('flareB', 'svg', 371.46, 892.39, 314.47, 87.53, 'flare', { fx: 'spread' }),
+  // the foot of the axis flaring along the floor — drawn symmetric about the
+  // axis centre line (x = 552.72), replacing the two lopsided Figma shapes
+  L('base', 'svg', 172.72, 848, 760, 130, 'flare', { fx: 'spread' }),
   L('clouds', 'webp', 0, 0, 1080, 339.84, 'axis'),
   L('skycover', 'svg', 0, 158.32, 1080, 193.03, 'axis'),
   // the faint blue wash behind the upper chart (the Mid-Section frame's own fill)
@@ -304,9 +305,6 @@ export const layers: Layer[] = [
   }),
   L('republicans', 'svg', 325.17, 348.55, 183, 132, 'parties', {
     alt: 'Republicans, Conservatives',
-  }),
-  L('libertarians', 'svg', 641.26, 258.49, 132.12, 22.72, 'parties', {
-    alt: 'Libertarians',
   }),
   L('mixed', 'svg', 643.79, 585.96, 158.82, 79.84, 'parties', {
     alt: 'Mixed government and economy',
@@ -422,7 +420,18 @@ export const CARD = {
 }
 
 // ── the US flag on the freedom axis: its top edge, step by step ──
-export const FLAG = { x: 509.68, w: 60.65, h: 43.8 }
+// (centred on the axis: its centre line is x = 552.72)
+export const FLAG = { x: 522.4, w: 60.65, h: 43.8 }
+
+// ── the name under the flag. It starts as Liberalism and is renamed, stage by
+//    stage, as the flag sinks and the wall of programs goes up beside it. ──
+export const flagNames: Array<[string, string, string]> = [
+  ['republic', 'Liberalism', '#0b2bd8'],
+  ['progressive', 'Still Liberalism?!', '#3f2bb4'],
+  ['newdeal', 'Progressivism', '#7b2a86'],
+  ['greatsociety', 'Democratic Socialism', '#b3231f'],
+  ['debt', 'Full Socialism…', '#8a0f0a'],
+]
 export const flagLevels: Array<[string, number]> = [
   ['republic', 347.54],
   ['progressive', 410],

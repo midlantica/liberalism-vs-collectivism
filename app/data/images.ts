@@ -1094,4 +1094,42 @@ export const images: Record<string, SiteImage> = {
     license: 'Public domain',
     page: 'https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg',
   },
+  'p-thatcher': {
+    src: '/images/faces/p-thatcher.webp',
+    w: 220,
+    h: 220,
+    title: 'Margaret Thatcher stock portrait (cropped)',
+    artist: 'derivative work by Begoon',
+    license: 'Copyrighted free use',
+    page: 'https://commons.wikimedia.org/wiki/File:Margaret_Thatcher_stock_portrait_(cropped).jpg',
+  },
+  'steam-engine': {
+    src: '/images/history/steam-engine.webp',
+    w: 900,
+    h: 668,
+    title: 'Maquina vapor Watt ETSIIM',
+    artist: 'Nicolás Pérez',
+    license: 'CC BY-SA 3.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Maquina_vapor_Watt_ETSIIM.jpg',
+  },
+  railway: {
+    src: '/images/history/railway.webp',
+    w: 531,
+    h: 371,
+    title: "Stephenson's Rocket drawing",
+    artist: 'Unknown',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Stephenson%27s_Rocket_drawing.jpg',
+  },
+  factories: {
+    src: '/images/history/factories.webp',
+    w: 900,
+    h: 577,
+    title:
+      'Wyld, William - Manchester from Kersal Moor, with rustic figures and goats - Google Art Pr',
+    artist:
+      'Wyld, William (1806 - 1889) (English) Born in London. Died in Paris. Details on Google Art',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Wyld,_William_-_Manchester_from_Kersal_Moor,_with_rustic_figures_and_goats_-_Google_Art_Project.jpg',
+  },
 }

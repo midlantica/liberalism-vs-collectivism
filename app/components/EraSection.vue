@@ -98,8 +98,10 @@
     <div class="era-sticky" aria-hidden="true">
       <span class="era-pill">
         <span class="es-name">{{ era.name }}</span>
-        <span class="es-dates">{{ era.dates }}</span>
-        <span class="es-man">the common man: {{ standing }}</span>
+        <span class="es-sub">
+          <span class="es-dates">{{ era.dates }}</span>
+          <span class="es-man">the common man: {{ standing }}</span>
+        </span>
       </span>
     </div>
 
@@ -209,45 +211,49 @@
     left: 0;
     right: 0;
     display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 1.35rem;
-    padding: 1.05rem 1.9rem;
-    background: rgba(8, 7, 6, 0.78);
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    /* nudged right: the heavy name reads as off-centre otherwise */
+    padding: 0.9rem 1.2rem 0.85rem 1.9rem;
+    background: rgba(8, 7, 6, 0.82);
     backdrop-filter: blur(8px);
     box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
-    white-space: nowrap;
+    text-align: center;
     /* hidden on initial load — only revealed once the reader actually starts
-     scrolling (see .scrolled toggled on <body> in app.vue, rule below) */
+     scrolling (see .scrolled toggled on <body> in the page, rule below) */
     opacity: 0;
     transform: translateY(-100%);
     transition:
       opacity 0.4s ease,
       transform 0.4s ease;
   }
+  /* the masthead is the era's only heading now, so it is set large */
   .es-name {
     font-family: var(--era-display, var(--font-display));
-    font-size: 1.875rem;
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
     font-weight: 700;
+    line-height: 1.1;
     /* the header sits on the dark page frame, not on the era's own ground */
     color: #ece5d3;
     letter-spacing: 0.03em;
   }
-  .es-dates {
+  /* dates and standing: one line, one size */
+  .es-sub {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.1rem 1.4rem;
     font-family: var(--font-ui);
-    font-size: 1.2rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
+  }
+  .es-dates {
     color: var(--era-chrome-accent);
   }
-
   .es-man {
-    font-family: var(--font-ui);
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
     color: #a39b8a;
   }
 
@@ -341,35 +347,22 @@
     text-align: center;
   }
 
-  /* the header is one line: as the page narrows, the least essential part goes */
-  @media (max-width: 1250px) {
-    .es-man {
-      display: none;
-    }
-  }
-
   @media (max-width: 760px) {
     .era-section {
       --spine-x: 1.4rem;
     }
-    /* the header must fit a phone: one compact line, never wider than the page */
+    /* the header on a phone: the same two lines, set small */
     .era-pill {
-      gap: 0.6rem;
-      padding: 0.55rem 0.8rem;
-      overflow: hidden;
+      gap: 0.15rem;
+      padding: 0.5rem 0.7rem;
     }
     .es-name {
-      font-size: 1.05rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 1.2rem;
     }
-    .es-dates {
-      font-size: 0.7rem;
+    .es-sub {
+      gap: 0 0.7rem;
+      font-size: 0.66rem;
       letter-spacing: 0.1em;
-      flex: none;
-    }
-    .es-man {
-      display: none;
     }
     .era-body {
       padding-bottom: 3rem;

@@ -2,6 +2,7 @@
   import type { Era } from '~/data/eras'
 
   import { images } from '~/data/images'
+  import { typo } from '~/utils/typo'
 
   const props = defineProps<{ era: Era }>()
 
@@ -19,9 +20,7 @@
       aria-hidden="true"
     />
     <div class="gate-inner reveal">
-      <h2 class="gate-name">{{ era.name }}</h2>
-      <div class="gate-rule" />
-      <p class="gate-tagline">{{ era.tagline }}</p>
+      <p class="gate-tagline">{{ typo(era.tagline) }}</p>
       <CommonMan :men="era.commonMan" :era-id="era.id" />
     </div>
   </div>
@@ -30,7 +29,7 @@
 <style scoped>
   .era-gate {
     position: relative;
-    min-height: 88vh;
+    min-height: 72vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -71,22 +70,6 @@
   .gate-tagline {
     max-width: 42rem;
     margin-inline: auto;
-  }
-  .gate-name {
-    margin: 0;
-    font-family: var(--era-display, var(--font-display));
-    font-size: clamp(2.04rem, 5.1vw, 3.57rem);
-    font-weight: 700;
-    line-height: 1.08;
-    color: var(--era-text);
-    letter-spacing: 0.01em;
-  }
-  .gate-rule {
-    width: 5.5rem;
-    height: 2px;
-    margin: 1.6rem auto;
-    background: var(--era-accent);
-    opacity: 0.7;
   }
   .gate-tagline {
     margin: 0;

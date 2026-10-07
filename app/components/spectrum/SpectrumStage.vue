@@ -9,11 +9,13 @@
     FLAG,
     WALL,
     flagLevels,
+    flagNames,
     layers,
     stepIndex,
     steps,
   } from '~/data/spectrum'
   import { programs } from '~/data/programs'
+  import { typo } from '~/utils/typo'
 
   /**
    * THE STAGE — one fixed artboard and a camera.
@@ -124,15 +126,22 @@
   }))
 
   /* ── the US flag, sinking down the freedom axis ── */
-  const flagStyle = computed(() => {
+  const flagTop = computed(() => {
     let top = flagLevels[0]![1]
     for (const [id, y] of flagLevels) if (on(id)) top = y
-    return {
-      left: px(FLAG.x),
-      top: px(top),
-      width: px(FLAG.w),
-      height: px(FLAG.h),
-    }
+    return top
+  })
+  const flagStyle = computed(() => ({
+    left: px(FLAG.x),
+    top: px(flagTop.value),
+    width: px(FLAG.w),
+    height: px(FLAG.h),
+  }))
+  /** what the flag's cargo is called at this point in the story */
+  const flagName = computed(() => {
+    let current = flagNames[0]!
+    for (const n of flagNames) if (on(n[0])) current = n
+    return { text: current[1], colour: current[2] }
   })
 
   /* ── the wall: each brick knows its place in its own course, for the stagger ── */
@@ -203,7 +212,7 @@
       <!-- ═════════ the Liberalism card: two artboards, cross-faded ═════════ -->
       <button
         class="card"
-        :class="{ on: on('spark'), open: cardOpen }"
+        :class="{ on: on('spark') && !on('parties'), open: cardOpen }"
         :style="cardStyle"
         :aria-expanded="cardOpen"
         :aria-label="
@@ -280,6 +289,19 @@
         alt="The United States"
         draggable="false"
       />
+
+      <!-- the name it sails under, renamed as it sinks -->
+      <div
+        class="flagname"
+        :class="{ on: on('republic') }"
+        :style="{
+          top: `${flagTop + FLAG.h + 5}px`,
+          left: `${FLAG.x + FLAG.w / 2}px`,
+          background: flagName.colour,
+        }"
+      >
+        {{ flagName.text }}
+      </div>
 
       <!-- ═════════ the way back up ═════════ -->
       <div class="climb-glow" :class="{ on: on('climb') }" aria-hidden="true" />
@@ -378,11 +400,6 @@
   }
   .l-arrowbar.on {
     clip-path: inset(0 0 0 0);
-  }
-  /* the red base's centre stub would poke out beside the foot of the axis */
-  .l-flareA,
-  .l-flareB {
-    clip-path: inset(34px 0 0 0);
   }
 
   /* ═════════ Act I: the line the reader was taught ═════════ */
@@ -800,6 +817,32 @@
     50% {
       transform: translateY(3px) rotate(2deg);
     }
+  }
+
+  .flagname {
+    position: absolute;
+    width: 106px;
+    margin-left: -53px;
+    padding: 4px 3px 3px;
+    font-family: var(--font-ui);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.03em;
+    text-align: center;
+    text-transform: uppercase;
+    color: #fff;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transition:
+      opacity 0.7s ease,
+      top 1.6s cubic-bezier(0.5, 0, 0.3, 1),
+      background 1.6s ease;
+    pointer-events: none;
+  }
+  .flagname.on {
+    opacity: 1;
   }
 
   /* ═════════ the way back up ═════════ */

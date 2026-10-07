@@ -26,3 +26,6 @@ logs
 # Lockfiles (only pnpm-lock.yaml should be committed)
 package-lock.json
 yarn.lock
+
+# scratch downloads (not part of the site)
+public/images/raw/

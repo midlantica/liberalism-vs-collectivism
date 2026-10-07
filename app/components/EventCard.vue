@@ -2,6 +2,7 @@
   import type { TimelineEvent } from '~/data/events'
   import { freedomColor } from '~/utils/freedom'
   import { images } from '~/data/images'
+  import { typo } from '~/utils/typo'
 
   const props = defineProps<{
     event: TimelineEvent
@@ -125,7 +126,7 @@
               >🇺🇸</span
             >
           </div>
-          <h3 class="title">{{ event.title }}</h3>
+          <h3 class="title">{{ typo(event.title) }}</h3>
         </div>
       </header>
       <img
@@ -138,8 +139,8 @@
         :title="picture.credit"
         loading="lazy"
       />
-      <p class="blurb">{{ event.blurb }}</p>
-      <p v-if="event.source" class="source">{{ event.source }}</p>
+      <p class="blurb">{{ typo(event.blurb) }}</p>
+      <p v-if="event.source" class="source">{{ typo(event.source) }}</p>
     </article>
   </div>
 </template>

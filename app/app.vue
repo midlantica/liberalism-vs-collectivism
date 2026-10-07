@@ -26,9 +26,10 @@
   }
   :root {
     transition: --chrome-accent 1.2s ease;
-    --font-display:
-      'Palatino', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-    --font-body: Georgia, 'Times New Roman', serif;
+    --font-display: 'Alegreya', 'Palatino', 'Book Antiqua', Georgia, serif;
+    --font-body: 'Alegreya', Georgia, 'Times New Roman', serif;
+    /* narrow and tall: the headline face, for big type in little room */
+    --font-headline: 'Instrument Serif', 'Alegreya', Georgia, serif;
     /* Condensed UI face — fits far more copy into tight chart spaces */
     --font-ui:
       'Barlow Condensed', 'Barlow Semi Condensed', 'Helvetica Neue', Arial,
@@ -62,7 +63,13 @@
     font-family: 'IM Fell English';
   }
   .era-face-5 {
-    font-family: 'Rokkitt';
+    font-family: 'Rye';
+  }
+  .site-face-1 {
+    font-family: 'Alegreya';
+  }
+  .site-face-2 {
+    font-family: 'Instrument Serif';
   }
   .era-face-6 {
     font-family: 'Oswald';
@@ -83,6 +90,7 @@
   body {
     margin: 0;
     font-family: var(--font-body);
+    font-size: 1.06rem;
     background: #14120f;
     color: #ddd6c8;
     -webkit-font-smoothing: antialiased;

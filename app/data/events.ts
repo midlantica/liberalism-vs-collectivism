@@ -1290,6 +1290,53 @@ export const events: TimelineEvent[] = [
     source: 'Council of Clermont, November 1095; Jerusalem taken 15 July 1099.',
   },
 
+  // ══════════════ THE INDUSTRIAL REVOLUTION ══════════════
+  {
+    id: 'steam-engine',
+    year: 1790,
+    yearLabel: '1776–1800',
+    era: 'industrial',
+    track: 'world',
+    title: "Watt's Steam Engine",
+    blurb:
+      'A Scottish instrument-maker and a Birmingham manufacturer go into business selling power. No ministry commissions it; no guild permits it. Boulton and Watt simply build engines and sell them to anyone who will pay — "I sell here, sir, what all the world desires to have: power." For the first time in history, muscle is no longer the limit of what a free man can produce.',
+    category: 'idea',
+    freedom: 62,
+    magnitude: 3,
+    icon: '⚙️',
+    source: 'Matthew Boulton to James Boswell, 1776.',
+  },
+  {
+    id: 'railway',
+    year: 1830,
+    yearLabel: '1829–1830',
+    era: 'industrial',
+    track: 'world',
+    title: 'The Railway Age',
+    blurb:
+      "Stephenson's Rocket wins the Rainhill trials at thirty miles an hour, and a year later the Liverpool and Manchester line opens: the first railway to carry passengers and freight between cities by steam alone. It is built with private money, by private companies, in a country that lets them. Within a generation the common man can cross a continent for a week's wages.",
+    category: 'civilization',
+    freedom: 64,
+    magnitude: 3,
+    icon: '🚂',
+  },
+  {
+    id: 'factories',
+    year: 1842,
+    yearLabel: '1840s',
+    era: 'industrial',
+    track: 'world',
+    title: 'Cottonopolis — The Factory City',
+    blurb:
+      "Manchester: a forest of chimneys where there had been a market town. The mills are harsh, the hours long, the air black — and the people keep coming, because what they are leaving was worse. Over the century the real wages of English workers roughly double. The serf's grandson owns a clock, a change of clothes, and a newspaper he can read.",
+    category: 'civilization',
+    freedom: 60,
+    magnitude: 2,
+    icon: '🏭',
+    source:
+      'Real-wage estimates vary by series (Feinstein; Lindert & Williamson; Allen); all show a strong rise after the 1840s.',
+  },
+
   // ══════════════ THE AMERICAN FRONTIER ══════════════
   {
     id: 'manifest-destiny',

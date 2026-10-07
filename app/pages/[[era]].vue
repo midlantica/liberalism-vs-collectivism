@@ -174,46 +174,43 @@
       <YearOdometer v-show="activeEra !== 'spectrum'" />
     </EraRail>
 
-    <!-- ═══════════════ INTRODUCTION (top of page — where you start) ═══════════════ -->
+    <!-- ═══════════════ INTRODUCTION — one screen, no scrolling ═══════════════ -->
     <header id="intro" class="plinth hero" data-era="intro">
-      <p class="plinth-kicker">
-        {{ eventCount }} moments · 5,500 years · one civilization
-      </p>
-      <h1 class="plinth-title">The West's Long Road to Freedom</h1>
-      <p class="plinth-sub">— and the slow slide back —</p>
+      <h1 class="plinth-title">
+        <span>The West’s long road to Freedom…</span>
+        <span>and the slow slide back</span>
+      </h1>
 
-      <div class="plinth-text">
-        <p>
-          For nearly all of recorded history, the question "who rules?" had one
-          answer: someone else. Kings, pharaohs, emperors — power concentrated,
-          the individual owned. Liberty appeared only as a flicker: Athens for a
-          century, Rome for a few, an island parliament here, a merchant
-          republic there.
-        </p>
-        <p>
-          Then, for one brief moment, an entire nation was founded on the
-          opposite answer: <em>you rule yourself</em>. Government limited,
-          rights unalienable, power divided and chained. This is how long it
-          took to get there — and how quickly, under new names and gentler
-          slogans, the old answer has been creeping back.
-        </p>
-        <p class="plinth-aside">
-          A declaration first. This is the West's story, told from the West: the
-          line that runs from Athens and Rome through England to Philadelphia,
-          where limited government was worked out, lost, and fought for. Other
-          civilizations have their own roads and their own tellers. This is
-          ours.
-        </p>
-      </div>
-
-      <FreedomAxis class="plinth-axis" />
-      <p class="plinth-note">
-        The timeline's spine is coloured by this axis. Watch it as you travel
-        through the centuries.
-      </p>
+      <FreedomAxis
+        class="plinth-axis"
+        medley
+        note="The timeline’s spine is coloured by this axis. Watch it as you travel through the centuries."
+      >
+        <div class="plinth-text">
+          <p>
+            For nearly all of recorded history, the question “who rules?” had
+            one answer: someone else. Kings, pharaohs, emperors — power
+            concentrated, the individual owned. Liberty appeared only as a
+            flicker: Athens for a century, Rome for a few.
+          </p>
+          <p>
+            Then, for one brief moment, a whole nation was founded on the
+            opposite answer: <em>you rule yourself</em>. Government limited,
+            rights unalienable, power divided and chained. This is how long that
+            took — and how quickly, under gentler names, the old answer has been
+            creeping back.
+          </p>
+          <p class="plinth-aside">
+            A declaration first: this is the West’s story, told from the West —
+            the line from Athens and Rome through England to Philadelphia. Other
+            civilizations have their own roads and their own tellers. This is
+            ours.
+          </p>
+        </div>
+      </FreedomAxis>
 
       <div class="scroll-hint">
-        <span>Scroll — travel through 5,500 years</span>
+        <span>{{ eventCount }} moments · 5,500 years · scroll</span>
         <span class="chevron">▾</span>
       </div>
     </header>
@@ -238,26 +235,50 @@
 
     <!-- ═══════════════ CODA — the page closes where it opened ═══════════════ -->
     <footer class="plinth coda">
-      <p class="plinth-kicker">Full circle</p>
-      <h2 class="plinth-title">The Rarest Thing in History</h2>
-      <p class="plinth-sub">— and it is ours to keep, or to lose —</p>
+      <h2 class="plinth-title">
+        <span>The rarest thing in history…</span>
+        <span>and it is ours to keep, or to lose</span>
+      </h2>
 
-      <div class="plinth-text">
-        <p>
-          Out of some 5,500 years of recorded civilization, government limited
-          by the consent of free individuals has existed for a handful of
-          generations, in a handful of places. It is not the default. It does
-          not sustain itself. It is not guaranteed to your grandchildren.
-        </p>
+      <FreedomAxis
+        class="plinth-axis"
+        note="The spine was red for five thousand years and blue for a moment. Which way it turns next is not written anywhere. It is chosen."
+      />
+
+      <div class="keep">
+        <figure class="keep-art">
+          <FreedomTemple />
+          <figcaption>
+            To the future and beyond — or back to the ash heap.
+          </figcaption>
+        </figure>
+        <div class="keep-how">
+          <h3>How to keep it</h3>
+          <ol>
+            <li>
+              <b>Keep power divided.</b> Distrust anyone who wants it gathered
+              in one place “just this once.”
+            </li>
+            <li>
+              <b>Guard the words.</b> Liberal means free. Do not let it mean its
+              opposite.
+            </li>
+            <li>
+              <b>Defend the speech you hate.</b> It is the only kind that ever
+              needs defending.
+            </li>
+            <li>
+              <b>Ask what it costs, and who decides.</b> Every program is a
+              brick. Count them.
+            </li>
+            <li>
+              <b>Teach your children how rare this is.</b> Nobody misses what
+              they were never told they had.
+            </li>
+          </ol>
+        </div>
       </div>
 
-      <FreedomAxis class="plinth-axis" />
-      <p class="plinth-note">
-        The spine was red for five thousand years and blue for a moment. Which
-        way it turns next is not written anywhere. It is chosen.
-      </p>
-
-      <p class="coda-line">We must protect this inheritance.</p>
       <PictureCredits />
     </footer>
   </div>
@@ -273,13 +294,15 @@
     overflow-x: clip;
   }
 
-  /* ═══════════════ THE PLINTH — introduction and coda share one look ═══════════════ */
+  /* ═══════════════ THE PLINTH — introduction and coda share one look ═══════════════
+     Both are built to fit ONE screen with nothing cut off, down to a 14-inch
+     laptop: sizes are tied to the height of the window as well as its width. */
   .plinth {
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-    padding: 6rem 1.5rem 5rem;
+    padding: clamp(1rem, 3.4vh, 2.4rem) clamp(1.2rem, 3.4vw, 3rem)
+      clamp(0.6rem, 2vh, 1.4rem);
     background:
       radial-gradient(
         ellipse 90% 60% at 100% 0%,
@@ -295,81 +318,66 @@
   }
   .hero {
     min-height: 100vh;
-    justify-content: center;
+    min-height: 100svh;
   }
-  .plinth-kicker {
-    margin: 0 0 1.2rem;
-    font-family: var(--font-ui);
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: #a39b8a;
-  }
+  /* two lines, one size, one weight */
   .plinth-title {
     margin: 0;
-    max-width: 18em;
-    font-family: var(--font-display);
-    font-size: clamp(2.3rem, 5.6vw, 4.2rem);
-    font-weight: 700;
-    line-height: 1.08;
+    text-align: center;
+    font-family: var(--font-headline);
+    font-weight: 400;
+    font-size: clamp(2rem, min(5.2vw, 8.6vh), 4.6rem);
+    line-height: 1.02;
+    letter-spacing: 0.005em;
     color: #ece5d3;
   }
-  .plinth-sub {
-    margin: 0.6rem 0 0;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: clamp(1.5rem, 3.4vw, 2.5rem);
-    line-height: 1.15;
-    color: #b09a8a;
+  .plinth-title span {
+    display: block;
   }
-  /* body copy: never more than about sixty characters to the line */
+  .plinth-title span + span {
+    font-style: italic;
+    color: #d9c9a8;
+  }
+  .plinth-axis {
+    margin-top: clamp(0.9rem, 3.2vh, 2rem);
+    max-width: 78rem;
+  }
+  /* body copy in two short columns: never near sixty characters to the line */
   .plinth-text {
-    max-width: 26em;
-    margin: 2.6rem auto 0;
-    text-align: left;
-    font-size: clamp(1.15rem, 1.7vw, 1.35rem);
+    columns: 2 15rem;
+    column-gap: clamp(1.2rem, 2.6vw, 2.4rem);
+    font-size: clamp(0.92rem, min(1.35vw, 2.5vh), 1.2rem);
   }
   .plinth-text p {
-    margin: 0 0 1.1em;
-    line-height: 1.6;
+    margin: 0 0 0.8em;
+    line-height: 1.42;
     color: #d3cbb9;
+    break-inside: avoid;
   }
   .plinth-text em {
     color: #ece5d3;
   }
   .plinth-aside {
-    padding-left: 1em;
+    padding-left: 0.8em;
     border-left: 3px solid #e8d9a8;
-    font-size: 0.92em;
     color: #b5ad9b !important;
-  }
-  .plinth-axis {
-    margin-top: 3rem;
-  }
-  .plinth-note {
-    max-width: 30em;
-    margin: 1.6rem auto 0;
-    font-size: clamp(1.02rem, 1.4vw, 1.15rem);
-    font-style: italic;
-    line-height: 1.55;
-    color: #a39b8a;
   }
 
   .scroll-hint {
-    margin-top: 3rem;
+    margin-top: auto;
+    padding-top: 0.6rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.2rem;
     font-family: var(--font-ui);
-    font-size: 0.9rem;
+    font-size: 0.82rem;
     letter-spacing: 0.26em;
     text-transform: uppercase;
     color: #a39b8a;
   }
   .chevron {
-    font-size: 1.4rem;
+    font-size: 1.1rem;
+    line-height: 1;
     animation: bob 2s ease-in-out infinite;
   }
   @keyframes bob {
@@ -378,20 +386,77 @@
       transform: translateY(0);
     }
     50% {
-      transform: translateY(7px);
+      transform: translateY(5px);
     }
   }
 
   /* ═══════════════ CODA ═══════════════ */
   .coda {
-    padding-top: 8rem;
-    padding-bottom: 6rem;
+    min-height: 100vh;
+    min-height: 100svh;
   }
-  .coda-line {
-    margin: 3.2rem 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  .keep {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.4rem, 4vw, 3.6rem);
+    width: 100%;
+    max-width: 62rem;
+    margin-top: clamp(0.9rem, 3vh, 2rem);
+  }
+  .keep-art {
+    margin: 0;
+    max-width: min(100%, 52vh);
+    justify-self: end;
+  }
+  .keep-art figcaption {
+    margin-top: 0.5rem;
+    text-align: center;
     font-style: italic;
+    font-size: clamp(0.9rem, 2.2vh, 1.1rem);
+    color: #b5ad9b;
+  }
+  .keep-how h3 {
+    margin: 0 0 0.5em;
+    font-family: var(--font-headline);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 4.4vh, 2.3rem);
     color: #e8d9a8;
+  }
+  .keep-how ol {
+    margin: 0;
+    padding-left: 1.3em;
+    font-size: clamp(0.95rem, min(1.4vw, 2.6vh), 1.2rem);
+    line-height: 1.38;
+    color: #d3cbb9;
+  }
+  .keep-how li {
+    margin-bottom: 0.5em;
+    padding-left: 0.2em;
+  }
+  .keep-how li::marker {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    color: #7aa8f0;
+  }
+  .keep-how b {
+    color: #ece5d3;
+  }
+  .coda :deep(.credits) {
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  @media (max-width: 900px) {
+    .plinth-text {
+      columns: 1;
+    }
+    .keep {
+      grid-template-columns: 1fr;
+    }
+    .keep-art {
+      justify-self: center;
+      max-width: 22rem;
+    }
   }
 </style>

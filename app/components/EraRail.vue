@@ -94,16 +94,15 @@
         {{ item.label }}
       </button>
     </div>
-    <Transition name="top-fade">
-      <button
-        v-if="activeEra && activeEra !== 'intro'"
-        class="to-top"
-        title="Back to the top"
-        @click="toTop"
-      >
-        <span aria-hidden="true">▲</span> Top
-      </button>
-    </Transition>
+    <!-- always present, so the list above it never shifts -->
+    <button
+      class="to-top"
+      :class="{ idle: !activeEra || activeEra === 'intro' }"
+      title="Back to the top"
+      @click="toTop"
+    >
+      <span aria-hidden="true">▲</span> Top
+    </button>
   </nav>
 </template>
 
@@ -188,9 +187,9 @@
     background: color-mix(in srgb, var(--chrome-accent) 30%, #1b1413);
     color: #fff;
   }
-  .top-fade-enter-from,
-  .top-fade-leave-to {
-    opacity: 0;
+  /* at the top already: still there, just quiet */
+  .to-top.idle {
+    color: #6d665a;
   }
 
   /* ═════════ phone: a strip along the bottom, scrolling sideways ═════════ */
@@ -236,6 +235,10 @@
       border-radius: 999px;
       background: rgba(16, 14, 13, 0.9);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+    .to-top.idle {
+      opacity: 0;
+      pointer-events: none;
     }
   }
 </style>

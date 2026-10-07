@@ -69,6 +69,8 @@
     },
   ]
   const MAX = 45
+  const sum = (key: 'low' | 'high') =>
+    Math.round(rows.reduce((total, r) => total + r[key], 0))
   const pct = (n: number) => `${(n / MAX) * 100}%`
 </script>
 
@@ -98,6 +100,17 @@
           <p class="rk-source">{{ r.source }}</p>
         </li>
       </ol>
+
+      <div class="rk-total">
+        <p class="rk-total-label">These five alone</p>
+        <p class="rk-total-sum">
+          {{ sum('low') }} to {{ sum('high') }} million
+        </p>
+        <p class="rk-total-wry">
+          Every one of them was promised a paradise. Utopia, it turns out, has
+          only ever been built one way — and it needs a great many graves.
+        </p>
+      </div>
 
       <p class="rk-verdict">
         The deadliest act of government in recorded history was carried out by
@@ -144,7 +157,7 @@
   .rk-title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(2.4rem, 5.4vw, 3.8rem);
+    font-size: clamp(1.8rem, 4vw, 2.85rem);
     line-height: 1.05;
     color: #ece5d3;
   }
@@ -172,7 +185,7 @@
   }
   .rk-who {
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 1.12rem;
     font-weight: 700;
     color: #ece5d3;
   }
@@ -225,11 +238,41 @@
     letter-spacing: 0.02em;
     color: #8d8778;
   }
+  .rk-total {
+    margin-top: 1rem;
+    padding: 1.8rem 0 0;
+    border-top: 3px solid #b3261e;
+  }
+  .rk-total-label {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #a39b8a;
+  }
+  .rk-total-sum {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-ui);
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+    color: #e2574c;
+  }
+  .rk-total-wry {
+    max-width: 28em;
+    margin: 0.9rem 0 0;
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: #cfc7b4;
+  }
   .rk-verdict {
     max-width: 28em;
     margin: 2.6rem 0 0;
-    padding-top: 2rem;
-    border-top: 3px solid #b3261e;
+    padding-top: 0;
     font-family: var(--font-display);
     font-size: 1.5rem;
     line-height: 1.45;

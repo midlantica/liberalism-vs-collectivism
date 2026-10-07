@@ -254,7 +254,7 @@ export const eras: Era[] = [
       muted: '#ab987a',
       surface: 'linear-gradient(175deg, #3d332a 0%, #2c2620 100%)',
       chip: '#1d1916',
-      display: "'Rokkitt', 'Rockwell', Georgia, serif",
+      display: "'Rye', 'Rokkitt', 'Rockwell', Georgia, serif",
       // rivets at the corners of each plate, the seams between plates, soot
       texture:
         "radial-gradient(circle at 14px 14px, rgba(232,186,100,0.5) 0 2.5px, rgba(0,0,0,0.5) 3.5px, transparent 5px) 0 0 / 180px 180px, repeating-linear-gradient(0deg, rgba(0,0,0,0.4) 0px, rgba(255,220,160,0.06) 2px, transparent 4px, transparent 180px), repeating-linear-gradient(90deg, rgba(0,0,0,0.4) 0px, rgba(255,220,160,0.06) 2px, transparent 4px, transparent 180px), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 -.1'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E\")",

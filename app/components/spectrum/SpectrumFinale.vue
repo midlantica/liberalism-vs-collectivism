@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { acts, steps } from '~/data/spectrum'
+  import { typo } from '~/utils/typo'
 
   /**
    * THE SPECTRUM — the finale.
@@ -124,9 +125,9 @@
           <b>{{ numerals[s.act] }}</b> {{ acts[s.act] }}
         </p>
         <div class="step-card">
-          <p class="step-kicker">{{ s.kicker }}</p>
-          <h3 class="step-title">{{ s.title }}</h3>
-          <p class="step-text">{{ s.text }}</p>
+          <p class="step-kicker">{{ typo(s.kicker) }}</p>
+          <h3 class="step-title">{{ typo(s.title) }}</h3>
+          <p class="step-text">{{ typo(s.text) }}</p>
         </div>
       </article>
     </div>

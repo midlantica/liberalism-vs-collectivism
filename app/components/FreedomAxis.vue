@@ -2,11 +2,14 @@
   import { images } from '~/data/images'
 
   /**
-   * THE AXIS — total state at one end, liberty at the other, and the people
-   * who stood at each. Shown on the introduction and again at the very end,
-   * so the page closes where it opened.
+   * THE AXIS — total state at one end, liberty at the other. Labels sit above
+   * the bar; with `medley`, the people who stood at each end hang from it in
+   * strings, and whatever is passed as the default slot sits between them.
+   * Shown on the introduction and again at the very end.
    * Faces are the `p-…` portraits in data/images.ts; reorder or cut freely.
    */
+  defineProps<{ medley?: boolean; note?: string }>()
+
   const tyrants: Array<[string, string]> = [
     ['p-louis', 'Louis XIV'],
     ['p-robespierre', 'Robespierre'],
@@ -33,63 +36,132 @@
     ['p-douglass', 'Frederick Douglass'],
     ['p-churchill', 'Winston Churchill'],
     ['p-hayek', 'F. A. Hayek'],
+    ['p-thatcher', 'Margaret Thatcher'],
     ['p-reagan', 'Ronald Reagan'],
   ]
-  const faces = (list: Array<[string, string]>) =>
-    list
+
+  /** deal the faces into strings: each string hangs from the bar */
+  function strings(list: Array<[string, string]>, count: number) {
+    const faces = list
       .filter(([key]) => images[key])
       .map(([key, name]) => ({ key, name, src: images[key]!.src }))
+    const out: (typeof faces)[] = Array.from({ length: count }, () => [])
+    faces.forEach((f, i) => out[i % count]!.push(f))
+    return out
+  }
+  const tyrantStrings = strings(tyrants, 3)
+  const heroStrings = strings(heroes, 4)
+  /** how far each string drops before its first face — never a tidy row */
+  const drops = [0.55, 1.5, 0.2, 1.1]
 </script>
 
 <template>
-  <div class="axis">
-    <div class="axis-end end-state">
-      <div class="medley">
-        <img
-          v-for="f in faces(tyrants)"
-          :key="f.key"
-          :src="f.src"
-          :alt="f.name"
-          :title="f.name"
-          loading="lazy"
-        />
-      </div>
-      <p class="end-name">Total State</p>
-      <p class="end-sub">tyranny · collectivism</p>
+  <div class="axis" :class="{ medley }">
+    <p v-if="note" class="axis-note">{{ note }}</p>
+
+    <div class="axis-labels">
+      <p class="end end-state">
+        <b>Total State</b>
+        <span>tyranny · collectivism</span>
+      </p>
+      <p class="end end-liberty">
+        <b>Liberty</b>
+        <span>small government · big individual</span>
+      </p>
     </div>
 
     <div class="axis-bar" aria-hidden="true" />
 
-    <div class="axis-end end-liberty">
-      <div class="medley">
-        <img
-          v-for="f in faces(heroes)"
-          :key="f.key"
-          :src="f.src"
-          :alt="f.name"
-          :title="f.name"
-          loading="lazy"
-        />
+    <div v-if="medley" class="axis-hang">
+      <div class="hang hang-state">
+        <div
+          v-for="(str, i) in tyrantStrings"
+          :key="i"
+          class="string"
+          :style="{ '--drop': `${drops[i]}rem` }"
+        >
+          <img
+            v-for="f in str"
+            :key="f.key"
+            :src="f.src"
+            :alt="f.name"
+            :title="f.name"
+          />
+        </div>
       </div>
-      <p class="end-name">Liberty</p>
-      <p class="end-sub">small government · big individual</p>
+
+      <div class="axis-between"><slot /></div>
+
+      <div class="hang hang-liberty">
+        <div
+          v-for="(str, i) in heroStrings"
+          :key="i"
+          class="string"
+          :style="{ '--drop': `${drops[i]}rem` }"
+        >
+          <img
+            v-for="f in str"
+            :key="f.key"
+            :src="f.src"
+            :alt="f.name"
+            :title="f.name"
+          />
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
   .axis {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 2rem;
-    width: min(62rem, 100%);
-    margin: 0 auto;
+    width: 100%;
+    --face: clamp(2.3rem, 6.4vh, 3.4rem);
+  }
+  .axis-note {
+    margin: 0 0 0.7em;
+    text-align: center;
+    font-style: italic;
+    font-size: clamp(0.95rem, 2.3vh, 1.15rem);
+    color: #a39b8a;
+  }
+  .axis-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+  }
+  .end {
+    margin: 0;
+    font-family: var(--font-ui);
+    text-transform: uppercase;
+    line-height: 1.15;
+  }
+  .end b {
+    display: block;
+    font-size: clamp(1.25rem, 3.6vh, 1.9rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+  .end span {
+    font-size: clamp(0.72rem, 1.9vh, 0.95rem);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: #a39b8a;
+  }
+  .end-state b {
+    color: #d97070;
+  }
+  .end-liberty {
+    text-align: right;
+  }
+  .end-liberty b {
+    color: #7aa8f0;
   }
   .axis-bar {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    height: 18px;
-    margin: 1.1rem 0 0.9rem;
+    position: relative;
+    z-index: 1;
+    height: clamp(12px, 2.2vh, 18px);
+    margin-top: 0.5rem;
     border-radius: 9px;
     background: linear-gradient(
       to right,
@@ -99,26 +171,42 @@
     );
     box-shadow: 0 0 26px rgba(120, 70, 140, 0.45);
   }
-  .axis-end {
-    display: contents;
-  }
-  .medley {
-    grid-row: 1;
+
+  /* ── what hangs from the bar ── */
+  .axis-hang {
     display: flex;
-    flex-wrap: wrap;
-    align-content: flex-end;
-    gap: 0.35rem;
+    align-items: flex-start;
+    gap: clamp(1rem, 3vw, 2.6rem);
   }
-  .end-state .medley {
-    grid-column: 1;
-    justify-content: flex-start;
+  .hang {
+    flex: none;
+    display: flex;
+    gap: 0.45rem;
+    /* tucked up under the bar, so the strings start from it */
+    margin-top: -4px;
   }
-  .end-liberty .medley {
-    grid-column: 2;
-    justify-content: flex-end;
+  .string {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    padding-top: var(--drop);
   }
-  .medley img {
-    width: clamp(2.9rem, 5.2vw, 4.3rem);
+  /* the thread */
+  .string::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: calc(var(--face) / 2);
+    left: 50%;
+    width: 1.5px;
+    margin-left: -0.75px;
+    background: rgba(232, 217, 168, 0.4);
+  }
+  .string img {
+    position: relative;
+    width: var(--face);
     aspect-ratio: 1;
     border-radius: 50%;
     object-fit: cover;
@@ -126,64 +214,44 @@
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
     transition: transform 0.25s ease;
   }
-  .medley img:hover {
-    transform: scale(1.18);
-    z-index: 1;
+  .string img:hover {
+    transform: scale(1.2);
+    z-index: 2;
   }
-  .end-state .medley img {
+  .hang-state img {
     border-color: #b23a3a;
     filter: grayscale(1) contrast(1.1) brightness(0.85);
   }
-  .end-liberty .medley img {
+  .hang-liberty img {
     border-color: #4c86e0;
     filter: sepia(0.15);
   }
-  .end-name,
-  .end-sub {
-    margin: 0;
-    font-family: var(--font-ui);
-    text-transform: uppercase;
-  }
-  .end-name {
-    grid-row: 3;
-    font-size: clamp(1.3rem, 2.6vw, 1.9rem);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-  }
-  .end-sub {
-    grid-row: 4;
-    font-size: clamp(0.8rem, 1.3vw, 1rem);
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    color: #a39b8a;
-  }
-  .end-state .end-name,
-  .end-state .end-sub {
-    grid-column: 1;
-    text-align: left;
-  }
-  .end-liberty .end-name,
-  .end-liberty .end-sub {
-    grid-column: 2;
-    text-align: right;
-  }
-  .end-state .end-name {
-    color: #d97070;
-  }
-  .end-liberty .end-name {
-    color: #7aa8f0;
+  .axis-between {
+    flex: 1;
+    min-width: 0;
+    padding-top: 1.5rem;
   }
 
-  @media (max-width: 760px) {
+  /* a phone: the words first, then the two sets of strings side by side */
+  @media (max-width: 900px) {
     .axis {
-      column-gap: 0.8rem;
+      --face: 2.3rem;
     }
-    .medley {
-      gap: 0.2rem;
+    .axis-hang {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0;
     }
-    .medley img {
-      width: 2.3rem;
-      border-width: 1.5px;
+    .axis-between {
+      order: 3;
+      flex: 0 0 100%;
+      padding-top: 1.4rem;
+    }
+    .hang {
+      gap: 0.25rem;
+    }
+    .string {
+      gap: 0.25rem;
     }
   }
 </style>

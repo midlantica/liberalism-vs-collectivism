@@ -7,6 +7,7 @@
    * same man, two roads.
    */
   import { images } from '~/data/images'
+  import { typo } from '~/utils/typo'
 
   const props = defineProps<{ men: CommonMan[]; eraId: string }>()
 
@@ -41,7 +42,7 @@
         />
         <p v-if="m.lane" class="cm-lane">{{ laneLabel[m.lane] }}</p>
         <p class="cm-status">{{ m.status }}</p>
-        <p class="cm-who">{{ m.who }}</p>
+        <p class="cm-who">{{ typo(m.who) }}</p>
         <p class="cm-owner">
           <span>Who owns his labour</span>
           {{ m.owner }}
