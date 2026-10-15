@@ -254,7 +254,7 @@
     color: var(--era-chrome-accent);
   }
   .es-man {
-    color: #a39b8a;
+    color: #bfb7a5;
   }
 
   .era-body {
@@ -333,7 +333,7 @@
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #cfc7b4;
+    color: #e4ddcb;
     background: rgba(0, 0, 0, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 999px;

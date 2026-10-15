@@ -1132,13 +1132,4 @@ export const images: Record<string, SiteImage> = {
     license: 'Public domain',
     page: 'https://commons.wikimedia.org/wiki/File:Wyld,_William_-_Manchester_from_Kersal_Moor,_with_rustic_figures_and_goats_-_Google_Art_Project.jpg',
   },
-  reckoning: {
-    src: '/images/history/reckoning.webp',
-    w: 852,
-    h: 900,
-    title: "Red Guards in Tian'anmen Square",
-    artist: '孟昭瑞',
-    license: 'Public domain',
-    page: 'https://commons.wikimedia.org/wiki/File:Red_Guards_in_Tian%27anmen_Square.jpg',
-  },
 }

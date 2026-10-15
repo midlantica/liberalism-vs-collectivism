@@ -8,6 +8,8 @@
     CARD,
     FLAG,
     WALL,
+    cardEmoji,
+    eraNotes,
     flagLevels,
     flagNames,
     layers,
@@ -103,16 +105,17 @@
   const drawn = computed(() =>
     layers.map((l) => ({
       ...l,
-      on: on(l.from) && !(l.until && on(l.until)),
+      on: (on(l.from) && !(l.until && on(l.until))) || (!!l.back && on(l.back)),
       style: box(l),
     }))
   )
 
-  /* ── the Liberalism card: opens on 1776, tucks shut when the parties arrive.
+  /* ── the Liberalism card: opens on 1776, tucks shut when the parties arrive,
+        and opens again for the finished chart.
         null = follow the story; true/false = the reader has taken over. ── */
   const cardOverride = ref<boolean | null>(null)
   const cardOpen = computed(
-    () => cardOverride.value ?? (on('spark') && !on('parties'))
+    () => cardOverride.value ?? ((on('spark') && !on('parties')) || on('whole'))
   )
   watch(
     () => props.step,
@@ -143,6 +146,20 @@
     for (const n of flagNames) if (on(n[0])) current = n
     return { text: current[1], colour: current[2] }
   })
+  /* the finished chart is the Figma frame itself: the flag has made its point… */
+  const flagOn = computed(
+    () =>
+      on('republic') &&
+      !on('whole') &&
+      // …and it stands aside while the axis is spelling out its own name
+      !(on('parties') && !on('growth'))
+  )
+
+  /** the caption beside the flag while it holds its ground */
+  const eraNote = computed(() => eraNotes[steps[props.step]!.id] ?? null)
+  /* keep the last caption's words while it fades out */
+  const eraNoteShown = ref(eraNote.value)
+  watch(eraNote, (n) => n && (eraNoteShown.value = n))
 
   /* ── the wall: each brick knows its place in its own course, for the stagger ── */
   const bricks = (() => {
@@ -168,6 +185,9 @@
           {
             on: l.on,
             sober: l.id === 'founders' && at('slavery'),
+            named: l.id === 'founders' && at('liberal'),
+            plain: l.id === 'republic' && !on('stolen'),
+            marked: l.id === 'democrats' && at('stolen'),
           },
         ]"
         :style="l.style"
@@ -212,7 +232,7 @@
       <!-- ═════════ the Liberalism card: two artboards, cross-faded ═════════ -->
       <button
         class="card"
-        :class="{ on: on('spark') && !on('parties'), open: cardOpen }"
+        :class="{ on: on('spark'), open: cardOpen }"
         :style="cardStyle"
         :aria-expanded="cardOpen"
         :aria-label="
@@ -229,9 +249,18 @@
         />
         <img
           class="card-art open"
-          src="/Liberalism-card-open.svg"
-          alt="Liberalism — small government, big individual and free market: free speech, free press, free religion and conscience, free petition, free gathering, all subject to the rule of law and the common sense of voters, plus free markets and free enterprise."
+          src="/spectrum-art/cardopen.svg"
+          alt="Liberalism — small government, big individual: free speech, free press, free religion and conscience, free petition, free gathering, all subject to the rule of law and the common sense of voters, plus free markets and free enterprise."
         />
+        <span
+          v-for="([e, x, y], i) in cardEmoji"
+          :key="i"
+          class="card-emoji"
+          :class="{ first: i === 0 }"
+          :style="{ left: px(x), top: px(y) }"
+          aria-hidden="true"
+          >{{ e }}</span
+        >
       </button>
 
       <!-- the note's emoji is live type: Figma exports an emoji as an empty box -->
@@ -252,15 +281,12 @@
         aria-hidden="true"
       />
 
-      <!-- ═════════ the stolen word ═════════ -->
-      <div class="tag tag-classical" :class="{ on: on('stolen') }">
-        “classical” liberal
-      </div>
-      <div
-        class="tag tag-liberal"
-        :class="{ on: on('liberal'), moved: on('stolen') }"
-      >
-        LIBERAL
+      <!-- ═════════ the long years the flag held its ground ═════════ -->
+      <div class="era-note" :class="{ on: !!eraNote }">
+        <template v-if="eraNoteShown">
+          <b>{{ eraNoteShown.head }}</b>
+          <span v-for="l in eraNoteShown.lines" :key="l">{{ l }}</span>
+        </template>
       </div>
 
       <!-- ═════════ the wall: every program a brick, courses laid bottom-up ═════════ -->
@@ -281,7 +307,7 @@
       <img
         class="usflag"
         :class="{
-          on: on('republic'),
+          on: flagOn,
           sinking: on('progressive') && !on('climb'),
         }"
         :style="flagStyle"
@@ -293,7 +319,7 @@
       <!-- the name it sails under, renamed as it sinks -->
       <div
         class="flagname"
-        :class="{ on: on('republic') }"
+        :class="{ on: flagOn && on('progressive') }"
         :style="{
           top: `${flagTop + FLAG.h + 5}px`,
           left: `${FLAG.x + FLAG.w / 2}px`,
@@ -304,7 +330,7 @@
       </div>
 
       <!-- ═════════ the way back up ═════════ -->
-      <div class="climb-glow" :class="{ on: on('climb') }" aria-hidden="true" />
+      <div class="climb-glow" :class="{ on: at('climb') }" aria-hidden="true" />
     </div>
   </div>
 </template>
@@ -588,8 +614,41 @@
   .l-fire {
     transition-duration: 2s;
   }
+  .l-anarband {
+    mix-blend-mode: soft-light;
+  }
+  .l-bluewash {
+    mix-blend-mode: hard-light;
+  }
   .l-founders.sober {
     filter: grayscale(1) brightness(0.85);
+  }
+  /* "Liberal": the word, where it lived */
+  .l-founders.named {
+    animation: named 2.4s ease-in-out infinite;
+  }
+  @keyframes named {
+    50% {
+      filter: drop-shadow(0 0 10px rgba(0, 58, 255, 0.75));
+      transform: scale(1.05);
+    }
+  }
+  /* the Republic's plate carries its "relabeled" footer only once the word
+     has been taken */
+  .l-republic {
+    clip-path: inset(0 0 0 0 round 7px);
+  }
+  .l-republic.plain {
+    clip-path: inset(0 0 48px 0 round 7px);
+  }
+  /* …and the people who took it say so themselves */
+  .l-democrats.marked {
+    animation: marked 2.4s ease-in-out infinite;
+  }
+  @keyframes marked {
+    50% {
+      filter: drop-shadow(0 0 9px rgba(217, 27, 18, 0.7));
+    }
   }
 
   /* ═════════ the Liberalism card ═════════ */
@@ -628,13 +687,26 @@
   .card.open .card-art.open {
     opacity: 1;
   }
+  .card-emoji {
+    position: absolute;
+    width: 14px;
+    font-size: 11.5px;
+    line-height: 14px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .card-emoji.first,
+  .card.open .card-emoji {
+    opacity: 1;
+  }
 
   .note-emoji {
     position: absolute;
-    left: 103px;
-    top: 546px;
+    left: 211px;
+    top: 393px;
     width: 58px;
-    font-size: 50px;
+    font-size: 53px;
     line-height: 58px;
     text-align: center;
     transform: rotate(-1.1deg);
@@ -649,8 +721,8 @@
   /* ═════════ not all were free ═════════ */
   .sober-note {
     position: absolute;
-    left: 318px;
-    top: 362px;
+    left: 286px;
+    top: 408px;
     width: 196px;
     text-align: center;
     font-family: var(--font-display);
@@ -696,54 +768,44 @@
     transition-delay: 0s, 0.5s;
   }
 
-  /* ═════════ the stolen word ═════════ */
-  .tag {
+  /* ═════════ the long years ═════════ */
+  .era-note {
     position: absolute;
-    left: 336px;
-    top: 234px;
-    padding: 3px 14px 2px;
+    left: 622px;
+    top: 404px;
+    width: 300px;
+    padding: 9px 14px 10px;
     font-family: var(--font-ui);
-    font-weight: 800;
-    font-size: 27px;
-    line-height: 1.1;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-    border-radius: 4px;
+    color: #001c3e;
+    background: rgba(255, 255, 255, 0.86);
+    border-left: 5px solid #003aff;
+    border-radius: 0 6px 6px 0;
+    box-shadow: 0 3px 10px rgba(0, 20, 80, 0.18);
     opacity: 0;
-    pointer-events: none;
-  }
-  .tag-liberal {
-    color: #fff;
-    background: #0b00d8;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
-    transform: translateY(-10px);
+    transform: translateX(-12px);
     transition:
       opacity 0.6s ease,
-      transform 2.6s cubic-bezier(0.6, 0, 0.3, 1),
-      background 2.6s ease;
+      transform 0.6s ease;
+    pointer-events: none;
   }
-  .tag-liberal.on {
+  .era-note.on {
     opacity: 1;
     transform: none;
   }
-  /* peeled off the Founders and stuck, crooked, on the Democrats */
-  .tag-liberal.moved {
-    transform: translate(10px, 520px) rotate(-7deg);
-    background: #ca1c10;
+  .era-note b {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #002ec8;
   }
-  .tag-classical {
-    left: 326px;
-    padding: 2px 8px 1px;
-    font-size: 20px;
+  .era-note span {
+    display: block;
+    font-size: 21px;
     font-weight: 600;
-    letter-spacing: 0.02em;
-    color: #0b00d8;
-    border: 2px dashed #0b00d8;
-    background: rgba(255, 255, 255, 0.7);
-    transition: opacity 0.8s ease 1.6s;
-  }
-  .tag-classical.on {
-    opacity: 1;
+    line-height: 1.22;
   }
 
   /* ═════════ the wall ═════════ */
@@ -821,8 +883,8 @@
 
   .flagname {
     position: absolute;
-    width: 106px;
-    margin-left: -53px;
+    width: 110px;
+    margin-left: -55px;
     padding: 4px 3px 3px;
     font-family: var(--font-ui);
     font-size: 17px;
@@ -848,7 +910,7 @@
   /* ═════════ the way back up ═════════ */
   .climb-glow {
     position: absolute;
-    left: 396px;
+    left: 383.5px;
     top: 150px;
     width: 312px;
     height: 330px;
@@ -879,13 +941,15 @@
     .layer,
     .card,
     .ball,
-    .tag,
+    .era-note,
     .brick,
     .usflag {
       transition-duration: 0.01s !important;
       transition-delay: 0s !important;
     }
     .usflag.sinking,
+    .l-founders.named,
+    .l-democrats.marked,
     .climb-glow.on {
       animation: none;
     }

@@ -31,10 +31,12 @@
     position: relative;
     min-height: 72vh;
     display: flex;
-    align-items: center;
+    /* hung from the top, not centred: the tagline then sits the same distance
+       under the masthead in every era, however tall the plates below it */
+    align-items: flex-start;
     justify-content: center;
     text-align: center;
-    padding: 4rem 1.5rem;
+    padding: 10.5rem 1.5rem 4rem;
     overflow: hidden;
   }
   .gate-hero {
@@ -76,7 +78,7 @@
     font-size: clamp(1.15rem, 1.84vw, 1.32rem);
     line-height: 1.75;
     font-style: italic;
-    color: color-mix(in srgb, var(--era-text) 78%, transparent);
+    color: var(--era-text);
   }
 
   .reveal {

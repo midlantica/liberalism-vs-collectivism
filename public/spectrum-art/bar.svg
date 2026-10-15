@@ -4,7 +4,7 @@
 <g id="Vertical Bar">
 <g id="Group 54">
 <g id="Union">
-<path d="M56.1524 6.6961e-07L112.306 32.0117L112.306 697.339L56.1533 729.352L0.000976944 697.339L8.31569e-06 32.0117L56.1524 6.6961e-07Z" fill="url(#paint0_linear_0_1)" style="mix-blend-mode:plus-lighter"/>
+<path d="M56.1524 6.6961e-07L112.306 32.0117L112.306 697.339L56.1533 729.352L0.000976944 697.339L8.31569e-06 32.0117L56.1524 6.6961e-07Z" fill="url(#paint0_linear_0_1)"/>
 </g>
 </g>
 </g>
@@ -16,7 +16,7 @@
 <stop offset="0.658654" stop-color="#003AFF"/>
 </linearGradient>
 <clipPath id="clip0_0_1">
-<rect width="1161" height="1080" fill="white" transform="translate(-496.57 933.605) rotate(-90)"/>
+<rect width="1161" height="1080" fill="white" transform="translate(-483.342 933.884) rotate(-90)"/>
 </clipPath>
 </defs>
 </svg>

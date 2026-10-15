@@ -350,12 +350,13 @@
   .plinth-text {
     columns: 2 15rem;
     column-gap: clamp(1.2rem, 2.6vw, 2.4rem);
-    font-size: clamp(0.92rem, min(1.35vw, 2.5vh), 1.2rem);
+    /* Baskerville sets wide: a touch smaller keeps the intro on one screen */
+    font-size: clamp(0.8rem, min(1.15vw, 2.05vh), 1.08rem);
   }
   .plinth-text p {
     margin: 0 0 0.8em;
     line-height: 1.42;
-    color: #d3cbb9;
+    color: #e6dfcf;
     break-inside: avoid;
   }
   .plinth-text em {
@@ -364,7 +365,7 @@
   .plinth-aside {
     padding-left: 0.8em;
     border-left: 3px solid #e8d9a8;
-    color: #b5ad9b !important;
+    color: #d0c9b8 !important;
   }
 
   .scroll-hint {
@@ -377,7 +378,7 @@
     font-size: 0.82rem;
     letter-spacing: 0.26em;
     text-transform: uppercase;
-    color: #a39b8a;
+    color: #bfb7a5;
   }
   .chevron {
     font-size: 1.1rem;
@@ -418,7 +419,7 @@
     text-align: center;
     font-style: italic;
     font-size: clamp(0.9rem, 2.2vh, 1.1rem);
-    color: #b5ad9b;
+    color: #d0c9b8;
   }
   .keep-how h3 {
     margin: 0 0 0.5em;

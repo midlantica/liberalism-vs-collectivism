@@ -103,7 +103,7 @@
     font-size: 1.1rem;
     font-style: italic;
     line-height: 1.5;
-    color: #cfc7b4;
+    color: #e4ddcb;
   }
 
   /* ── the hourglass ── */

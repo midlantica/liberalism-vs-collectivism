@@ -184,7 +184,7 @@
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #cfc7b4;
+    color: #e4ddcb;
     cursor: pointer;
     transition:
       background 0.3s ease,

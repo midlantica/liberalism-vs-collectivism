@@ -78,7 +78,11 @@
   }
   .cm-plate {
     padding: 1.1rem 1.25rem 1.15rem;
-    background: var(--era-surface, rgba(0, 0, 0, 0.36));
+    /* the plate sits on the gate's photograph: where an era's surface is
+       glass (Now), back it with the era's solid ground so the words read */
+    background:
+      var(--era-surface, rgba(0, 0, 0, 0.36)),
+      color-mix(in srgb, var(--era-chip, #000) 88%, transparent);
     border: 1px solid color-mix(in srgb, var(--era-accent) 30%, transparent);
     border-left: 3px solid var(--era-accent);
     border-radius: 6px;
@@ -89,7 +93,7 @@
     height: 12rem;
     object-fit: cover;
     object-position: center 12%;
-    filter: sepia(0.16) saturate(0.9);
+    filter: sepia(0.08);
     margin-bottom: 0.9rem;
     border-radius: 4px;
   }
@@ -114,7 +118,7 @@
     margin: 0.55rem 0 0;
     font-size: 0.95rem;
     line-height: 1.6;
-    color: color-mix(in srgb, var(--era-text) 86%, transparent);
+    color: var(--era-text);
   }
   .cm-owner {
     margin: 0.85rem 0 0;

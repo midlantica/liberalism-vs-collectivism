@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { acts, steps } from '~/data/spectrum'
+  import { acts, spending, steps } from '~/data/spectrum'
   import { typo } from '~/utils/typo'
 
   /**
@@ -58,6 +58,35 @@
 
   const act = computed(() => steps[step.value]!.act)
   const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI']
+
+  /* ── the bill: one number under each step of Act VI, and where it sits on
+        the long line. The line is drawn once; each step lights its own part. ── */
+  const SPARK = { w: 240, h: 54, pad: 5 }
+  const sx = (year: number) =>
+    SPARK.pad +
+    ((year - spending[0]![0]) / (spending.at(-1)![0] - spending[0]![0])) *
+      (SPARK.w - 2 * SPARK.pad)
+  const sy = (pct: number) =>
+    SPARK.h - SPARK.pad - (pct / 45) * (SPARK.h - 2 * SPARK.pad)
+  const path = (pts: typeof spending) =>
+    pts
+      .map(
+        ([y, p], i) => `${i ? 'L' : 'M'}${sx(y).toFixed(1)} ${sy(p).toFixed(1)}`
+      )
+      .join(' ')
+  const sparkAll = path(spending)
+  function bill(year: number) {
+    const upTo = spending.filter(([y]) => y <= year)
+    const [, pct] = upTo.at(-1)!
+    return {
+      year,
+      pct,
+      said: `${pct < 10 ? '≈ ' : ''}${pct}%`,
+      soFar: path(upTo),
+      x: sx(year),
+      y: sy(pct),
+    }
+  }
 
   function goToAct(a: number) {
     const i = steps.findIndex((s) => s.act === a)
@@ -128,6 +157,35 @@
           <p class="step-kicker">{{ typo(s.kicker) }}</p>
           <h3 class="step-title">{{ typo(s.title) }}</h3>
           <p class="step-text">{{ typo(s.text) }}</p>
+          <figure v-if="s.spend" class="bill">
+            <figcaption>
+              <span class="bill-label">Federal spending</span>
+              <b class="bill-num">{{ bill(s.spend).said }}</b>
+              <span class="bill-unit">of GDP in {{ s.spend }}</span>
+            </figcaption>
+            <svg
+              class="bill-spark"
+              :viewBox="`0 0 ${SPARK.w} ${SPARK.h}`"
+              role="img"
+              :aria-label="`Federal spending as a share of GDP, 1792 to 2024. In ${s.spend}: about ${bill(s.spend).pct} percent.`"
+            >
+              <line
+                class="bill-base"
+                :x1="SPARK.pad"
+                :x2="SPARK.w - SPARK.pad"
+                :y1="sy(0)"
+                :y2="sy(0)"
+              />
+              <path class="bill-all" :d="sparkAll" />
+              <path class="bill-sofar" :d="bill(s.spend).soFar" />
+              <circle
+                class="bill-dot"
+                :cx="bill(s.spend).x"
+                :cy="bill(s.spend).y"
+                r="4.5"
+              />
+            </svg>
+          </figure>
         </div>
       </article>
     </div>
@@ -206,7 +264,7 @@
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.04);
-    color: #8d8778;
+    color: #aca594;
     font-family: var(--font-ui);
     font-size: 0.66rem;
     font-weight: 600;
@@ -229,7 +287,7 @@
   }
   .act-chip:hover,
   .act-chip.done {
-    color: #cfc7b4;
+    color: #e4ddcb;
   }
   .act-chip.current {
     color: #14120f;
@@ -271,7 +329,7 @@
     font-size: 1.08rem;
     line-height: 1.65;
     font-style: italic;
-    color: #b5ad9b;
+    color: #d0c9b8;
   }
 
   .step {
@@ -303,7 +361,7 @@
     letter-spacing: 0;
   }
   .step-card {
-    opacity: 0.38;
+    opacity: 0.55;
     transition: opacity 0.5s ease;
   }
   .step.current .step-card {
@@ -330,7 +388,71 @@
     margin: 0;
     font-size: 1.02rem;
     line-height: 1.7;
-    color: #c8c0ae;
+    color: #e2dbcb;
+  }
+
+  /* ── the bill: a headline number and the line it sits on ── */
+  .bill {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    margin: 1.1rem 0 0;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(232, 217, 168, 0.22);
+  }
+  .bill figcaption {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-ui);
+    line-height: 1.1;
+  }
+  .bill-label,
+  .bill-unit {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #bfb7a5;
+  }
+  .bill-num {
+    margin: 0.1rem 0;
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #ece5d3;
+  }
+  .bill-spark {
+    flex: 1;
+    min-width: 0;
+    max-width: 15rem;
+    height: auto;
+    overflow: visible;
+  }
+  .bill-base {
+    stroke: rgba(255, 255, 255, 0.16);
+    stroke-width: 1;
+  }
+  .bill-all,
+  .bill-sofar {
+    fill: none;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .bill-all {
+    stroke: rgba(255, 255, 255, 0.2);
+  }
+  .bill-sofar {
+    stroke: #e2574c;
+  }
+  .bill-dot {
+    fill: #e2574c;
+    stroke: #100f0e;
+    stroke-width: 2;
   }
 
   /* ═════════ stacked: the chart pinned on top, the story beneath it ═════════ */

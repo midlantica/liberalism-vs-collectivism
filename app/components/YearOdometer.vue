@@ -91,7 +91,7 @@
     font-weight: 600;
     letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: #8d8778;
+    color: #aca594;
   }
   .od-year {
     display: flex;

@@ -122,7 +122,7 @@
     text-align: center;
     font-style: italic;
     font-size: clamp(0.95rem, 2.3vh, 1.15rem);
-    color: #a39b8a;
+    color: #bfb7a5;
   }
   .axis-labels {
     display: flex;
@@ -146,7 +146,7 @@
     font-size: clamp(0.72rem, 1.9vh, 0.95rem);
     font-weight: 500;
     letter-spacing: 0.1em;
-    color: #a39b8a;
+    color: #bfb7a5;
   }
   .end-state b {
     color: #d97070;

@@ -7,7 +7,7 @@
 </g>
 </g>
 <defs>
-<filter id="filter0_d_0_1" x="-5.42402e-05" y="6.79493e-06" width="40.1461" height="28.9503" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter0_d_0_1" x="-5.42402e-05" y="6.79493e-06" width="40.1459" height="28.9503" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset/>

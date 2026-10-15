@@ -293,7 +293,9 @@
     font-size: 1.7rem;
     line-height: 1.2;
     flex: none;
-    filter: saturate(0.85);
+    /* glyphs with no colour emoji (cuneiform 𒀭) are drawn in the text colour:
+       give them the era's ink, not the page's pale default */
+    color: var(--era-text);
   }
   .meta {
     display: flex;
@@ -307,7 +309,6 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     color: var(--era-accent);
-    text-transform: uppercase;
   }
   .cat {
     font-family: var(--font-ui);
@@ -338,7 +339,7 @@
     border-radius: 4px;
     border: 1px solid color-mix(in srgb, var(--era-accent) 30%, transparent);
     /* a common tone, so pictures from forty centuries sit together */
-    filter: sepia(0.16) saturate(0.9);
+    filter: sepia(0.08);
   }
 
   /* ── the plate: a framed picture on the open side of the road ── */
@@ -369,7 +370,7 @@
     border: 1px solid color-mix(in srgb, var(--era-accent) 45%, transparent);
     border-radius: 3px;
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
-    filter: sepia(0.16) saturate(0.9);
+    filter: sepia(0.08);
   }
   /* hung by hand: never quite square */
   .side-right .plate img {
@@ -392,7 +393,7 @@
     margin: 0.65rem 0 0;
     font-size: 0.92rem;
     line-height: 1.6;
-    color: color-mix(in srgb, var(--era-text) 82%, transparent);
+    color: var(--era-text);
   }
 
   .source {
