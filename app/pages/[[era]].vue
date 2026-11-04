@@ -240,8 +240,22 @@
     <!-- ═══════════════ CODA — the page closes where it opened ═══════════════ -->
     <footer class="plinth coda">
       <h2 class="plinth-title">
-        <span>The rarest thing in history…</span>
-        <span>and it is ours to keep, or to lose</span>
+        <span
+          >For five thousand years,<br class="mobile-break" />
+          mankind dreamed of freedom.</span
+        >
+        <span
+          >Then, for one brief moment,<br class="mobile-break" />
+          we held it in our hands.</span
+        >
+        <span
+          >We became the freest,<br class="mobile-break" />
+          most flourishing people in history.</span
+        >
+        <span
+          >Now it is slipping away.<br class="mobile-break" />
+          What will we do to keep it?</span
+        >
       </h2>
 
       <FreedomAxis
@@ -324,13 +338,13 @@
     min-height: 100vh;
     min-height: 100svh;
   }
-  /* two lines, one size, one weight */
+  /* compact coda headline: dramatic, but subordinate to the finale */
   .plinth-title {
     margin: 0;
     text-align: center;
     font-family: var(--font-headline);
     font-weight: 400;
-    font-size: clamp(2rem, min(5.2vw, 8.6vh), 4.6rem);
+    font-size: clamp(1.15rem, min(2.6vw, 4.3vh), 2.3rem);
     line-height: 1.02;
     letter-spacing: 0.005em;
     color: #ece5d3;
@@ -339,8 +353,12 @@
     display: block;
   }
   .plinth-title span + span {
+    margin-top: 0.18em;
     font-style: italic;
     color: #d9c9a8;
+  }
+  .mobile-break {
+    display: none;
   }
   .plinth-axis {
     margin-top: clamp(0.9rem, 3.2vh, 2rem);
@@ -453,6 +471,28 @@
   }
 
   @media (max-width: 900px) {
+    .plinth-title {
+      max-width: 24rem;
+      font-size: clamp(1.45rem, 6vw, 1.8rem);
+      line-height: 1.12;
+    }
+    .plinth-title span + span {
+      margin-top: 0.32em;
+    }
+    .mobile-break {
+      display: initial;
+    }
+    .plinth-axis {
+      margin-top: clamp(1.5rem, 5vh, 2.5rem);
+    }
+    .plinth-axis :deep(.axis-note) {
+      max-width: 22rem;
+      margin-right: auto;
+      margin-bottom: 1.2rem;
+      margin-left: auto;
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
     .plinth-text {
       columns: 1;
     }
