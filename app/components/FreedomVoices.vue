@@ -27,6 +27,69 @@
       ],
     },
     {
+      id: 'thatcher-free-society',
+      speaker: 'Margaret Thatcher',
+      occasion: 'The Free Society',
+      date: 'October 10, 1975',
+      videoId: 'cVje4C1nTt0',
+      cues: [
+        {
+          text: 'Some Socialists seem to believe that people should be numbers in a State computer. We believe they should be individuals.',
+        },
+        {
+          text: 'We are all unequal. No one, thank heavens, is like anyone else, however much the Socialists may pretend otherwise. We believe that everyone has the right to be unequal—but to us every human being is equally important.',
+        },
+        {
+          text: 'Engineers, miners, manual workers, shop assistants, farm workers, postmen, housewives—these are the essential foundations of our society. Without them there would be no nation.',
+        },
+      ],
+    },
+    {
+      id: 'hayek-origins',
+      speaker: 'Friedrich A. Hayek',
+      occasion: 'On The Road to Serfdom',
+      date: 'Archival interview',
+      videoId: '3r4vFnPCCjU',
+      cues: [
+        {
+          text: 'The individual knows very little. We all benefit from knowledge that no single mind possesses, communicated through traditions, institutions, and the free choices of millions of people.',
+        },
+        {
+          text: 'A liberal society does not promise that we can design every result. It gives people room to use what they know, discover what none of us yet knows, and carry progress farther than any central authority could plan.',
+        },
+      ],
+    },
+    {
+      id: 'friedman-stay-free',
+      speaker: 'Milton Friedman',
+      occasion: 'Free to Choose: How to Stay Free',
+      date: '1980',
+      videoId: '4PntXDxC9Bw',
+      cues: [
+        {
+          text: 'You don’t have to walk these corridors very long before you begin to realize that the concentration of power in the hands of a few people, however well-intentioned, is a real threat to the freedom of the individual.',
+        },
+        {
+          text: 'What we need is widespread public recognition that the central government should be limited to its basic functions. Voluntary cooperation—through the market and in other ways—is a far better way to solve our problems than turning them over to government.',
+        },
+      ],
+    },
+    {
+      id: 'sowell-free-man',
+      speaker: 'Thomas Sowell',
+      occasion: 'A Free Man',
+      date: 'Recorded December 19, 2024',
+      videoId: 'KMTWDEYsRVE',
+      cues: [
+        {
+          text: 'I was a Marxist. After taking Milton Friedman’s course, I was still a Marxist. What began to change my mind was working in government and seeing that institutions respond to their own incentives—not simply to the hopes attached to them.',
+        },
+        {
+          text: 'The crucial question is not what policy sounds compassionate. It is what actually happens after people, with all their different knowledge and incentives, begin responding to it.',
+        },
+      ],
+    },
+    {
       id: 'reagan-up-down',
       speaker: 'Ronald Reagan',
       occasion: 'A Time for Choosing',
