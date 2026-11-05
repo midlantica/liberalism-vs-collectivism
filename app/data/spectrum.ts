@@ -113,7 +113,7 @@ export const steps: Step[] = [
     act: 1,
     kicker: 'But not all were free',
     title: 'The promise outran the practice.',
-    text: "Slavery had been a constant of every civilization on Earth, and the new republic did not end it. The Constitution promised more than the country yet delivered. Collecting on that promise would take eighty years and some 600,000 lives — and it was the Founders' own words that were used to demand it.",
+    text: "Slavery had been a constant of every civilization on Earth, and the new republic did not end it. Winning independence from the British Empire had taken everything the colonies had. The Constitution promised more than the country yet delivered. Collecting on that promise would take eighty years and some 600,000 lives — and it was the Founders' own words that were used to demand it.",
     cam: { x: 270, y: 190, w: 660, h: 340 },
   },
 

@@ -368,21 +368,23 @@
     opacity: 1;
   }
   .step-kicker {
-    margin: 0 0 0.45rem;
-    font-family: var(--font-ui);
-    font-size: 0.82rem;
+    margin: 0 0 0.6rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.0875rem, 1.725vw, 1.425rem);
+    font-style: italic;
     font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #7aa3e8;
+    line-height: 1;
+    color: #ece5d3;
   }
   .step-title {
-    margin: 0 0 0.8rem;
-    font-family: var(--font-display);
-    font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+    margin: 0 0 0.45rem;
+    font-family: var(--font-ui);
+    font-size: 1.1rem;
     font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7aa3e8;
     line-height: 1.15;
-    color: #ece5d3;
   }
   .step-text {
     margin: 0;
@@ -453,6 +455,13 @@
     fill: #e2574c;
     stroke: #100f0e;
     stroke-width: 2;
+  }
+
+  @media (min-width: 901px) {
+    .story-title {
+      font-size: clamp(2rem, 3vw, 2.7rem);
+      white-space: nowrap;
+    }
   }
 
   /* ═════════ stacked: the chart pinned on top, the story beneath it ═════════ */
