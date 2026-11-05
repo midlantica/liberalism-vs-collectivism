@@ -47,6 +47,20 @@
       accent: '#e05252',
       bg: 'linear-gradient(135deg, #101426 0%, #3a1010 100%)',
     },
+    {
+      id: 'dream',
+      label: 'Dream of Freedom',
+      targetId: 'dream',
+      accent: '#c9aa68',
+      bg: 'linear-gradient(135deg, #160f11 0%, #11141e 100%)',
+    },
+    {
+      id: 'fight',
+      label: 'Fight for Freedom',
+      targetId: 'fight',
+      accent: '#7aa8f0',
+      bg: 'linear-gradient(135deg, #151321 0%, #171412 100%)',
+    },
   ]
 
   function toTop() {
@@ -132,8 +146,8 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    overflow-y: auto;
+    justify-content: flex-start;
+    overflow-y: hidden;
     scrollbar-width: none;
   }
   .rail-list::-webkit-scrollbar {
@@ -142,17 +156,17 @@
 
   /* a name between two hairlines — nothing else */
   .rail-box {
-    flex: none;
+    flex: 1 1 0;
+    min-height: 0;
     width: 100%;
-    padding: clamp(0.4rem, 1.75vh, 0.82rem) 0.2rem
-      clamp(0.36rem, 1.6vh, 0.74rem);
+    padding: clamp(0.06rem, 0.32vh, 0.18rem) 0.1rem;
     border: none;
     border-top: 1px solid rgba(255, 255, 255, 0.2);
     background: none;
     font-family: 'Stint Ultra Condensed', var(--font-ui);
-    font-size: 1rem;
-    line-height: 1;
-    letter-spacing: 0.09em;
+    font-size: clamp(0.7rem, 1.32vh, 0.92rem);
+    line-height: 0.92;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     color: #e9e2d4;
     cursor: pointer;
@@ -175,12 +189,12 @@
   .to-top {
     flex: none;
     width: 100%;
-    padding: 0.9rem 0.2rem 0.85rem;
+    padding: clamp(0.3rem, 0.72vh, 0.48rem) 0.15rem;
     border: none;
     border-top: 1px solid rgba(255, 255, 255, 0.2);
     background: rgba(0, 0, 0, 0.3);
     font-family: var(--font-ui);
-    font-size: 0.7rem;
+    font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -219,11 +233,13 @@
       overflow-y: hidden;
     }
     .rail-box {
+      flex: none;
       width: auto;
       padding: 0 0.95rem;
       border-top: none;
       border-left: 1px solid rgba(255, 255, 255, 0.2);
       font-size: 0.95rem;
+      letter-spacing: 0.055em;
     }
     .rail-box:last-child {
       border-bottom: none;

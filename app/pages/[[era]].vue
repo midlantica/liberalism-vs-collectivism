@@ -25,6 +25,8 @@
         'now',
         'reckoning',
         'spectrum',
+        'dream',
+        'fight',
       ].includes(String(p))
     },
   })
@@ -81,6 +83,8 @@
   const chromeAccent = computed(() => {
     if (activeEra.value === 'spectrum') return '#e05252'
     if (activeEra.value === 'reckoning') return '#c8362a'
+    if (activeEra.value === 'dream') return '#c9aa68'
+    if (activeEra.value === 'fight') return '#7aa8f0'
     const era = eras.find((e) => e.id === activeEra.value)
     return era ? (era.theme.chromeAccent ?? era.theme.accent) : '#e8d9a8'
   })
@@ -114,7 +118,7 @@
     const target = route.params.era ? String(route.params.era) : ''
     if (target) {
       const el = document.getElementById(
-        target === 'spectrum' || target === 'reckoning'
+        ['spectrum', 'reckoning', 'dream', 'fight'].includes(target)
           ? target
           : `era-${target}`
       )
@@ -175,7 +179,7 @@
 <template>
   <div class="site">
     <EraRail :active-era="activeEra">
-      <YearOdometer v-show="activeEra !== 'spectrum'" />
+      <YearOdometer />
     </EraRail>
 
     <!-- ═══════════════ INTRODUCTION — one screen, no scrolling ═══════════════ -->
@@ -237,63 +241,75 @@
     <!-- ═══════════════ THE SPECTRUM (animated finale) ═══════════════ -->
     <SpectrumFinale />
 
-    <!-- ═══════════════ CODA — the page closes where it opened ═══════════════ -->
-    <footer class="plinth coda">
-      <h2 class="plinth-title">
-        <span
-          >For five thousand years,<br class="mobile-break" />
-          mankind dreamed of freedom.</span
-        >
-        <span
-          >Then, for one brief moment,<br class="mobile-break" />
-          we held it in our hands.</span
-        >
-        <span
-          >We became the freest,<br class="mobile-break" />
-          most flourishing people in history.</span
-        >
-        <span
-          >Now it is slipping away.<br class="mobile-break" />
-          What will we do to keep it?</span
-        >
-      </h2>
-
-      <FreedomAxis
-        class="plinth-axis"
-        note="The spine was red for five thousand years and blue for a moment. Which way it turns next is not written anywhere. It is chosen."
+    <!-- ═══════════════ THE DREAM OF FREEDOM ═══════════════ -->
+    <section id="dream" class="coda-declaration" data-era="dream">
+      <EraStickyHeader
+        name="Dream of Freedom"
+        detail="Voices across the generations"
+        accent="#c9aa68"
       />
+      <div class="dream-content">
+        <h2 class="declaration">
+          <span class="declaration-first">
+            Mankind dreamed of <em>freedom</em> for five thousand years.
+          </span>
+        </h2>
 
-      <div class="keep">
-        <figure class="keep-art">
-          <FreedomTemple />
-          <figcaption>
-            To the future and beyond — or back to the ash heap.
-          </figcaption>
-        </figure>
-        <div class="keep-how">
-          <h3>How to keep it</h3>
-          <ol>
-            <li>
-              <b>Keep power divided.</b> Distrust anyone who wants it gathered
-              in one place “just this once.”
-            </li>
-            <li>
-              <b>Guard the words.</b> Liberal means free. Do not let it mean its
-              opposite.
-            </li>
-            <li>
-              <b>Defend the speech you hate.</b> It is the only kind that ever
-              needs defending.
-            </li>
-            <li>
-              <b>Ask what it costs, and who decides.</b> Every program is a
-              brick. Count them.
-            </li>
-            <li>
-              <b>Teach your children how rare this is.</b> Nobody misses what
-              they were never told they had.
-            </li>
-          </ol>
+        <FreedomVoices />
+      </div>
+    </section>
+
+    <!-- ═══════════════ THE FIGHT FOR FREEDOM ═══════════════ -->
+    <footer id="fight" class="plinth coda" data-era="fight">
+      <EraStickyHeader
+        name="Fight for Freedom"
+        detail="The work of every generation"
+        accent="#7aa8f0"
+      />
+      <div class="fight-content">
+        <div class="keep">
+          <figure class="keep-art">
+            <FreedomTemple />
+            <figcaption>
+              To the future and beyond — or back to the ash heap.
+            </figcaption>
+          </figure>
+          <div class="keep-how">
+            <h2>Fight for Freedom</h2>
+            <blockquote>
+              “All organizations that are not actually right-wing will over time
+              become left-wing.”
+              <cite>
+                O’Sullivan’s First Law
+                <span
+                  >(also often called or mixed up with Conquest’s Second
+                  Law)</span
+                >
+              </cite>
+            </blockquote>
+            <ol>
+              <li>
+                <b>Keep power divided.</b> Distrust anyone who wants it gathered
+                in one place “just this once.”
+              </li>
+              <li>
+                <b>Guard the words.</b> Liberal means free. Do not let it mean
+                its opposite.
+              </li>
+              <li>
+                <b>Defend the speech you hate.</b> It is the only kind that ever
+                needs defending.
+              </li>
+              <li>
+                <b>Ask what it costs, and who decides.</b> Every program is a
+                brick. Count them.
+              </li>
+              <li>
+                <b>Teach your children how rare this is.</b> Nobody misses what
+                they were never told they had.
+              </li>
+            </ol>
+          </div>
         </div>
       </div>
 
@@ -357,9 +373,6 @@
     font-style: italic;
     color: #d9c9a8;
   }
-  .mobile-break {
-    display: none;
-  }
   .plinth-axis {
     margin-top: clamp(0.9rem, 3.2vh, 2rem);
     max-width: 78rem;
@@ -413,10 +426,66 @@
     }
   }
 
+  /* ═══════════════ THE CHOICE — a full-screen typographic pause ═══════════════ */
+  .coda-declaration {
+    min-height: 100vh;
+    min-height: 100svh;
+    background:
+      radial-gradient(
+        ellipse 70% 65% at 75% 20%,
+        rgba(67, 82, 137, 0.2),
+        transparent 70%
+      ),
+      linear-gradient(135deg, #160f11 0%, #11141e 58%, #0d1018 100%);
+  }
+  .dream-content {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.75rem, 1.8vh, 1.4rem);
+    padding: clamp(8rem, 15vh, 10rem) clamp(1.4rem, 5vw, 5rem)
+      clamp(2rem, 4.5vh, 4rem);
+  }
+  .declaration {
+    position: relative;
+    top: -1em;
+    width: min(100%, 76rem);
+    margin: 0 0 -0.65em;
+    font-family: var(--font-headline);
+    font-weight: 400;
+    text-align: center;
+    color: #ece5d3;
+  }
+  .declaration > span {
+    display: block;
+  }
+  .declaration-first {
+    font-size: clamp(1.454rem, min(2.372vw, 3.672vh), 2.41rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .declaration-first em {
+    color: #f1dfae;
+  }
+
   /* ═══════════════ CODA ═══════════════ */
   .coda {
     min-height: 100vh;
     min-height: 100svh;
+    display: block;
+    padding: 0;
+  }
+  .fight-content {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(8rem, 15vh, 10rem) clamp(1.2rem, 3.4vw, 3rem)
+      clamp(1rem, 3vh, 2.4rem);
   }
   .keep {
     display: grid;
@@ -425,7 +494,7 @@
     gap: clamp(1.4rem, 4vw, 3.6rem);
     width: 100%;
     max-width: 62rem;
-    margin-top: clamp(0.9rem, 3vh, 2rem);
+    margin: 0;
   }
   .keep-art {
     margin: 0;
@@ -439,12 +508,39 @@
     font-size: clamp(0.9rem, 2.2vh, 1.1rem);
     color: #d0c9b8;
   }
-  .keep-how h3 {
+  .keep-how h2 {
     margin: 0 0 0.5em;
     font-family: var(--font-headline);
     font-weight: 400;
     font-size: clamp(1.5rem, 4.4vh, 2.3rem);
     color: #e8d9a8;
+  }
+  .keep-how blockquote {
+    margin: 0 0 clamp(0.8rem, 2vh, 1.2rem);
+    padding: 0.15rem 0 0.15rem 1rem;
+    border-left: 2px solid rgba(122, 168, 240, 0.62);
+    font-family: var(--font-body);
+    font-size: clamp(0.82rem, min(1.05vw, 1.9vh), 0.98rem);
+    font-style: italic;
+    line-height: 1.48;
+    color: #d8d0c0;
+  }
+  .keep-how cite {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--font-ui);
+    font-size: 0.72em;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #8eb2eb;
+  }
+  .keep-how cite span {
+    display: block;
+    margin-top: 0.2rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #aaa291;
   }
   .keep-how ol {
     margin: 0;
@@ -466,8 +562,7 @@
     color: #ece5d3;
   }
   .coda :deep(.credits) {
-    margin-top: auto;
-    padding-top: 1rem;
+    padding: 1rem clamp(1.2rem, 3.4vw, 3rem);
   }
 
   @media (max-width: 900px) {
@@ -478,9 +573,6 @@
     }
     .plinth-title span + span {
       margin-top: 0.32em;
-    }
-    .mobile-break {
-      display: initial;
     }
     .plinth-axis {
       margin-top: clamp(1.5rem, 5vh, 2.5rem);
@@ -498,6 +590,7 @@
     }
     .keep {
       grid-template-columns: 1fr;
+      margin: 0;
     }
     .keep-art {
       justify-self: center;

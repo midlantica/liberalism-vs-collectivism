@@ -98,6 +98,13 @@
 
 <template>
   <section id="spectrum" class="finale" data-era="spectrum">
+    <EraStickyHeader
+      class="finale-sticky"
+      name="Dueling Spectrums"
+      detail="The political map redrawn"
+      accent="#e05252"
+    />
+
     <!-- ═════════ the pinned chart ═════════ -->
     <div ref="stageEl" class="stage-col">
       <div class="stage-box">
@@ -210,6 +217,10 @@
       ),
       #100f0e;
   }
+  .finale-sticky {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
 
   /* ═════════ the pinned chart ═════════ */
   .stage-col {
@@ -222,7 +233,7 @@
     height: 100dvh;
     display: flex;
     flex-direction: column;
-    padding: 0.8rem 0.9rem 0.7rem 0.4rem;
+    padding: clamp(7.5rem, 14vh, 9rem) 0.9rem 0.7rem 0.4rem;
     gap: 0.7rem;
   }
   .stage-box {
@@ -306,7 +317,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 5rem 0 2rem;
+    padding: clamp(7.5rem, 14vh, 9rem) 0 2rem;
   }
   .story-kicker {
     margin: 0 0 0.8rem;

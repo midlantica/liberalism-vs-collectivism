@@ -68,7 +68,6 @@
 
 <template>
   <div class="odometer" aria-live="off">
-    <span class="od-label">The year</span>
     <span class="od-year">
       <b>{{ shown.n }}</b>
       <i>{{ shown.era }}</i>
@@ -81,35 +80,26 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.1rem;
-    padding: 1rem 0.3rem 0.85rem;
+    padding: 0.42rem 0.25rem 0.38rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  .od-label {
-    font-family: var(--font-ui);
-    font-size: 0.58rem;
-    font-weight: 600;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: #aca594;
   }
   .od-year {
     display: flex;
     align-items: baseline;
-    gap: 0.3rem;
+    gap: 0.2rem;
     font-family: var(--font-display);
     color: #ece5d3;
   }
   .od-year b {
-    font-size: 1.35rem;
+    font-size: 0.9rem;
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 0.95;
     font-variant-numeric: tabular-nums;
   }
   .od-year i {
     font-family: var(--font-ui);
     font-style: normal;
-    font-size: 0.7rem;
+    font-size: 0.47rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     color: #b09a8a;
@@ -124,14 +114,11 @@
       border-bottom: none;
       border-right: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .od-label {
-      display: none;
-    }
     .od-year b {
-      font-size: 1.1rem;
+      font-size: 0.73rem;
     }
     .od-year i {
-      font-size: 0.56rem;
+      font-size: 0.37rem;
     }
   }
 </style>

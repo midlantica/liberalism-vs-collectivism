@@ -72,6 +72,19 @@
   const pct = (n: number) => `${(n / MAX) * 100}%`
 
   const poster = '/images/history/reckoning.webp'
+  const posterModal = ref<HTMLDialogElement | null>(null)
+
+  function openPoster() {
+    posterModal.value?.showModal()
+  }
+
+  function closePoster() {
+    posterModal.value?.close()
+  }
+
+  function closeFromBackdrop(event: MouseEvent) {
+    if (event.target === posterModal.value) closePoster()
+  }
 </script>
 
 <template>
@@ -121,12 +134,12 @@
       </div>
 
       <div class="rk-side">
-        <a
+        <button
+          type="button"
           class="rk-photo"
-          :href="poster"
-          target="_blank"
-          rel="noopener"
-          title="Open the graphic full size"
+          title="Enlarge the graphic"
+          aria-label="Enlarge History’s Deadliest Dictators graphic"
+          @click="openPoster"
         >
           <img
             :src="poster"
@@ -135,7 +148,7 @@
             alt="History’s Deadliest Dictators: a pyramid of twenty-one portraits, each with a death toll, from Mao Zedong (65 million), Stalin (30 million) and Hitler (20 million) at the top down to Hoxha and Ceaușescu. Totals: Communism and Socialism about 110 million, Fascism about 27 million, other dictatorships about 10 million."
             loading="lazy"
           />
-        </a>
+        </button>
         <p class="rk-verdict">
           The deadliest government in recorded history was a government of the
           Left: a Western ideology, exported, and followed to its conclusion.
@@ -155,6 +168,28 @@
       Conquest) and no two historians agree. Famine deaths by policy are counted
       alongside executions and camps.
     </p>
+
+    <dialog
+      ref="posterModal"
+      class="poster-modal"
+      aria-label="History’s Deadliest Dictators, enlarged"
+      @click="closeFromBackdrop"
+    >
+      <button
+        type="button"
+        class="poster-close"
+        aria-label="Close enlarged graphic"
+        @click="closePoster"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+      <img
+        :src="poster"
+        width="1122"
+        height="1402"
+        alt="History’s Deadliest Dictators: a pyramid of twenty-one portraits and their attributed death tolls."
+      />
+    </dialog>
   </section>
 </template>
 
@@ -345,6 +380,10 @@
   .rk-photo {
     display: inline-block;
     max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
   }
   .rk-photo img {
     display: block;
@@ -355,6 +394,76 @@
     border: 1px solid rgba(232, 154, 146, 0.4);
     border-radius: 3px;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease;
+  }
+  .rk-photo:hover img,
+  .rk-photo:focus-visible img {
+    transform: scale(1.012);
+    border-color: rgba(232, 154, 146, 0.85);
+  }
+  .rk-photo:focus-visible {
+    outline: 2px solid #e89a92;
+    outline-offset: 5px;
+  }
+
+  /* ── full-size poster lightbox ── */
+  .poster-modal {
+    width: auto;
+    max-width: min(94vw, 58rem);
+    height: auto;
+    max-height: 94vh;
+    margin: auto;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    color: #fff;
+  }
+  .poster-modal::backdrop {
+    background: rgba(3, 3, 3, 0.88);
+    backdrop-filter: blur(5px);
+  }
+  .poster-modal img {
+    display: block;
+    width: auto;
+    max-width: min(90vw, 58rem);
+    height: auto;
+    max-height: 90vh;
+    margin: auto;
+    object-fit: contain;
+    box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.75);
+  }
+  .poster-close {
+    position: absolute;
+    z-index: 1;
+    top: -1.1rem;
+    right: -1.1rem;
+    width: 2.65rem;
+    height: 2.65rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    border-radius: 50%;
+    background: #171514;
+    color: #f6efe3;
+    font-family: Arial, sans-serif;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.55);
+  }
+  .poster-close:hover,
+  .poster-close:focus-visible {
+    border-color: #e89a92;
+    background: #8f211d;
+    outline: none;
+  }
+  .poster-close span {
+    transform: translateY(-0.06em);
   }
   .rk-verdict {
     margin: clamp(0.5rem, 2vh, 1.1rem) 0 0;
@@ -401,6 +510,16 @@
     .rk-line {
       flex-wrap: wrap;
       gap: 0 1rem;
+    }
+    .poster-close {
+      top: 0.45rem;
+      right: 0.45rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rk-photo img {
+      transition: none;
     }
   }
 </style>
