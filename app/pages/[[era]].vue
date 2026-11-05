@@ -275,7 +275,6 @@
             </figcaption>
           </figure>
           <div class="keep-how">
-            <h2>Fight for Freedom</h2>
             <blockquote>
               “All organizations that are not actually right-wing will over time
               become left-wing.”
@@ -507,13 +506,6 @@
     font-style: italic;
     font-size: clamp(0.9rem, 2.2vh, 1.1rem);
     color: #d0c9b8;
-  }
-  .keep-how h2 {
-    margin: 0 0 0.5em;
-    font-family: var(--font-headline);
-    font-weight: 400;
-    font-size: clamp(1.5rem, 4.4vh, 2.3rem);
-    color: #e8d9a8;
   }
   .keep-how blockquote {
     margin: 0 0 clamp(0.8rem, 2vh, 1.2rem);
