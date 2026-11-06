@@ -26,15 +26,10 @@
   }
   :root {
     transition: --chrome-accent 1.2s ease;
-    --font-display:
-      'Libre Baskerville', 'Baskerville', 'Palatino', Georgia, serif;
-    --font-body: 'Libre Baskerville', 'Baskerville', Georgia, serif;
-    /* narrow and tall: the headline face, for big type in little room */
-    --font-headline: 'Instrument Serif', 'Libre Baskerville', Georgia, serif;
-    /* Condensed UI face — fits far more copy into tight chart spaces */
-    --font-ui:
-      'Barlow Condensed', 'Barlow Semi Condensed', 'Helvetica Neue', Arial,
-      sans-serif;
+    --font-display: 'Khand', 'Arial Narrow', sans-serif;
+    --font-body: 'Kay Pho Du', Georgia, serif;
+    --font-headline: 'Khand', 'Arial Narrow', sans-serif;
+    --font-ui: 'Khand', 'Arial Narrow', sans-serif;
     /* the era rail owns this much of the page — a column on the right, or on
      a phone a strip along the bottom. Everything else is laid out around it. */
     --rail-w: 7rem;
@@ -47,39 +42,18 @@
     }
   }
 
-  /* Era heading faces reach the page through a custom property (--era-display),
-   which the fonts module cannot see. Naming each one here, in a real
-   font-family declaration, is what makes it load them. */
-  /* (one rule per face: only the first family in a declaration is picked up) */
-  .era-face-1 {
-    font-family: 'Cinzel';
-  }
-  .era-face-2 {
-    font-family: 'Almendra';
-  }
-  .era-face-3 {
-    font-family: 'Cormorant Garamond';
-  }
-  .era-face-4 {
-    font-family: 'IM Fell English';
-  }
-  .era-face-5 {
-    font-family: 'Rokkitt';
-  }
-  .site-face-1 {
-    font-family: 'Libre Baskerville';
-  }
-  .site-face-2 {
-    font-family: 'Instrument Serif';
-  }
-  .era-face-6 {
-    font-family: 'Oswald';
-  }
-
   *,
   *::before,
   *::after {
     box-sizing: border-box;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-headline);
   }
 
   html {

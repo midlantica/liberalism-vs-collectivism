@@ -100,8 +100,7 @@
   .tg-line {
     margin: 0.4rem 0 0;
     font-family: var(--font-body);
-    font-size: 1.1rem;
-    font-style: italic;
+    font-size: 1rem;
     line-height: 1.5;
     color: #e4ddcb;
   }

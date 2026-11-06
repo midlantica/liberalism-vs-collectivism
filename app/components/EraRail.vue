@@ -163,7 +163,8 @@
     border: none;
     border-top: 1px solid rgba(255, 255, 255, 0.2);
     background: none;
-    font-family: 'Stint Ultra Condensed', var(--font-ui);
+    font-family: 'Khand', var(--font-ui);
+    font-weight: 500;
     font-size: clamp(0.7rem, 1.32vh, 0.92rem);
     line-height: 0.92;
     letter-spacing: 0.07em;

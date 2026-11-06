@@ -75,7 +75,6 @@
     // material — only set where the era defines it, so the fallbacks apply
     '--era-surface': props.era.theme.surface,
     '--era-chip': props.era.theme.chip,
-    '--era-display': props.era.theme.display,
     '--era-chrome-accent':
       props.era.theme.chromeAccent ?? props.era.theme.accent,
   }))
@@ -230,7 +229,7 @@
   }
   /* the masthead is the era's only heading now, so it is set large */
   .es-name {
-    font-family: var(--era-display, var(--font-display));
+    font-family: var(--font-headline);
     font-size: clamp(1.9rem, 3.2vw, 2.6rem);
     font-weight: 700;
     line-height: 1.1;
@@ -246,7 +245,7 @@
     gap: 0.1rem 1.4rem;
     font-family: var(--font-ui);
     font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.16em;
     text-transform: uppercase;
   }

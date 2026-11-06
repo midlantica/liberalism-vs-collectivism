@@ -579,6 +579,15 @@ export const images: Record<string, SiteImage> = {
     license: 'Public domain',
     page: 'https://commons.wikimedia.org/wiki/File:Drive_to_the_Collective_Farm.jpg',
   },
+  'man-modern-america': {
+    src: '/images/history/man-modern-america.webp',
+    w: 599,
+    h: 353,
+    title: 'Family Group',
+    artist: 'Harry Walker',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Family_Group.jpg',
+  },
   'manifest-destiny': {
     src: '/images/history/manifest-destiny.webp',
     w: 900,

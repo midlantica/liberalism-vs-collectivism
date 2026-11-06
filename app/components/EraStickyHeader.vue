@@ -53,7 +53,7 @@
       transform 0.4s ease;
   }
   .es-name {
-    font-family: var(--font-display);
+    font-family: var(--font-headline);
     font-size: clamp(1.9rem, 3.2vw, 2.6rem);
     font-weight: 700;
     line-height: 1.1;
@@ -63,7 +63,7 @@
   .es-sub {
     font-family: var(--font-ui);
     font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.16em;
     text-transform: uppercase;
   }

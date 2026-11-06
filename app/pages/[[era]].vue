@@ -244,7 +244,7 @@
     <!-- ═══════════════ THE DREAM OF FREEDOM ═══════════════ -->
     <section id="dream" class="coda-declaration" data-era="dream">
       <EraStickyHeader
-        name="Dream of Freedom"
+        name="The Dream of Freedom"
         detail="Voices across the generations"
         accent="#c9aa68"
       />
@@ -262,7 +262,7 @@
     <!-- ═══════════════ THE FIGHT FOR FREEDOM ═══════════════ -->
     <footer id="fight" class="plinth coda" data-era="fight">
       <EraStickyHeader
-        name="Fight for Freedom"
+        name="The Fight for Freedom"
         detail="The work of every generation"
         accent="#7aa8f0"
       />
@@ -359,7 +359,7 @@
     text-align: center;
     font-family: var(--font-headline);
     font-weight: 400;
-    font-size: clamp(1.15rem, min(2.6vw, 4.3vh), 2.3rem);
+    font-size: clamp(2.3rem, min(5.2vw, 8.6vh), 4.6rem);
     line-height: 1.02;
     letter-spacing: 0.005em;
     color: #ece5d3;
@@ -560,7 +560,7 @@
   @media (max-width: 900px) {
     .plinth-title {
       max-width: 24rem;
-      font-size: clamp(1.45rem, 6vw, 1.8rem);
+      font-size: clamp(2.9rem, 12vw, 3.6rem);
       line-height: 1.12;
     }
     .plinth-title span + span {

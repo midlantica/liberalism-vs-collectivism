@@ -40,13 +40,15 @@
           alt=""
           loading="lazy"
         />
-        <p v-if="m.lane" class="cm-lane">{{ laneLabel[m.lane] }}</p>
-        <p class="cm-status">{{ m.status }}</p>
-        <p class="cm-who">{{ typo(m.who) }}</p>
-        <p class="cm-owner">
-          <span>Who owns his labour</span>
-          {{ m.owner }}
-        </p>
+        <div class="cm-copy">
+          <p v-if="m.lane" class="cm-lane">{{ laneLabel[m.lane] }}</p>
+          <p class="cm-status">{{ m.status }}</p>
+          <p class="cm-who">{{ typo(m.who) }}</p>
+          <p class="cm-owner">
+            <span>Who owns his labour</span>
+            {{ m.owner }}
+          </p>
+        </div>
       </div>
     </div>
   </div>
@@ -54,12 +56,12 @@
 
 <style scoped>
   .common-man {
-    margin: 2.6rem auto 0;
-    max-width: 30rem;
+    margin: 2rem auto 0;
+    max-width: 52rem;
     text-align: left;
   }
   .common-man.forked {
-    max-width: 46rem;
+    max-width: 58rem;
   }
   .cm-kicker {
     margin: 0 0 0.7rem;
@@ -77,7 +79,7 @@
     gap: 0.9rem;
   }
   .cm-plate {
-    padding: 1.1rem 1.25rem 1.15rem;
+    overflow: hidden;
     /* the plate sits on the gate's photograph: where an era's surface is
        glass (Now), back it with the era's solid ground so the words read */
     background:
@@ -90,12 +92,14 @@
   .cm-img {
     display: block;
     width: 100%;
-    height: 12rem;
+    height: clamp(7.5rem, 17vh, 10rem);
     object-fit: cover;
     object-position: center 12%;
     filter: sepia(0.08);
-    margin-bottom: 0.9rem;
-    border-radius: 4px;
+    border-radius: 4px 4px 0 0;
+  }
+  .cm-copy {
+    padding: 0.9rem 1.15rem 1rem;
   }
   .cm-lane {
     margin: 0 0 0.3rem;
@@ -108,7 +112,7 @@
   }
   .cm-status {
     margin: 0;
-    font-family: var(--era-display, var(--font-display));
+    font-family: var(--font-headline);
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.1;
@@ -138,5 +142,29 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--era-muted);
+  }
+
+  @media (min-width: 901px) {
+    .common-man:not(.forked) .cm-plate {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(12rem, 0.85fr);
+      min-height: clamp(14rem, 31vh, 17rem);
+    }
+    .common-man:not(.forked) .cm-img {
+      grid-column: 2;
+      grid-row: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border-radius: 0 4px 4px 0;
+    }
+    .common-man:not(.forked) .cm-copy {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1rem, 2vw, 1.5rem);
+    }
   }
 </style>

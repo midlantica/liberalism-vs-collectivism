@@ -36,7 +36,7 @@
     align-items: flex-start;
     justify-content: center;
     text-align: center;
-    padding: 10.5rem 1.5rem 4rem;
+    padding: 8rem 1.5rem 4rem;
     overflow: hidden;
   }
   .gate-hero {
@@ -75,10 +75,11 @@
   }
   .gate-tagline {
     margin: 0;
-    font-size: clamp(1.15rem, 1.84vw, 1.32rem);
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
     line-height: 1.75;
-    font-style: italic;
     color: var(--era-text);
+    letter-spacing: -0.02em;
+    font-weight: 500;
   }
 
   .reveal {

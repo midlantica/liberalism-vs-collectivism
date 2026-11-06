@@ -322,7 +322,7 @@
   }
   .title {
     margin: 0.15rem 0 0;
-    font-family: var(--era-display, var(--font-display));
+    font-family: var(--font-headline);
     font-size: 1rem;
     font-weight: 650;
     line-height: 1.25;
@@ -391,9 +391,10 @@
   }
   .blurb {
     margin: 0.65rem 0 0;
-    font-size: 0.92rem;
-    line-height: 1.6;
+    font-size: 0.8rem;
+    line-height: 1.55;
     color: var(--era-text);
+    letter-spacing: -0.01em;
   }
 
   .source {
