@@ -1,0 +1,112 @@
+United States Eras — What You Might Be Overlooking
+
+Review notes on United-States-Eras.txt, November 6, 2026.
+The timeline holds up, but these are the points a critic would hit first. Most important first.
+All numbers are from memory and unchecked. Source them before publishing (OMB Historical Tables, BLS, OPM, Federal Register statistics).
+
+
+────────────────────────────────────────
+
+1. YOUR MEASURE OF SIZE ISN'T A MEASURE OF FREEDOM, AND CRITICS WILL LEAD WITH THAT
+
+The two biggest freedom leaps in the timeline came from federal power overriding the states: 1865 (abolition, the 14th Amendment) and 1964 (the Civil Rights Act). And "Small Govt / Big Citizen" in 1776–1860 was true only for some people. It wasn't true for 4 million enslaved people.
+
+If the claim is "small federal government = freedom," those facts undercut it.
+
+The fix: state the argument more precisely. The dividing line isn't big versus small government. It's government that PROTECTS individual rights versus government that MANAGES and REDISTRIBUTES. Under that wording, 1865 and 1964 support the case instead of contradicting it.
+
+[ ] Restate the thesis in the eras file header (and in Liberalism-vs-Collectivism.txt) as rights-protecting vs. managing/redistributing government.
+
+
+────────────────────────────────────────
+
+2. THE SCOREBOARD MISSES WHERE GOVERNMENT ACTUALLY GREW
+
+Federal headcount has been flat since the 1960s, so it's a weak measure for this argument. Stronger ones:
+
+• Regulation. The Federal Register grew from ~2,600 pages (1936) to a record ~96,000 (2016). Reagan cut it from ~87,000 (1980) to ~47,000 pages (1986), which is better evidence of a rollback than anything in his spending numbers.
+• State and local government. About 20 million employees versus about 3 million federal. Total government spending is about 36% of GDP, not 23%. Washington also sends about $1.1 trillion a year in grants to the states, so it grows by funding state bureaucracies.
+• Debt as a share of GDP.
+• The dollar has lost about 97% of its value since the Fed was created in 1913.
+
+[ ] Add a Federal Register pages column to the scoreboard.
+[ ] Add a debt-as-%-of-GDP column.
+[ ] Add a total government (federal + state + local) spending and employment line.
+[ ] Add the Reagan Federal Register cut to the 1980–1991 era as a ▲.
+[ ] Add the 97% dollar statistic to the 1900–1920 RESULT (the Fed) or the 1964–1980 RESULT (off gold).
+
+
+────────────────────────────────────────
+
+3. THE GROWTH IS ENTITLEMENTS, NOT THE MILITARY
+
+Defense was about half the federal budget in 1960 and is about 13% now. Entitlements plus interest have gone from about a third of the budget to about three-quarters.
+
+That makes the "security state" label on 2001–2008 the weakest framing in the file: defense was about 4% of GDP in 2008, well below the Cold War average of roughly 7%.
+
+The final era also lacks a forward-looking point. The Social Security and Medicare trust funds are projected to run out around 2033–34, which would trigger automatic benefit cuts of about a fifth.
+
+[ ] Reframe 2001–2008 around Medicare Part D and spending growth, with the security state as a secondary theme.
+[ ] Add a budget-composition line (defense vs. entitlements + interest, 1960 vs. today).
+[ ] Add the 2033–34 trust-fund date to the 2016–2026 RESULT as "what comes next."
+
+
+────────────────────────────────────────
+
+4. THE TIMELINE SHOWS THE GROWTH WAS BIPARTISAN
+
+Hoover, Nixon, Bush 43 (Medicare Part D) and the Trump-era deficits are all in it, and the lowest spending came under Clinton with a Republican Congress.
+
+That clashes with Liberalism-vs-Collectivism.txt, which blames "Democrats/Left."
+
+The pattern the data actually supports is sharper and harder to attack: divided government restrains spending, and unified government of either party grows it. (The economist William Niskanen made this argument.)
+
+[ ] Decide how to reconcile the eras file with the "Democrats/Left" framing in Liberalism-vs-Collectivism.txt.
+[ ] Consider adding the divided-government point to the 1991–2001 and 2001–2008 RESULTS.
+
+
+────────────────────────────────────────
+
+5. LIBERTY EVENTS MISSING FROM THE TIMELINE
+
+• War on Drugs (1971) and civil asset forfeiture (1984): big, bipartisan growth in state power. Belongs in 1964–1980 and 1980–1991.
+• Chevron v. NRDC (1984). The file lists its overturning in 2024 but not its creation. Belongs in 1980–1991.
+• Heller (2008): individual right to bear arms ▲. Belongs in 2008–2016.
+• Bruen (2022) ▲. Belongs in 2016–2026.
+• Kelo v. New London (2005): eminent domain used for private development. Belongs in 2001–2008.
+
+[ ] Add these five to the eras file (and the Figma board).
+
+
+────────────────────────────────────────
+
+6. ANSWER THE OBVIOUS COUNTERARGUMENTS BEFORE CRITICS RAISE THEM
+
+• "The 1950s boomed with a 91% top tax rate." Almost nobody paid it: the bracket started around $200,000 (millions in today's dollars), shelters were everywhere, and Europe and Japan were rebuilding from rubble, so the U.S. had no real competition.
+• "Poverty barely moved since 1973" is attackable. The official poverty measure ignores food stamps, the EITC and Medicaid, and with them counted, poverty fell a lot. Argue from work, dependency and family breakdown instead.
+• The 1990s boom followed a tax increase (1993).
+• The claim that the 1920–21 depression ended quickly because of spending cuts is contested by economists.
+
+[ ] Write a short "Answering the critics" section.
+[ ] Rework the poverty line in the 1964–1980 RESULT.
+
+
+────────────────────────────────────────
+
+7. THE WEBSITE AND THE ERAS FILE DISAGREE
+
+• In the site's Gilded Age step (app/data/spectrum.ts, id 'gilded'), "more than twenty million immigrants" fits 1880–1920. For 1860–1900 it was about 14 million.
+• The same step has the airplane arriving before 1900. The first flight was 1903.
+• The site's story ends with "The way back is up," but it never shows the times the U.S. actually went back up: the 1920s, the 1946–48 demobilization and the 1990s. Those eras show the reversal is possible, and they're the best support the argument has.
+
+[ ] Fix the immigrant number and the airplane in spectrum.ts.
+[ ] Consider adding a step (or a line in 'climb') that points to the 1920s, 1946–48 and the 1990s as proof the climb back up has happened before.
+
+
+────────────────────────────────────────
+
+ALSO STILL OPEN
+
+[ ] Source the numbers in United-States-Eras.txt, especially the late-2025 federal employee count.
+[ ] Fill in the 2026 midterm result (two placeholders in the 2016–2026 era).
+[ ] Decide whether to add the scoreboard to the Figma board.
