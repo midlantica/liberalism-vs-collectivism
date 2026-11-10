@@ -8,6 +8,7 @@
    *   /ancient     → jump straight to the Ancient World
    *   /industrial  → jump straight to the Industrial Age
    *   /spectrum    → jump straight to the animated Spectrum finale
+   *   /leviathan   → jump straight to the Leviathan
    * As the reader scrolls, the URL quietly follows along.
    */
   definePageMeta({
@@ -25,6 +26,7 @@
         'now',
         'reckoning',
         'spectrum',
+        'leviathan',
         'dream',
         'fight',
       ].includes(String(p))
@@ -36,27 +38,26 @@
   const trackFocus = ref<'both' | 'world' | 'america'>('both')
 
   /**
-   * The Spectrum is a pinned, full-screen stage, and it takes the screen well
-   * before its own section reaches the middle band the era observer watches —
-   * so for a stretch of scroll the finale is filling the viewport while the
-   * rail still thinks we are in the last era. That is exactly the stretch in
-   * which the era rail must already be gone. So the finale reports itself
-   * separately: the moment its stage is covering the screen, it IS the active
-   * section, whatever the observer believes.
+   * The Spectrum and the Leviathan are pinned, full-screen stages, and each
+   * takes the screen well before its own section reaches the middle band the
+   * era observer watches — so for a stretch of scroll a stage is filling the
+   * viewport while the rail still thinks we are in the section before. So
+   * they report themselves separately: the moment a stage is covering the
+   * screen, it IS the active section, whatever the observer believes.
    */
-  const spectrumPinned = ref(false)
-  const activeEra = computed(() =>
-    spectrumPinned.value ? 'spectrum' : observedEra.value
-  )
+  const PINNED = ['spectrum', 'leviathan']
+  const pinnedSection = ref('')
+  const activeEra = computed(() => pinnedSection.value || observedEra.value)
 
-  function onScrollSpectrum() {
-    const el = document.getElementById('spectrum')
-    if (!el) return
-    const r = el.getBoundingClientRect()
+  function onScrollPinned() {
     const h = window.innerHeight
-    // the stage is pinned once the section's top has reached the top of the
+    // a stage is pinned once its section's top has reached the top of the
     // viewport, and stays so until its tail scrolls out from under it
-    spectrumPinned.value = r.top <= h * 0.25 && r.bottom >= h * 0.75
+    pinnedSection.value =
+      PINNED.find((id) => {
+        const r = document.getElementById(id)?.getBoundingClientRect()
+        return !!r && r.top <= h * 0.25 && r.bottom >= h * 0.75
+      }) ?? ''
   }
 
   /** Eras render oldest-first: ancient at the top, today at the bottom. */
@@ -82,6 +83,7 @@
   /** The page frame takes its colour from the era being read. */
   const chromeAccent = computed(() => {
     if (activeEra.value === 'spectrum') return '#e05252'
+    if (activeEra.value === 'leviathan') return '#e0703a'
     if (activeEra.value === 'reckoning') return '#c8362a'
     if (activeEra.value === 'dream') return '#c9aa68'
     if (activeEra.value === 'fight') return '#7aa8f0'
@@ -109,8 +111,8 @@
 
   onUnmounted(() => {
     window.removeEventListener('scroll', onScrollDetectStart)
-    window.removeEventListener('scroll', onScrollSpectrum)
-    window.removeEventListener('resize', onScrollSpectrum)
+    window.removeEventListener('scroll', onScrollPinned)
+    window.removeEventListener('resize', onScrollPinned)
   })
 
   onMounted(() => {
@@ -118,7 +120,9 @@
     const target = route.params.era ? String(route.params.era) : ''
     if (target) {
       const el = document.getElementById(
-        ['spectrum', 'reckoning', 'dream', 'fight'].includes(target)
+        ['spectrum', 'leviathan', 'reckoning', 'dream', 'fight'].includes(
+          target
+        )
           ? target
           : `era-${target}`
       )
@@ -167,10 +171,10 @@
       .querySelectorAll('[data-era]')
       .forEach((el) => eraObserver.observe(el))
 
-    // and the finale reports its own pinned state, which outranks the observer
-    window.addEventListener('scroll', onScrollSpectrum, { passive: true })
-    window.addEventListener('resize', onScrollSpectrum, { passive: true })
-    onScrollSpectrum()
+    // and the pinned stages report their own state, which outranks the observer
+    window.addEventListener('scroll', onScrollPinned, { passive: true })
+    window.addEventListener('resize', onScrollPinned, { passive: true })
+    onScrollPinned()
   })
 
   const eventCount = events.length
@@ -241,6 +245,9 @@
     <!-- ═══════════════ THE SPECTRUM (animated finale) ═══════════════ -->
     <SpectrumFinale />
 
+    <!-- ═══════════════ THE LEVIATHAN (what the slide does to a people) ═══════════════ -->
+    <LeviathanFinale />
+
     <!-- ═══════════════ THE DREAM OF FREEDOM ═══════════════ -->
     <section id="dream" class="coda-declaration" data-era="dream">
       <EraStickyHeader
@@ -302,6 +309,10 @@
               <li>
                 <b>Ask what it costs, and who decides.</b> Every program is a
                 brick. Count them.
+              </li>
+              <li>
+                <b>Raise a family.</b> No program can stand in for the people
+                who were never born.
               </li>
               <li>
                 <b>Teach your children how rare this is.</b> Nobody misses what

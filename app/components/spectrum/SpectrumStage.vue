@@ -76,6 +76,13 @@
     }
   })
 
+  /** is the camera showing only part of the board? */
+  const cropped = computed(() => {
+    const c = camera.value
+    if (!c) return false
+    return ARTBOARD.w * c.s > view.w + 1 || ARTBOARD.h * c.s > view.h + 1
+  })
+
   const boardStyle = computed(() => {
     const c = camera.value
     return {
@@ -264,7 +271,11 @@
       </button>
 
       <!-- the note's emoji is live type: Figma exports an emoji as an empty box -->
-      <div class="note-emoji" :class="{ on: on('smear') }" aria-hidden="true">
+      <div
+        class="note-emoji"
+        :class="{ on: on('smear') && !(on('growth') && !on('whole')) }"
+        aria-hidden="true"
+      >
         🤣
       </div>
 
@@ -308,7 +319,7 @@
         class="usflag"
         :class="{
           on: flagOn,
-          sinking: on('progressive') && !on('climb'),
+          sinking: on('progressive'),
         }"
         :style="flagStyle"
         src="/spectrum-art/usflag.svg"
@@ -328,10 +339,10 @@
       >
         {{ flagName.text }}
       </div>
-
-      <!-- ═════════ the way back up ═════════ -->
-      <div class="climb-glow" :class="{ on: at('climb') }" aria-hidden="true" />
     </div>
+    <!-- soft edges: where the camera crops the board, the crop fades out
+         instead of slicing a word in half -->
+    <div class="stage-edge" :class="{ on: cropped }" aria-hidden="true" />
   </div>
 </template>
 
@@ -341,6 +352,17 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
+  }
+  .stage-edge {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    box-shadow: inset 0 0 18px 6px rgba(16, 15, 14, 0.85);
+    transition: opacity 0.8s ease;
+  }
+  .stage-edge.on {
+    opacity: 1;
   }
   .board {
     position: absolute;
@@ -815,7 +837,7 @@
     flex-wrap: wrap-reverse;
     align-content: flex-start;
     justify-content: center;
-    gap: 3px;
+    gap: 4px;
     transition: opacity 1s ease;
     pointer-events: none;
   }
@@ -824,9 +846,9 @@
   }
   .brick {
     flex: 1 0 auto;
-    padding: 2px 7px 1px;
+    padding: 3px 9px 2px;
     font-family: var(--font-ui);
-    font-size: 15px;
+    font-size: 20px;
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: 0.02em;
@@ -850,8 +872,8 @@
   .brick i {
     font-style: normal;
     font-weight: 500;
-    font-size: 11px;
-    opacity: 0.75;
+    font-size: 14px;
+    opacity: 0.8;
   }
 
   /* ═════════ the US flag ═════════ */
@@ -907,35 +929,6 @@
     opacity: 1;
   }
 
-  /* ═════════ the way back up ═════════ */
-  .climb-glow {
-    position: absolute;
-    left: 383.5px;
-    top: 150px;
-    width: 312px;
-    height: 330px;
-    border-radius: 50%;
-    background: radial-gradient(
-      closest-side,
-      rgba(255, 244, 190, 0.85),
-      rgba(120, 170, 255, 0.35) 55%,
-      transparent
-    );
-    mix-blend-mode: screen;
-    opacity: 0;
-    transition: opacity 1.6s ease;
-    pointer-events: none;
-  }
-  .climb-glow.on {
-    opacity: 1;
-    animation: breathe 3.6s ease-in-out infinite;
-  }
-  @keyframes breathe {
-    50% {
-      transform: scale(1.08);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .board,
     .layer,
@@ -949,8 +942,7 @@
     }
     .usflag.sinking,
     .l-founders.named,
-    .l-democrats.marked,
-    .climb-glow.on {
+    .l-democrats.marked {
       animation: none;
     }
   }

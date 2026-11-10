@@ -203,6 +203,13 @@ export const programs: Program[] = [
     step: 'debt',
   },
   {
+    year: 2003,
+    abbr: 'Part D',
+    name: 'Medicare Part D (prescription drugs)',
+    cost: '~$130B',
+    step: 'debt',
+  },
+  {
     year: 2010,
     abbr: 'ACA',
     name: 'Affordable Care Act subsidies',

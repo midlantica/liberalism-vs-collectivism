@@ -28,6 +28,11 @@ export interface Rect {
 
 export const FULL: Rect = { x: 0, y: 0, w: ARTBOARD.w, h: ARTBOARD.h }
 
+/** Act VI's frame from 1913 on: the wall on the left, the flag on the axis.
+ *  One frame for every step of the slide, so the camera holds still while the
+ *  flag sinks and the wall rises, instead of lurching between them. */
+const SLIDE: Rect = { x: 0, y: 300, w: 640, h: 540 }
+
 export interface Step {
   id: string
   act: number
@@ -82,7 +87,7 @@ export const steps: Step[] = [
     kicker: 'For five thousand years',
     title: 'Everyone lived on the floor.',
     text: 'Pharaoh, emperor, king, tsar. Before there were parties there was the crown: one man, total power, and everyone else a subject. Monarchy sits at the dead centre of the floor, and for nearly all of history there was nowhere else to stand.',
-    cam: { x: 330, y: 840, w: 420, h: 321 },
+    cam: { x: 190, y: 830, w: 700, h: 331 },
   },
   {
     id: 'spark',
@@ -213,7 +218,7 @@ export const steps: Step[] = [
     kicker: '1913 · The Progressive Era',
     title: 'The first bricks.',
     text: "A new idea arrives from Europe: the state should engineer society, and experts should run it. In a single year the 16th Amendment brings a permanent federal income tax, the 17th takes the Senate away from the state legislatures, and the Federal Reserve is given the money. Washington now holds a claim on every American's labor. This is where the slide begins.",
-    cam: { x: 0, y: 300, w: 700, h: 560 },
+    cam: SLIDE,
     spend: 1913,
   },
   {
@@ -222,7 +227,7 @@ export const steps: Step[] = [
     kicker: '1917–1929 · War, then the Twenties',
     title: 'The ratchet clicks.',
     text: 'The Great War shows what the new machinery can do: a top tax rate of 77 percent, the railroads run from Washington, men jailed for what they said. Harding and Coolidge cut it back and the Twenties roar. But it never returns to where it started. Each emergency leaves the state a little larger than the last one did.',
-    cam: { x: 0, y: 300, w: 700, h: 560 },
+    cam: SLIDE,
     spend: 1925,
   },
   {
@@ -231,7 +236,7 @@ export const steps: Step[] = [
     kicker: '1933 · The New Deal',
     title: 'A wall goes up.',
     text: 'Alphabet agencies, price controls, cartels. The largest peacetime expansion of government in American history, and almost none of it was ever taken down again. This is when its builders take the name "liberal" with them.',
-    cam: { x: 0, y: 330, w: 700, h: 600 },
+    cam: SLIDE,
     spend: 1940,
   },
   {
@@ -240,7 +245,7 @@ export const steps: Step[] = [
     kicker: '1965 · The Great Society',
     title: 'The welfare state goes permanent.',
     text: 'Medicare, Medicaid, food stamps, federal housing, federal schooling. Trillions spent. As Reagan put it twenty years on: "We fought a war on poverty, and poverty won."',
-    cam: { x: 0, y: 380, w: 700, h: 600 },
+    cam: SLIDE,
     spend: 1970,
   },
   {
@@ -248,24 +253,16 @@ export const steps: Step[] = [
     act: 5,
     kicker: 'Today',
     title: 'It has momentum now.',
-    text: 'More than $38 trillion borrowed against your children. Counting the states and cities, government now spends more than a third of everything the country produces. Nobody voted for this weight as a whole, and no single election lifts it. This is not yet the floor. It is a long way from where the flag was planted.',
-    cam: { x: 0, y: 380, w: 700, h: 600 },
+    text: 'More than $38 trillion borrowed against your children. Counting the states and cities, government now spends more than a third of everything the country produces. Nobody voted for this weight as a whole, and no single election lifts it. This is not yet the floor. But it is a long way from where the flag was planted, and a state this size does not sit still. It does things to the people underneath it.',
+    cam: SLIDE,
     spend: 2024,
-  },
-  {
-    id: 'climb',
-    act: 5,
-    kicker: 'The top of the axis still glows',
-    title: 'The way back is up.',
-    text: 'This slide is not gravity. It is policy, and policy can be reversed. Smaller government, freer people. Not left, not right — up.',
-    cam: { x: 230, y: 80, w: 620, h: 800 },
   },
   {
     id: 'whole',
     act: 5,
     kicker: 'The whole picture',
     title: 'Two spectrums. Pick your axis.',
-    text: 'One runs along the floor, from one total state to another. The other runs straight up, away from all of them. We are not on their line at all.',
+    text: 'One runs along the floor, from one total state to another. The other runs straight up, away from all of them. We are not on their line at all. Next: what the slide down it does to a people.',
     cam: FULL,
   },
 ]
@@ -335,7 +332,10 @@ export const layers: Layer[] = [
   // the blue wash over the upper chart (the Mid-Section frame's own fill,
   // hard-light over the sky — blended in SpectrumStage.vue)
   L('bluewash', 'svg', 0, 0.5, 1080, 787, 'axis'),
+  // the note steps aside for Act VI: the wall of programs is built in its column
   L('leftnote', 'svg', 24.2, 262.95, 273, 266, 'smear', {
+    until: 'growth',
+    back: 'whole',
     fx: 'drop',
     alt: 'The Left call these people ‘Fascists’ and ‘Racists’!',
   }),
@@ -480,7 +480,7 @@ export const cardEmoji: Array<[string, number, number]> = [
 
 // ── the US flag on the freedom axis: its top edge, step by step. It is
 //    planted just under the Republic, holds there for a century and more,
-//    and only then starts down. The last step is a short way back up. ──
+//    and only then starts down. ──
 export const FLAG = { x: AXIS_X - 30.33, w: 60.65, h: 43.8 }
 export const flagLevels: Array<[string, number]> = [
   ['republic', 440],
@@ -490,7 +490,6 @@ export const flagLevels: Array<[string, number]> = [
   ['newdeal', 580],
   ['greatsociety', 660],
   ['debt', 735],
-  ['climb', 700],
 ]
 
 // ── the name under the flag. The Republic's own plate names it at first;
@@ -526,8 +525,9 @@ export const eraNotes: Record<string, { head: string; lines: string[] }> = {
   },
 }
 
-// ── the wall of programs rises here, bottom-up ──
-export const WALL: Rect = { x: 16, y: 600, w: 268, h: 208 }
+// ── the wall of programs rises here, bottom-up, in the column the Left's
+//    note leaves free during Act VI ──
+export const WALL: Rect = { x: 22, y: 330, w: 258, h: 470 }
 
 // ── the French cannonball: out of the crown, up, and off to the Left ──
 export const BALL_PATH =

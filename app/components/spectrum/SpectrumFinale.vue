@@ -13,86 +13,24 @@
    * Before the page is interactive the stage shows the LAST step — the whole
    * finished chart — so a reader without scripts still gets the graphic.
    */
-  const step = ref(steps.length - 1)
   /** the reader may pin the whole chart instead of following the camera */
   const whole = ref(false)
   const storyEl = ref<HTMLElement | null>(null)
   const stageEl = ref<HTMLElement | null>(null)
-
-  /** where on the screen a block has to arrive to become the current step */
-  function readingLine(): number {
-    const stage = stageEl.value?.getBoundingClientRect()
-    const h = window.innerHeight
-    // side by side: a little below the middle. stacked: in the middle of the
-    // space the pinned stage leaves underneath itself.
-    const stacked = stage && stage.width > window.innerWidth * 0.8
-    return stacked ? stage.bottom + (h - stage.bottom) * 0.55 : h * 0.6
-  }
-
-  let ticking = false
-  function onScroll() {
-    if (ticking) return
-    ticking = true
-    requestAnimationFrame(() => {
-      ticking = false
-      const els = storyEl.value?.querySelectorAll<HTMLElement>('.step')
-      if (!els) return
-      const line = readingLine()
-      let current = 0
-      els.forEach((el, i) => {
-        if (el.getBoundingClientRect().top <= line) current = i
-      })
-      step.value = current
-    })
-  }
-
-  onMounted(() => {
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll, { passive: true })
-    onScroll()
-  })
-  onUnmounted(() => {
-    window.removeEventListener('scroll', onScroll)
-    window.removeEventListener('resize', onScroll)
-  })
+  const { step, goTo } = useScrollSteps(storyEl, stageEl, steps.length - 1)
 
   const act = computed(() => steps[step.value]!.act)
   const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI']
 
-  /* ── the bill: one number under each step of Act VI, and where it sits on
-        the long line. The line is drawn once; each step lights its own part. ── */
-  const SPARK = { w: 240, h: 54, pad: 5 }
-  const sx = (year: number) =>
-    SPARK.pad +
-    ((year - spending[0]![0]) / (spending.at(-1)![0] - spending[0]![0])) *
-      (SPARK.w - 2 * SPARK.pad)
-  const sy = (pct: number) =>
-    SPARK.h - SPARK.pad - (pct / 45) * (SPARK.h - 2 * SPARK.pad)
-  const path = (pts: typeof spending) =>
-    pts
-      .map(
-        ([y, p], i) => `${i ? 'L' : 'M'}${sx(y).toFixed(1)} ${sy(p).toFixed(1)}`
-      )
-      .join(' ')
-  const sparkAll = path(spending)
-  function bill(year: number) {
-    const upTo = spending.filter(([y]) => y <= year)
-    const [, pct] = upTo.at(-1)!
-    return {
-      year,
-      pct,
-      said: `${pct < 10 ? '≈ ' : ''}${pct}%`,
-      soFar: path(upTo),
-      x: sx(year),
-      y: sy(pct),
-    }
+  /* ── the bill: one number under each step of Act VI, read off the long
+        line of federal spending. ── */
+  function said(year: number) {
+    const [, pct] = spending.filter(([y]) => y <= year).at(-1)!
+    return `${pct < 10 ? '≈ ' : ''}${pct}%`
   }
 
   function goToAct(a: number) {
-    const i = steps.findIndex((s) => s.act === a)
-    storyEl.value
-      ?.querySelectorAll<HTMLElement>('.step')
-      [i]?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    goTo(steps.findIndex((s) => s.act === a))
   }
 </script>
 
@@ -164,35 +102,15 @@
           <p class="step-kicker">{{ typo(s.kicker) }}</p>
           <h3 class="step-title">{{ typo(s.title) }}</h3>
           <p class="step-text">{{ typo(s.text) }}</p>
-          <figure v-if="s.spend" class="bill">
-            <figcaption>
-              <span class="bill-label">Federal spending</span>
-              <b class="bill-num">{{ bill(s.spend).said }}</b>
-              <span class="bill-unit">of GDP in {{ s.spend }}</span>
-            </figcaption>
-            <svg
-              class="bill-spark"
-              :viewBox="`0 0 ${SPARK.w} ${SPARK.h}`"
-              role="img"
-              :aria-label="`Federal spending as a share of GDP, 1792 to 2024. In ${s.spend}: about ${bill(s.spend).pct} percent.`"
-            >
-              <line
-                class="bill-base"
-                :x1="SPARK.pad"
-                :x2="SPARK.w - SPARK.pad"
-                :y1="sy(0)"
-                :y2="sy(0)"
-              />
-              <path class="bill-all" :d="sparkAll" />
-              <path class="bill-sofar" :d="bill(s.spend).soFar" />
-              <circle
-                class="bill-dot"
-                :cx="bill(s.spend).x"
-                :cy="bill(s.spend).y"
-                r="4.5"
-              />
-            </svg>
-          </figure>
+          <StatSpark
+            v-if="s.spend"
+            label="Federal spending"
+            :value="said(s.spend)"
+            :unit="`of GDP in ${s.spend}`"
+            :series="spending"
+            :at="s.spend"
+            :max="45"
+          />
         </div>
       </article>
     </div>
@@ -404,70 +322,6 @@
     color: #e2dbcb;
   }
 
-  /* ── the bill: a headline number and the line it sits on ── */
-  .bill {
-    display: flex;
-    align-items: flex-end;
-    gap: 1rem;
-    margin: 1.1rem 0 0;
-    padding-top: 0.8rem;
-    border-top: 1px solid rgba(232, 217, 168, 0.22);
-  }
-  .bill figcaption {
-    flex: none;
-    display: flex;
-    flex-direction: column;
-    font-family: var(--font-ui);
-    line-height: 1.1;
-  }
-  .bill-label,
-  .bill-unit {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #bfb7a5;
-  }
-  .bill-num {
-    margin: 0.1rem 0;
-    font-size: 2.5rem;
-    font-weight: 800;
-    letter-spacing: 0.01em;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    color: #ece5d3;
-  }
-  .bill-spark {
-    flex: 1;
-    min-width: 0;
-    max-width: 15rem;
-    height: auto;
-    overflow: visible;
-  }
-  .bill-base {
-    stroke: rgba(255, 255, 255, 0.16);
-    stroke-width: 1;
-  }
-  .bill-all,
-  .bill-sofar {
-    fill: none;
-    stroke-width: 2;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-  }
-  .bill-all {
-    stroke: rgba(255, 255, 255, 0.2);
-  }
-  .bill-sofar {
-    stroke: #e2574c;
-  }
-  .bill-dot {
-    fill: #e2574c;
-    stroke: #100f0e;
-    stroke-width: 2;
-  }
-
   @media (min-width: 901px) {
     .story-title {
       font-size: clamp(2rem, 3vw, 2.7rem);
@@ -480,10 +334,13 @@
     .finale {
       display: block;
     }
+    /* the stage starts under the section's sticky header, not behind it:
+       the header is its padding plus one line of a name set at
+       clamp(1.3rem, 6vw, 1.85rem) (see EraStickyHeader) */
     .stage-col {
-      height: 54vh;
-      height: 54svh;
-      padding: 0;
+      height: 58vh;
+      height: 58svh;
+      padding: calc(2.55rem + 1.1 * clamp(1.3rem, 6vw, 1.85rem)) 0 0;
       gap: 0;
       z-index: 5;
       background: #100f0e;

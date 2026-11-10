@@ -1168,9 +1168,9 @@ export const events: TimelineEvent[] = [
     yearLabel: 'Today',
     era: 'now',
     track: 'america',
-    title: 'The Present: $37 Trillion and Counting',
+    title: 'The Present: $38 Trillion and Counting',
     blurb:
-      'Federal debt exceeds the entire economy. The Federal Register runs to 90,000+ pages. The word "liberal" now denotes the ideology of state expansion — a perfect inversion of its meaning. The spine of this timeline was red for 5,000 years and blue for a moment. Which way it turns next is not written anywhere. It is chosen.',
+      'Federal debt passed $38 trillion in October 2025, and interest on it now costs more than the military. The Federal Register runs to 90,000+ pages. The word "liberal" now denotes the ideology of state expansion — a perfect inversion of its meaning. The spine of this timeline was red for 5,000 years and blue for a moment. Which way it turns next is not written anywhere. It is chosen.',
     category: 'collectivist',
     freedom: 48,
     magnitude: 3,

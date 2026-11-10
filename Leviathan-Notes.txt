@@ -1,0 +1,87 @@
+The Leviathan — notes on the leviathan branch
+
+What changed on the site, November 9, 2026, and what to check before publishing.
+
+
+────────────────────────────────────────
+
+1. NEW SECTION: THE LEVIATHAN (after Dueling Spectrums, before Dream of Freedom)
+
+A pinned, scroll-driven animation built on Hobbes's 1651 frontispiece: a giant crowned man whose body is made of his subjects. 200 citizens stand in a crowd. As the story scrolls, the giant rises behind the hills and absorbs them, one figure at a time, into its torso and arms.
+
+The thirteen steps, in order:
+• They came to help. The giant is small. (All government spending, % of GDP)
+• It grows. (Federal Register pages)
+• It corrupts. The Beltway glows gold around its waist; money flows in. (Lobbying spend; GAO improper payments)
+• It makes us dependent. Puppet strings run from its fists to the crowd. (Transfers as % of personal income)
+• It demoralizes. The crowd greys and bows. (Births outside marriage)
+• Then we stop having children. 21 cradles, 16 filled. (Fertility rate, with the 2.1 replacement line)
+• Who pays for the Leviathan? 16 workers per retiree in 1950, 2.7 today. (Social Security ratio, projected)
+• So it imports the payers. Newcomers walk in from the right. (Foreign-born population)
+• The Academy and the Media join the machine. Hobbes's sword and crozier; tethers and broadcast rings; the giant's eyes light. Henry II's "meddlesome priest." (Trust in media)
+• The weight. "Will no one rid me of this meddlesome debt?" The debt slab lands on the crown, with a running counter. (Debt held by the public, % of GDP, CBO projection dashed)
+• And then it falls. The giant sinks, its people tumble, the crown lands on the pile, the debt stands on the horizon like a headstone. (Silver in the Roman denarius)
+• Not Seneca. Your quote, full-screen over the ruin, with the Gibbon source in the text.
+• The way back is up. Dawn. The giant is small and chained ("The Constitution"), the crowd is whole, all 21 cradles filled. Cites the 1920s, 1946–48 and the 1990s as reversals that actually happened.
+
+Files: app/data/leviathan.ts (all the words and numbers, edit freely), app/components/leviathan/LeviathanStage.vue (the drawing), app/components/leviathan/LeviathanFinale.vue (the layout).
+Deep link: /leviathan. It has its own entry on the era rail.
+
+
+────────────────────────────────────────
+
+2. DUELING SPECTRUMS: THE ANIMATION CLEAN-UP
+
+• Act VI's camera held a different frame on every step and sliced labels in half ("MIXE / & EC", "BIG ( SMA"). Every step from 1913 to Today now shares one frame, so the camera holds still while the flag sinks and the wall rises.
+• The "The Left call these people Fascists" note (and its 🤣) stood in the middle of the slide for no reason. It steps aside for Act VI and comes back for the whole chart.
+• The wall of programs had a 268 × 208 corner, overlapping FAR LEFT, with 15px bricks. It now has the whole left column, with 20px bricks you can read. Medicare Part D added (2003).
+• The Crown step zoomed so far it cut TOTALITARIANISM in half. It is now framed to keep the floor's words whole.
+• Where the camera does crop the board, the edge fades softly instead of cutting a word.
+• On phones, the section header was covering the top ~70px of the chart. The chart now starts under it. (Same fix for the Leviathan.)
+• "The way back is up" moved from the end of the Spectrum to the end of the Leviathan. The Spectrum now ends on the whole chart.
+
+
+────────────────────────────────────────
+
+3. SMALLER CHANGES
+
+• The last timeline event said "$37 Trillion and Counting". It now says $38 trillion (passed October 2025) and notes that interest costs more than the military.
+• Fight for Freedom: new item 5, "Raise a family. No program can stand in for the people who were never born." (Still fits one screen at 1280 × 720.)
+• The federal-spending figure under each Act VI step is now a shared component (StatSpark), used by both sections. The scroll-tracking code is shared too (useScrollSteps).
+• Checked against your review notes: the Gilded Age step's "twenty million immigrants" and the airplane are both correct for its 1870–1913 span, so no change was needed. Review item 7's "show the times we went back up" is now the Leviathan's last step.
+
+
+────────────────────────────────────────
+
+4. NUMBERS TO SOURCE BEFORE PUBLISHING (all from memory, rounded)
+
+[ ] All-government spending series (1913 ≈ 8% … 2024 ≈ 37% of GDP). Approximate; check usgovernmentspending.com / Census of Governments.
+[ ] Federal Register pages by year (2,620 in 1936; 87,012 in 1980; 47,418 in 1986; ~97,000 in 2016; ~90,000 in 2023).
+[ ] GAO improper payments: $162 billion in FY2024, ~$2.8 trillion since 2003.
+[ ] OpenSecrets lobbying totals (1998 $1.45B … 2024 $4.4B).
+[ ] "Some of the richest counties ring the capital": Loudoun, Fairfax, Arlington, Howard (ACS median household income).
+[ ] BEA transfers as a share of personal income (1929 ~1% … 2023 ~18%).
+[ ] Medicaid "more than seventy million".
+[ ] Births outside marriage (1960 5.3%, 2023 40%); prime-age men out of the labor force (1 in 30 in 1965, 1 in 10 now).
+[ ] Fertility rate series; 2024 = 1.6, a record low.
+[ ] Boldrin, De Nardi & Jones, "Fertility and Social Security" (2015): the pensions-reduce-births finding.
+[ ] Workers per beneficiary (16.5 in 1950; 2.7 in 2024; 2.3 by 2035) and the 2033 trust-fund date; "cut by more than a fifth" (2025 Trustees: ~77% payable).
+[ ] Foreign-born population (9.6M in 1970; ~52M in 2025, Pew) and ~14M unauthorized (Pew, 2023).
+[ ] National Academies (2017), The Economic and Fiscal Consequences of Immigration: the less-than-high-school lifetime fiscal finding.
+[ ] Student debt held by Washington, ~$1.6 trillion.
+[ ] Langbert (2018): ~10:1 Democrat to Republican faculty at top liberal-arts colleges. Indiana University (2022): 3.4% of journalists Republican.
+[ ] Gallup trust in mass media (72% in 1976; 31% in 2024).
+[ ] Debt held by the public as % of GDP series; CBO's 118% by 2035 and passing the 1946 record (106%) before 2030.
+[ ] The stage's running debt counter is an ESTIMATE: $38T on Oct 22, 2025, plus ~$2T a year. It is labelled "estimated". Swap in a real anchor if you'd rather.
+[ ] Roman silver series (~97% under Augustus to ~2% by AD 268). Approximate.
+[ ] Post-WWI: federal spending $18.5B (1919) to ~$3B. Post-WWII: $93B (1945) to $30B (1948).
+
+
+────────────────────────────────────────
+
+5. JUDGMENT CALLS TO REVIEW
+
+[ ] "~'Will no one rid me of this meddlesome devt?!'" I read "devt" two ways and used both. Henry II's "meddlesome priest" goes on the Academy and Media step: the machine never has to give the order, its courtiers act on the sigh. "Meddlesome debt" is the kicker on the debt step. Cut whichever you didn't mean.
+[ ] The immigration step makes the fiscal argument and says plainly that it is "no knock on the people who come", in line with Liberalism-vs-Collectivism.txt. Check the tone is where you want it.
+[ ] The quote is attributed "– Not Seneca", as you wrote it. The step's text names the real source: Gibbon's line about Roman religion, Decline and Fall, vol. I, 1776, the same year as the Declaration.
+[ ] Party framing: the Leviathan's steps mostly describe the machine itself rather than a party ("the party that grows the state"). The Left is named in the quote, and in the Spectrum's Act VI (Progressives, New Dealers, the Great Society). Your review notes (item 4) found the growth bipartisan, so this leaves room for that. If you want it sharper, the words are all in app/data/leviathan.ts.

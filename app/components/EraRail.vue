@@ -48,6 +48,13 @@
       bg: 'linear-gradient(135deg, #101426 0%, #3a1010 100%)',
     },
     {
+      id: 'leviathan',
+      label: 'The Leviathan',
+      targetId: 'leviathan',
+      accent: '#e0703a',
+      bg: 'linear-gradient(135deg, #1a0f0c 0%, #3a1608 100%)',
+    },
+    {
       id: 'dream',
       label: 'Dream of Freedom',
       targetId: 'dream',
