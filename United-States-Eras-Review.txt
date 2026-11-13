@@ -15,7 +15,8 @@ If the claim is "small federal government = freedom," those facts undercut it.
 
 The fix: state the argument more precisely. The dividing line isn't big versus small government. It's government that PROTECTS individual rights versus government that MANAGES and REDISTRIBUTES. Under that wording, 1865 and 1964 support the case instead of contradicting it.
 
-[ ] Restate the thesis in the eras file header (and in Liberalism-vs-Collectivism.txt) as rights-protecting vs. managing/redistributing government.
+[x] Restate the thesis in the eras file header as rights-protecting vs. managing/redistributing/directing government. Done Nov 11: subtitle kept, precise line added under it; 13th–15th Amendments marked ▲.
+[ ] Restate it in Liberalism-vs-Collectivism.txt too (ties to point 4, the "Democrats/Left" framing).
 
 
 ────────────────────────────────────────
@@ -107,6 +108,10 @@ The pattern the data actually supports is sharper and harder to attack: divided 
 
 ALSO STILL OPEN
 
-[ ] Source the numbers in United-States-Eras.txt, especially the late-2025 federal employee count.
+[x] Source the numbers in United-States-Eras.txt, especially the late-2025 federal employee count. Done Nov 12: see United-States-Eras-Sources.txt.
+    9 figures corrected (Vietnam troop peak, 2000 and 2020 spending, 1881 and 1901 scoreboard rows, 1916 spending, WWII taxpayers, COVID relief).
+    Late-2025 federal employees confirmed: 2.75M in October, 2.72M in December (BLS).
+    Also confirmed for point 7: about 23.9 million immigrants arrived 1880–1920 vs. 12.1 million 1870–1900 (DHS).
+[ ] The numbers in THIS review file are still unchecked (Federal Register pages, state/local headcount, the 97% dollar figure, etc.).
 [ ] Fill in the 2026 midterm result (two placeholders in the 2016–2026 era).
 [ ] Decide whether to add the scoreboard to the Figma board.

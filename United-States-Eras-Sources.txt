@@ -1,0 +1,225 @@
+United States Eras — Sources
+
+Sources for the figures in United-States-Eras.txt, in the same order as that file.
+Checked November 12, 2026.
+
+  ✓  matched the source
+  ✎  corrected in the eras file to match the source (the old figure is shown)
+  ○  standard figure, source named, not re-fetched in this pass
+
+What is NOT sourced here:
+• The ▲ ▼ ⚖️ marks. They are the author's judgments, defined by the legend in the eras file header.
+• Interpretive sentences ("the best test case for small government," "the best decade for limited government since the 1920s"). They are the argument, not data.
+• The dates of the ~120 laws and agencies in the GOVT AGENCIES lists. Standard references: Congress.gov and the Statutes at Large for laws; federalregister.gov/agencies and each agency's official history for agencies; the National Archives' Milestone Documents for founding texts and amendments.
+
+
+────────────────────────────────────────
+
+MAIN SOURCES (keys used below)
+
+[OMB]   Office of Management and Budget, Historical Tables, FY2027 Budget (April 2026).
+        Table 1.1 (receipts, outlays, surpluses), 1.2 (as % of GDP, 1930–), 6.1 (composition of outlays), 7.1 (federal debt).
+        whitehouse.gov/omb/information-resources/budget/historical-tables/
+[HS]    U.S. Census Bureau, Historical Statistics of the United States, Colonial Times to 1970 (1975), Chapter Y.
+        Series Y 308 (paid civilian federal employment, June 30, all three branches incl. Post Office), Y 314 (Post Office),
+        Y 457 (federal outlays), Y 463 (veterans' compensation and pensions), Y 493 (gross public debt, June 30).
+        www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chY.pdf
+[MW]    MeasuringWorth, U.S. nominal GDP, 1790–. measuringworth.com/datasets/usgdp/
+        Every pre-1930 "% of GDP" below = HS Y 457 (fiscal-year outlays) ÷ MW (calendar-year GDP).
+[TREAS] U.S. Treasury, Debt to the Penny and Historical Debt Outstanding. fiscaldata.treasury.gov
+[BLS]   Bureau of Labor Statistics. CPI-U (CUUR0000SA0), unemployment rate (LNS14000000), nonfarm payrolls (CES0000000001),
+        federal government employment incl. Postal Service (CES9091000001). bls.gov/data
+[FRED]  Federal Reserve Bank of St. Louis. FEDFUNDS, MORTGAGE30US (Freddie Mac), WALCL (Fed balance sheet). fred.stlouisfed.org
+[TPC]   Tax Policy Center, "Historical Highest Marginal Income Tax Rates" (September 2026).
+        taxpolicycenter.org/statistics/historical-highest-marginal-income-tax-rates
+[POV]   Census Bureau, Historical Poverty Tables, Table 2 (official poverty measure, 1959–2024).
+        census.gov/data/tables/time-series/demo/income-poverty/historical-poverty-people.html
+[DHS]   Dept. of Homeland Security, 2023 Yearbook of Immigration Statistics, Table 1. ohss.dhs.gov/topics/immigration/yearbook/2023/table1
+[VA]    Dept. of Veterans Affairs, "America's Wars" fact sheet. va.gov/opa/publications/factsheets/fs_americas_wars.pdf
+
+
+────────────────────────────────────────
+
+1776–1860  Founding of the US
+
+✓ Washington "spends roughly 2% of GDP": 1800 2.2%, 1821 2.1%, 1850 1.5%, 1860 1.4%. [HS ÷ MW]
+○ Louisiana Purchase "doubles the country": about 828,000 square miles. National Archives, Milestone Documents, "Louisiana Purchase Treaty."
+○ Slavery barred from the Northwest Territory: Northwest Ordinance (1787), Article 6. National Archives, Milestone Documents.
+
+
+1860–1900  Civil War & Gilded Age
+
+✓ Railroad track ~30,000 miles (1860) to ~190,000 (1900): 30,626 (period operated-mileage tables) and 193,346 (John Stover, Routledge Historical Atlas of the American Railroads).
+✓ Civil War "roughly 620,000–750,000 dead": 620,000 is the traditional count (William F. Fox, 1889; Thomas Livermore, 1900). ~750,000 (range 650,000–850,000) is J. David Hacker, "A Census-Based Count of the Civil War Dead," Civil War History 57:4 (2011).
+✓ "~12 million immigrants arrive (1870–1900)": 12.13 million, sum of fiscal years 1870–1900. [DHS]
+✓ Union pensions "over a third of the federal budget in the 1890s": 1891 34.0%, 1893 41.6%, 1894 38.4%. [HS Y 463 ÷ Y 457]
+○ "By the 1890s the U.S. is the largest economy on earth" / "America overtakes Britain": Maddison Project Database (total GDP). Not re-checked: the year the U.S. passed China is the one to confirm.
+○ Panics of 1873 and 1893: NBER business-cycle chronology. nber.org/research/business-cycle-dating
+
+
+1900–1920  Progressive Era, WWI
+
+✓ WWI "~116,000 Americans die": 116,516 (53,402 battle deaths, 63,114 other deaths in service). [VA]
+○ Spanish flu "~675,000 American deaths": CDC, "1918 Pandemic (H1N1 virus)."
+✓ Top income tax rate "7% in 1913, 77% by 1918." [TPC]
+✎ Federal spending "from under 2% of GDP (1916) to over 20% (1919)": 1916 1.4%, 1918 16.6%, 1919 23.4%. [HS ÷ MW]
+    Was: "from ~2% of GDP."
+✓ National debt "$1.2 billion (1916) to $25.5 billion (1919)": $1.225 billion and $25.485 billion, gross debt on June 30. [HS Y 493]
+    Note: Treasury's online Historical Debt Outstanding shows higher figures before 1920 (e.g. $3.6 billion for 1916) because it records
+    a different date. HS is used here.
+
+
+1920–1929  Roaring 20s
+
+✓ Mellon cuts the top rate "from 73% (1921) to 25% (1925)." [TPC]
+✓ "The budget is in surplus every year of the decade": surpluses in every fiscal year 1920–1930. [OMB 1.1]
+✓ Debt "$25.5B in 1919, $16.2B in 1930": $25.485 billion and $16.185 billion. [HS Y 493]
+○ "Unemployment stays mostly under 5%": Stanley Lebergott's estimates (NBER, 1957), the basis of the official pre-1940 series (HS Series D 85–86).
+○ The 1920–21 depression "is over in about 18 months": NBER peak January 1920, trough July 1921.
+✓ Federal spending "around 3% of GDP": 1929 3.0%. [HS ÷ MW]
+✓ Federal workforce "~655,000 (1920) to ~580,000 (1929)": 655,265 and 579,559. [HS Y 308]
+
+
+1929–1945  Great Depression, New Deal, WWII
+
+✓ Revenue Act of 1932 raises the top rate "from 25% to 63%." [TPC]
+✓ "The Fed lets the money supply shrink by about a third": "fell by over one-third from 1929 to 1933." Milton Friedman and Anna Schwartz,
+    A Monetary History of the United States (1963).
+✓ "~9,000 banks fail (1930–33)": "some 9,000 banks, with $6.8 billion of deposits, failed between 1930 and 1933." Federal Reserve Bank of
+    St. Louis Review, March/April 1992.
+✓ Unemployment "near 25% (1933)": 24.9%. Lebergott (NBER, 1957).
+○ Unemployment "still ~17% in 1939": 17.2%. BLS historical series, from Lebergott.
+○ Dollar devalued "from $20.67 to $35 per ounce (1934)": Federal Reserve History, "Gold Reserve Act of 1934."
+✓ WWII "~405,000 die": 405,399 (291,557 battle deaths, 113,842 other deaths in service). [VA]
+○ WWII "16 million Americans serve": about 16.1 million. [VA]
+○ "~120,000 Japanese Americans interned": National Archives, "Japanese-American Incarceration During World War II."
+✎ Taxpayers "from under 4 million (1939) to over 40 million (1945)": Carolyn C. Jones, "Class Tax to Mass Tax," Buffalo Law Review 37 (1988),
+    as cited in secondary sources; IRS "Understanding Taxes," lesson on the Victory Tax of 1942.
+    Was: "~4 million to ~43 million." The exact figures could not be confirmed.
+✓ Top rate "79%" (1936, Wealth Tax Act) and "94% (1944–45)." [TPC]
+✓ Federal spending "from ~3% of GDP to ~10%" in the 1930s: 3.4% (1930), 10.6% (1934), 10.1% (1939). [OMB 1.2]
+✓ Spending "peaks at ~43% of GDP (1944)": 42.7%. [OMB 1.2]
+✓ Federal workforce "~3.8 million": 3,816,310 (1945). [HS Y 308]
+✓ The U.S. produces "roughly half the world's manufactured goods": "By 1945, the United States was manufacturing more than half of the
+    produced goods in the world." National WWII Museum, "Great Responsibilities and New Global Power." See also Paul Kennedy,
+    The Rise and Fall of the Great Powers (1987).
+
+
+1945–1964  Postwar Boom, Cold War
+
+✓ Demobilization: spending "from ~$93 billion (1945) to ~$30 billion (1948)": $92.7 billion and $29.8 billion. [OMB 1.1]
+✓ "Real median family income roughly doubles between 1947 and 1973": $14,100 to $28,300 in 1984 dollars (Frank Levy, Science,
+    May 1987, from Census data). +104% in the Economic Policy Institute's series.
+✓ Korea "~36,000 Americans die": 36,574 (33,739 battle deaths, 2,835 other deaths in theater). [VA]
+✓ Kennedy-Johnson tax cut, "top rate from 91% to 70%": 91% (1963), 77% (1964), 70% (1965). [TPC]
+✓ Federal spending "around 15–18% of GDP": 15.3% (1950), 16.8% (1955), 17.3% (1960). [OMB 1.2]
+✓ Federal workforce "around 2–2.5 million": 1,960,708 (1950), 2,397,309 (1955), 2,398,704 (1960). [HS Y 308]
+✓ Debt "from ~106% of GDP (1946) to under 40% (1964)": debt held by the public, 106.1% and 38.8%. [OMB 7.1]
+
+
+1964–1980  Great Society, Vietnam, Off Gold, Stagflation
+
+✎ Vietnam "troop levels peak at ~543,000 (April 1969)": 543,400. DoD Vietnam War Commemoration, "Peak U.S. Troop Levels" (vietnamwar50th.com).
+    Was: "~536,000 (1968)," which is the year-end 1968 figure.
+✓ "~58,000 Americans die in all": 58,220. National Archives, Vietnam War U.S. Military Fatal Casualty Statistics.
+✓ Inflation "from ~1% (early 1960s) to ~14.8% (1980)": 0.7–1.7% a year in 1961–64; peak 14.8% (March 1980). [BLS CPI-U]
+✓ Poverty "22% in 1959, 17% in 1965 … ~11% by 1973": 22.4%, 17.3%, 11.1%. It has ranged 10.5–15.2% since (10.7% in 2024). [POV]
+✓ Births outside marriage "from ~5% (1960) toward ~40% (2010s)": about 5% in 1960, peak 41.0% in 2009. CDC/NCHS.
+✓ Federal spending "climbs from ~17% to ~21% of GDP": 16.7% (1965), 21.2% (1980). [OMB 1.2]
+
+
+1980–1991  Reagan Revival, Cold War Won
+
+✓ Volcker raises interest rates "to ~20% (1980–81)": the fed funds rate averaged 19.1% in January and June 1981. [FRED FEDFUNDS]
+✓ "Mortgage rates reach ~18% (1981)": 18.63%, week of October 9, 1981. [FRED MORTGAGE30US]
+✓ "Unemployment hits 10.8% (1982)": 10.8% in late 1982. [BLS]
+✓ Top rate "from 70% to 50%" (1981 act, effective 1982) and "cut to 28%" (1986 act, effective 1988). [TPC]
+✓ "~18 million new jobs from 1983 to 1989": +18.2 million, January 1983 to January 1989. [BLS payrolls]
+✓ Spending "stays around 21–23% of GDP": 20.6–22.9% in 1981–1990. [OMB 1.2]
+✓ Debt "passes $1 trillion (1981) and more than triples by 1990": $997.9 billion at the end of FY1981 (September 30); $3.23 trillion
+    (FY1990). [TREAS]
+○ IRCA "amnesty for ~2.7 million": USCIS and the Congressional Research Service.
+✓ S&L bailout "~$124 billion taxpayer cost": "as high as $124 billion." Federal Reserve History, "Savings and Loan Crisis."
+
+
+1991–2001  Cold War over, Tech Boom continues
+
+✓ Defense "from ~5% of GDP (1990) to ~3% (2000)": 5.1% and 2.9%. [OMB 6.1]
+✓ "Top rate 39.6% (1993)." [TPC]
+○ "The first GOP House in 40 years": Democrats held the House from the 1954 election to the 1994 election. history.house.gov
+✓ Reinventing Government cut "hundreds of thousands of positions": 426,200 civilian positions, January 1993 – September 2000. National
+    Partnership for Reinventing Government, final report (govinfo.library.unt.edu/npr).
+○ Capital gains rate "from 28% to 20%" (1997): Taxpayer Relief Act of 1997. Tax Policy Center.
+✎ Federal spending "falls to ~17.7% of GDP (2000)": 17.7%. [OMB 1.2] Was: "~17.6%." OMB's figure moved after later GDP revisions.
+✓ "Four straight surpluses": FY1998–2001. [OMB 1.1]
+✓ "Welfare rolls are cut roughly in half": 17.6 million people received cash welfare at some point in 1995, 7.9 million in 2000. Congressional
+    Research Service, R44724 (2017).
+✓ "Unemployment reaches ~4%": 4.0% average in 2000, low of 3.8%. [BLS]
+
+
+2001–2008  9-11, Afghanistan War, Iraq War, Housing Bubble
+
+○ September 11 "~2,977 killed": 9/11 Memorial & Museum.
+✓ Post-9/11 wars "about 7,000 U.S. service members": more than 7,050. Costs of War Project, Brown University.
+✓ "The Fed holds rates at 1% (2003–04)": 1.00–1.03%, July 2003 – June 2004. [FRED FEDFUNDS]
+✓ Debt "from ~$5.8 trillion (2001) to ~$10 trillion (2008)": $5.81 trillion and $10.02 trillion. [TREAS]
+✓ Spending "from ~18% to ~20% of GDP": 17.7% (2001), 20.2% (2008). [OMB 1.2]
+
+
+2008–2016  Great Recession, Bailouts, Obamacare
+
+○ TARP, "a $700 billion bailout": Emergency Economic Stabilization Act of 2008. U.S. Treasury.
+○ "The ~$800 billion stimulus": $787 billion at enactment, later re-estimated at $831 billion. Congressional Budget Office.
+✓ "Unemployment peaks at 10% (2009)": 10.0%, October 2009. [BLS]
+○ S&P downgrade: August 5, 2011.
+✓ Rates "at zero for seven years": fed funds below 0.25%, December 2008 – December 2015. [FRED FEDFUNDS]
+✓ Fed balance sheet "from ~$0.9 trillion to ~$4.5 trillion": $0.90 trillion (August 2008), $4.52 trillion (January 2015). [FRED WALCL]
+✓ Debt "from ~$10 trillion (2008) to ~$19.5 trillion (2016)": $10.02 trillion and $19.57 trillion. [TREAS]
+✓ Spending "hits ~24% of GDP (2009)" and is pulled "back toward ~20%": 24.3% (2009), 20.1% (2014). [OMB 1.2]
+✓ "The recovery is the slowest since WWII": Congressional Research Service, R44543, "Slow Growth in the Current U.S. Economic Expansion" (2016).
+
+
+2016–2026...  Age of Woke, Trump
+
+○ TCJA corporate rate "from 35% to 21%": Tax Cuts and Jobs Act (2017). IRS; Tax Policy Center.
+✎ COVID "more than $5 trillion in relief (2020–21)": about $4 trillion authorized through December 2020, plus about $1.9 trillion in the
+    American Rescue Plan. Committee for a Responsible Federal Budget, COVID Money Tracker.
+    Was: "~$5 trillion in relief spending."
+○ CARES Act ~$2.2 trillion; December 2020 relief ~$900 billion; American Rescue Plan ~$1.9 trillion: CRFB.
+○ Infrastructure Investment and Jobs Act ~$1.2 trillion; Inflation Reduction Act ~$80 billion for the IRS ($79.6 billion): CBO.
+✓ "Inflation peaks at 9.1% (June 2022), the highest since 1981": the last month as high was November 1981. [BLS CPI-U]
+✓ "More than 2 million encounters a year at the southwest border": 2.38 million (FY2022) and 2.48 million (FY2023). U.S. Customs and
+    Border Protection, Southwest Land Border Encounters.
+✓ Debt passes $20 trillion (September 8, 2017), $30 trillion (January 31, 2022) and $38 trillion (October 21, 2025). [TREAS, Debt to the Penny]
+✓ "In 2024, interest on the debt costs more than the entire defense budget": net interest $879.9 billion vs. defense $873.5 billion (FY2024). [OMB 6.1]
+✎ "COVID pushes federal spending to ~30.5% of GDP (2020)": 30.5%. [OMB 1.2] Was: "~31%." OMB's figure moved after later GDP revisions.
+✓ The longest shutdown, "43 days, October 1 – November 12, 2025": the funding bill was signed late on November 12, 2025 (CBS News, Fortune).
+○ One Big Beautiful Bill Act, July 4, 2025, with a $5 trillion debt-limit increase: Public Law 119-21. Congress.gov.
+
+
+────────────────────────────────────────
+
+SCOREBOARD
+
+Fed spending, % of GDP
+  1930 on: [OMB 1.2]. 1933 7.9, 1940 9.6, 1944 42.7, 1945 41.0, 1950 15.3, 1955 16.8, 1960 17.3, 1965 16.7, 1970 18.7, 1980 21.2,
+  1990 21.2, 2000 17.7, 2008 20.2, 2009 24.3, 2016 20.7, 2020 30.5 ✎ (was ~31%), 2024 23.3, 2025 23.1.
+  Before 1930: [HS ÷ MW]. 1821 2.1, 1861 1.4, 1881 2.2 ✎ (was ~2.5%), 1901 2.3 ✎ (was ~2.5%), 1911 2.0, 1918 16.6, 1919 23.4,
+  1920 7.1, 1929 3.0.
+
+Federal civilian employees
+  1821–1970: [HS Y 308], as of June 30. 1821 6,914 · 1861 36,672 · 1881 100,020 · 1901 239,476 · 1911 395,905 · 1918 854,500 ·
+  1920 655,265 · 1929 579,559 · 1933 603,587 · 1940 1,042,420 · 1945 3,816,310 · 1950 1,960,708 · 1955 2,397,309 · 1960 2,398,704 ·
+  1965 2,527,915 · 1970 2,981,574. All ✓.
+  1990 on: [BLS CES9091000001], December of each year, which avoids the temporary census hiring that inflates mid-year counts in census years.
+  1990 3.11M · 2000 2.75M · 2008 2.78M · 2009 2.83M · 2016 2.82M · 2020 2.90M · 2024 3.01M · late 2025 2.75M (October), 2.72M (December).
+  All ✓. This series counts slightly differently from HS (monthly survey vs. June 30 census), so the 1970/1990 break is approximate.
+
+Notes on the employee count
+✓ The Post Office was "~80% of federal employees in 1861, still over half in 1901": 82.5% (30,269 of 36,672) and 56.9% (136,192 of 239,476).
+    [HS Y 314 ÷ Y 308]
+✓ "1 federal employee for every 69 Americans in 1970, about 1 for every 113 today": 205 million ÷ 2.98 million, and ~340 million ÷ 3.0 million
+    (2024). Census population estimates.
+✓ The "true size" of the federal workforce, "~9 million": 9.1 million in 2015, counting employees, active-duty military, Postal Service and
+    contract and grant workers. Paul C. Light, The True Size of Government, Volcker Alliance (October 2017).
+○ Uniformed military ~12 million (1945), ~2 million (1990), ~1.3 million (today): Defense Manpower Data Center.

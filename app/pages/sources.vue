@@ -1,0 +1,321 @@
+<script setup lang="ts">
+  import { usEraSources as us } from '~/data/usEraSources'
+  import { steps as leviathanSteps } from '~/data/leviathan'
+  import { SPENDING_SOURCE } from '~/data/spectrum'
+  import { events } from '~/data/events'
+  import { typo } from '~/utils/typo'
+
+  /**
+   * Every source the site leans on, in one place:
+   *   the United States eras  — read from United-States-Eras-Sources.txt
+   *   the Leviathan           — the source named on each statistic
+   *   the Spectrum            — the spending line under Act VI
+   *   the timeline            — events that quote a document
+   *   the pictures            — the same credits as the foot of the main page
+   */
+  const { public: pub } = useRuntimeConfig()
+  useHead({
+    title: 'Sources — The Long Road to Freedom',
+    meta: [
+      {
+        name: 'description',
+        content:
+          'Where every figure on The Long Road to Freedom comes from: federal spending, debt, payroll, war deaths, tax rates and more, checked against primary data.',
+      },
+    ],
+    link: [{ rel: 'canonical', href: `${pub.siteUrl}/sources` }],
+  })
+
+  const keys = new Set(us.keys.map((k) => k.key))
+  const leviathan = leviathanSteps.filter((s) => s.stat)
+  const quoted = events.filter((e) => e.source).sort((a, b) => a.year - b.year)
+
+  const year = (y: number) => (y < 0 ? `${-y} BC` : `${y}`)
+  const markName: Record<string, string> = {
+    '✓': 'Checked',
+    '✎': 'Corrected',
+    '○': 'Named, not re-checked',
+  }
+</script>
+
+<template>
+  <main class="sources">
+    <NuxtLink to="/" class="back">← The Long Road to Freedom</NuxtLink>
+
+    <header>
+      <h1>Sources</h1>
+      <p class="lede">
+        Where the figures on this site come from. Most are from the government’s
+        own data: the budget office, the Treasury, the Census and the Bureau of
+        Labor Statistics.
+      </p>
+      <nav aria-label="On this page">
+        <a href="#us-eras">United States eras</a>
+        <a href="#leviathan">The Leviathan</a>
+        <a href="#spectrum">The Spectrum</a>
+        <a href="#timeline">The timeline</a>
+        <a href="#pictures">Pictures</a>
+      </nav>
+    </header>
+
+    <!-- ═════════ UNITED STATES ERAS ═════════ -->
+    <section id="us-eras">
+      <h2>United States eras</h2>
+      <p>
+        The figures in the twelve-era history of American government, from the
+        founding to today, checked against primary data on {{ us.checked }}.
+      </p>
+
+      <ul class="legend">
+        <li v-for="l in us.legend" :key="l.mark">
+          <span class="mark" :data-mark="l.mark" aria-hidden="true">{{
+            l.mark
+          }}</span>
+          {{ l.text }}
+        </li>
+      </ul>
+
+      <details class="not-sourced">
+        <summary>What is not sourced here</summary>
+        <ul>
+          <li v-for="(n, i) in us.notSourced" :key="i">{{ typo(n) }}</li>
+        </ul>
+      </details>
+
+      <h3 id="us-eras-main-sources">Main sources</h3>
+      <dl class="keys">
+        <template v-for="k in us.keys" :key="k.key">
+          <dt :id="'src-' + k.key.toLowerCase()">{{ k.key }}</dt>
+          <dd><SourceText :text="k.text" :keys="keys" /></dd>
+        </template>
+      </dl>
+
+      <template v-for="sec in [...us.eras, ...us.scoreboard]" :key="sec.id">
+        <h3 :id="sec.id">
+          <span v-if="sec.years" class="years">{{ sec.years }}</span>
+          {{ sec.heading }}
+        </h3>
+        <ul class="entries">
+          <li v-for="(e, i) in sec.entries" :key="i">
+            <span
+              v-if="e.mark"
+              class="mark"
+              :data-mark="e.mark"
+              :title="markName[e.mark]"
+              aria-hidden="true"
+              >{{ e.mark }}</span
+            >
+            <span v-if="e.mark" class="sr-only">{{ markName[e.mark] }}: </span>
+            <SourceText :text="e.text" :keys="keys" />
+            <span v-for="(n, j) in e.notes" :key="j" class="note">{{
+              typo(n)
+            }}</span>
+          </li>
+        </ul>
+      </template>
+    </section>
+
+    <!-- ═════════ THE LEVIATHAN ═════════ -->
+    <section id="leviathan">
+      <h2>The Leviathan</h2>
+      <p>
+        The number under each step of the Leviathan, and its source. Every
+        figure there is approximate and rounded.
+      </p>
+      <ul class="entries">
+        <li v-for="s in leviathan" :key="s.id">
+          <b>{{ s.stat!.label }}</b>, {{ s.stat!.value }}
+          {{ typo(s.stat!.unit) }}.
+          <span class="note">{{ typo(s.stat!.source) }}</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ═════════ THE SPECTRUM ═════════ -->
+    <section id="spectrum">
+      <h2>The Spectrum</h2>
+      <ul class="entries">
+        <li>{{ SPENDING_SOURCE }}</li>
+      </ul>
+    </section>
+
+    <!-- ═════════ THE TIMELINE ═════════ -->
+    <section id="timeline">
+      <h2>The timeline</h2>
+      <p>Events on the timeline that quote or cite a document.</p>
+      <ul class="entries">
+        <li v-for="e in quoted" :key="e.id">
+          <b>{{ typo(e.title) }}</b> ({{ year(e.year) }}).
+          <span class="note">{{ typo(e.source!) }}</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ═════════ PICTURES ═════════ -->
+    <section id="pictures">
+      <h2>Pictures</h2>
+      <PictureCredits open />
+    </section>
+  </main>
+</template>
+
+<style scoped>
+  .sources {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 2.5rem 1rem 6rem;
+    line-height: 1.6;
+  }
+  .back {
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #aca594;
+    text-decoration: none;
+  }
+  .back:hover {
+    color: #e8d9a8;
+  }
+  h1 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: clamp(2.6rem, 9vw, 4rem);
+    line-height: 1;
+    color: #e8d9a8;
+  }
+  .lede {
+    margin: 0 0 1.5rem;
+    color: #d6cfbf;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #3a352c;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+  }
+  nav a {
+    color: #d0c9b8;
+  }
+  section {
+    padding-top: 2.5rem;
+    scroll-margin-top: 1rem;
+  }
+  h2 {
+    margin: 0 0 0.6rem;
+    font-size: 2rem;
+    line-height: 1.1;
+    color: #e8d9a8;
+  }
+  h3 {
+    margin: 2.2rem 0 0.6rem;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    color: #ece6d9;
+    scroll-margin-top: 1rem;
+  }
+  .years {
+    display: block;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    color: #aca594;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.4rem;
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+    color: #aca594;
+  }
+  .not-sourced {
+    margin: 0 0 1rem;
+    font-size: 0.92rem;
+    color: #aca594;
+  }
+  .not-sourced summary {
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: #d0c9b8;
+  }
+  .not-sourced ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.2rem;
+  }
+  .keys {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1rem;
+    margin: 0;
+    font-size: 0.92rem;
+  }
+  .keys dt {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    color: #e8d9a8;
+    scroll-margin-top: 1rem;
+  }
+  .keys dd {
+    margin: 0;
+    color: #d6cfbf;
+  }
+  .entries {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .entries li {
+    position: relative;
+    margin: 0 0 0.75rem;
+    padding-left: 1.6rem;
+    color: #ece6d9;
+  }
+  .entries .mark {
+    position: absolute;
+    left: 0;
+  }
+  .mark {
+    font-family: var(--font-ui);
+    font-weight: 700;
+  }
+  .mark[data-mark='✓'] {
+    color: #6fbf73;
+  }
+  .mark[data-mark='✎'] {
+    color: #e6b450;
+  }
+  .mark[data-mark='○'] {
+    color: #8f8878;
+  }
+  .note {
+    display: block;
+    font-size: 0.88rem;
+    color: #aca594;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  /* the picture credits component brings its own layout; seat it in the column */
+  #pictures :deep(.credits) {
+    margin-top: 0;
+  }
+  @media (max-width: 560px) {
+    .keys {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+    .keys dd {
+      margin-bottom: 0.6rem;
+    }
+  }
+</style>

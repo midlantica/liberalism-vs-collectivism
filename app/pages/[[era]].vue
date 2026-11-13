@@ -323,12 +323,27 @@
         </div>
       </div>
 
+      <p class="sources-link">
+        <NuxtLink to="/sources"
+          >Sources for every figure on this site →</NuxtLink
+        >
+      </p>
       <PictureCredits />
     </footer>
   </div>
 </template>
 
 <style scoped>
+  .sources-link {
+    margin: 4rem 0 0;
+    text-align: center;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+  }
+  .sources-link a {
+    color: #e8d9a8;
+  }
   /* the page keeps clear of the rail's column / strip (see app.vue) */
   .site {
     padding-right: var(--rail-w);

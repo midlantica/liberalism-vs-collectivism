@@ -2,6 +2,14 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
+  runtimeConfig: {
+    public: {
+      // The site's public address, used for canonical links. Change it here when
+      // the real domain arrives, or set NUXT_PUBLIC_SITE_URL in Netlify.
+      // (United-States-Eras.txt and the Figma board carry it as plain text.)
+      siteUrl: 'https://liberalism-vs-collectivism.netlify.app',
+    },
+  },
   modules: ['@nuxt/fonts'],
   fonts: {
     families: [

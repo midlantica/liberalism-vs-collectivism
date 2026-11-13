@@ -559,6 +559,10 @@ export const taughtTags: Array<{
 // Source: OMB Historical Tables (1930 on); earlier years are the standard
 // estimates from Treasury receipts and outlays against reconstructed GDP.
 // ─────────────────────────────────────────────────────────────────────────────
+/** shown on the Sources page */
+export const SPENDING_SOURCE =
+  'Federal spending as a share of GDP. 1930 on: OMB Historical Tables, Table 1.2. Earlier years: federal outlays (Census, Historical Statistics of the United States, Series Y 457) against nominal GDP (MeasuringWorth).'
+
 export const spending: Array<[year: number, pctOfGdp: number]> = [
   [1792, 2],
   [1830, 2],

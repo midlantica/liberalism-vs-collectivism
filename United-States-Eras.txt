@@ -2,8 +2,14 @@ United States Eras
 
 From Small Govt / Big Citizen to Big Govt / Small Citizen — 250 years in twelve eras.
 
-(Each era break is a turning point, a moment when Washington lurched bigger or smaller.
-▲ = a rollback, a move back UP the freedom axis. Everything else is the state growing.)
+The line that matters isn't big versus small. It's a government that protects equal rights under law versus one that manages, redistributes and directs. The first is freedom, and sometimes it takes federal force against the states (1865, 1964 ⚖️). The second is the growth this timeline tracks.
+
+(Each era break is a turning point, a moment when Washington lurched bigger or smaller.)
+
+▲ rollback: government gets smaller, a move back UP the freedom axis
+▼ growth: government manages, redistributes or directs more
+⚖️ justice: government doing its proper job, securing equal rights under law
+⚔️ war · 💵 money and the currency · 📜 the Constitution and its amendments · 📖 books and big ideas · ⛓️ liberty denied by race · 🧳 immigration · 💡 invention · 🤠 the frontier · 🚂 the railroads
 
 
 ────────────────────────────────────────
@@ -15,25 +21,25 @@ Based on England/Britain
 • Replaced English Monarchy with Constitution and English Common Law.
 • Small Govt / Big Citizen.
 • Settling Continent.
-• Declaration of Independence (1776). Articles of Confederation (1781). Victory at Yorktown (1781), Treaty of Paris (1783).
-• Constitution written (1787), ratified (1788). Bill of Rights (1791).
+📜 Declaration of Independence (1776). Articles of Confederation (1781). Victory at Yorktown (1781), Treaty of Paris (1783).
+📜 Constitution written (1787), ratified (1788). Bill of Rights (1791) ⚖️
 • Louisiana Purchase (1803) doubles the country. War of 1812. Monroe Doctrine (1823).
-• Westward expansion: Texas (1845), Oregon (1846), Mexican-American War (1846–48), California Gold Rush (1849).
-• Slavery: the unresolved contradiction. Missouri Compromise (1820), Compromise of 1850, Kansas-Nebraska Act (1854), Dred Scott (1857).
+🤠 Westward expansion: Texas (1845), Oregon (1846), Mexican-American War (1846–48), California Gold Rush (1849).
+⛓️ Slavery: the unresolved contradiction. Missouri Compromise (1820), Compromise of 1850, Kansas-Nebraska Act (1854), Dred Scott (1857).
 
 GOVT AGENCIES / PROGRAMS / ENTITIES
-• 1785 / 1787 — Land Ordinance and Northwest Ordinance (survey and settle the West; slavery barred from the Northwest Territory)
+• 1785 / 1787 — Land Ordinance and Northwest Ordinance (survey and settle the West; slavery barred from the Northwest Territory) ⚖️
 • 1789 — Departments of State, Treasury and War; Attorney General; federal courts (Judiciary Act)
 • 1790 — Revenue Cutter Service (forerunner of the Coast Guard); first Census; Patent Act
-• 1791–1811 — First Bank of the United States
+💵 1791–1811 — First Bank of the United States ▼
 • 1792 — U.S. Mint (Coinage Act); Post Office Department (Postal Service Act)
 • 1798 — Department of the Navy
 • 1802 — Army Corps of Engineers; West Point
-• 1816–1836 — Second Bank of the United States (Jackson vetoes its recharter in 1832) ▲
-• 1824 — Bureau of Indian Affairs (in the War Department)
-• 1830 — Indian Removal Act
+💵 1816–1836 — Second Bank of the United States (Jackson vetoes its recharter in 1832) ▲
+• 1824 — Bureau of Indian Affairs (in the War Department) ▼
+⛓️ 1830 — Indian Removal Act
 • 1846 — Independent Treasury; Smithsonian Institution
-• 1849 — Department of the Interior
+• 1849 — Department of the Interior ▼
 
 No federal income tax. Washington runs on tariffs and land sales, and spends roughly 2% of GDP.
 
@@ -48,29 +54,29 @@ Civil War & Gilded Age
 New Ideas from Europe
 
 • Extraordinary Growth.
-• Explosion in growth, inventions, innovation, railways, telegraph. Railroad track grows from ~30,000 miles (1860) to ~190,000 (1900). Transcontinental telegraph (1861), transcontinental railroad (1869), telephone (1876), electric light (1879), the first power station (1882). Steel, oil and electricity build modern industry.
-• Civil War (1861–65): roughly 620,000–750,000 dead. Emancipation Proclamation (1863). The 13th, 14th and 15th Amendments (1865, 1868, 1870) end slavery and promise equal protection under law.
-• Reconstruction (1865–77) is abandoned and Jim Crow follows (Plessy v. Ferguson, 1896).
-• ~12 million immigrants arrive (1870–1900).
+🚂 Explosion in growth, inventions, innovation, railways, telegraph. Railroad track grows from ~30,000 miles (1860) to ~190,000 (1900). Transcontinental telegraph (1861), transcontinental railroad (1869), telephone (1876), electric light (1879), the first power station (1882). Steel, oil and electricity build modern industry.
+⚔️ Civil War (1861–65): roughly 620,000–750,000 dead. Emancipation Proclamation (1863). The 13th, 14th and 15th Amendments (1865, 1868, 1870) end slavery and promise equal protection under law ⚖️
+⛓️ Reconstruction (1865–77) is abandoned and Jim Crow follows (Plessy v. Ferguson, 1896).
+🧳 ~12 million immigrants arrive (1870–1900).
 • Panics of 1873 and 1893.
-• New Ideas from Europe: Marx's Communist Manifesto (1848) and Das Kapital (1867). Bismarck builds a state social-insurance system in Germany (1883–89). American academics trained at German universities bring home the idea of a "scientific," expert-run administrative state, the seed of Progressivism.
+📖 New Ideas from Europe: Marx's Communist Manifesto (1848) and Das Kapital (1867). Bismarck builds a state social-insurance system in Germany (1883–89). American academics trained at German universities bring home the idea of a "scientific," expert-run administrative state, the seed of Progressivism.
 • By the 1890s the U.S. is the largest economy on earth.
 
 GOVT AGENCIES / PROGRAMS / ENTITIES
 • 1861–1872 — First federal income tax (wartime), repealed 1872 ▲
-• 1862 — Commissioner of Internal Revenue (forerunner of the IRS)
-• 1862 — Legal Tender Act: "greenback" paper money
-• 1862 — Department of Agriculture; Homestead Act; Morrill Land-Grant College Act; Pacific Railway Act (federal land and bonds for the railroads)
-• 1863 — First federal draft (Enrollment Act); National Banking Act; Office of the Comptroller of the Currency
-• 1865–1872 — Freedmen's Bureau
-• 1870 — Department of Justice
-• 1879 — U.S. Geological Survey
-• 1882 — Chinese Exclusion Act; 1891 — federal Bureau of Immigration; 1892 — Ellis Island opens
-• 1883 — Pendleton Act: Civil Service Commission (the permanent federal workforce)
-• 1887 — Interstate Commerce Commission: the FIRST federal regulatory agency
-• 1888 — Department of Labor (not yet cabinet-level)
-• 1890 — Sherman Antitrust Act
-• 1890 — Dependent and Disability Pension Act: Union veterans' pensions grow to over a third of the federal budget in the 1890s
+• 1862 — Commissioner of Internal Revenue (forerunner of the IRS) ▼
+💵 1862 — Legal Tender Act: "greenback" paper money ▼
+• 1862 — Department of Agriculture; Homestead Act; Morrill Land-Grant College Act; Pacific Railway Act (federal land and bonds for the railroads) ▼
+• 1863 — First federal draft (Enrollment Act); National Banking Act; Office of the Comptroller of the Currency ▼
+• 1865–1872 — Freedmen's Bureau ⚖️
+• 1870 — Department of Justice ⚖️
+• 1879 — U.S. Geological Survey ▼
+🧳 1882 — Chinese Exclusion Act; 1891 — federal Bureau of Immigration; 1892 — Ellis Island opens
+• 1883 — Pendleton Act: Civil Service Commission (the permanent federal workforce) ▼
+• 1887 — Interstate Commerce Commission: the FIRST federal regulatory agency ▼
+• 1888 — Department of Labor (not yet cabinet-level) ▼
+• 1890 — Sherman Antitrust Act ▼
+• 1890 — Dependent and Disability Pension Act: Union veterans' pensions grow to over a third of the federal budget in the 1890s ▼
 • 1894 — Peacetime income tax; struck down by the Supreme Court in 1895 (Pollock) ▲
 
 RESULT:
@@ -84,31 +90,31 @@ Progressive Era, WWI
 Washington gets its engines
 
 • Theodore Roosevelt (1901–09): trust-busting, the "Square Deal." Taft (1909–13). Wilson (1913–21).
-• Wilson openly argued that the Constitution's checks and balances were obsolete (Constitutional Government, 1908).
-• Wright brothers fly (1903). Model T (1908). Ford's moving assembly line (1913).
+📖 Wilson openly argued that the Constitution's checks and balances were obsolete (Constitutional Government, 1908).
+💡 Wright brothers fly (1903). Model T (1908). Ford's moving assembly line (1913).
 • Panic of 1907: J.P. Morgan personally organizes the rescue, which leads to the push for a central bank.
-• 1913: 16th Amendment (federal income tax) and 17th Amendment (senators elected by popular vote, so state legislatures lose their voice in Washington).
-• World War I: the U.S. enters in 1917, ~116,000 Americans die. The federal government takes over the railroads, runs a propaganda office and jails dissenters (Espionage Act 1917, Sedition Act 1918).
+📜 1913: 16th Amendment (federal income tax) and 17th Amendment (senators elected by popular vote, so state legislatures lose their voice in Washington). ▼
+⚔️ World War I: the U.S. enters in 1917, ~116,000 Americans die. The federal government takes over the railroads, runs a propaganda office and jails dissenters (Espionage Act 1917, Sedition Act 1918). ▼
 • Spanish flu (1918): ~675,000 American deaths.
-• First Red Scare, Palmer Raids (1919–20).
-• 18th Amendment, Prohibition (ratified 1919, in force 1920). 19th Amendment, women's suffrage (1920).
+• First Red Scare, Palmer Raids (1919–20). ▼
+📜 18th Amendment, Prohibition (ratified 1919, in force 1920) ▼. 19th Amendment, women's suffrage (1920) ⚖️
 
 GOVT AGENCIES / PROGRAMS / ENTITIES
-• 1903 — Department of Commerce and Labor (split into two departments in 1913)
-• 1905 — U.S. Forest Service
-• 1906 — Pure Food and Drug Act (FDA); Meat Inspection Act; Hepburn Act (ICC gets power to set railroad rates)
-• 1908 — Bureau of Investigation (becomes the FBI)
-• 1912 — Children's Bureau
-• 1913 — Federal income tax: top rate 7% in 1913, 77% by 1918
-• 1913 — Federal Reserve System
-• 1913 — Department of Labor (cabinet-level)
-• 1914 — Federal Trade Commission; Clayton Antitrust Act
-• 1916 — Permanent federal estate tax; National Park Service; Federal Farm Loan Act; Adamson Act (federal 8-hour day for railroads)
-• 1917 — Selective Service; War Industries Board; U.S. Railroad Administration; Committee on Public Information (war propaganda); Food Administration
+• 1903 — Department of Commerce and Labor (split into two departments in 1913) ▼
+• 1905 — U.S. Forest Service ▼
+• 1906 — Pure Food and Drug Act (FDA); Meat Inspection Act; Hepburn Act (ICC gets power to set railroad rates) ▼
+• 1908 — Bureau of Investigation (becomes the FBI) ▼
+• 1912 — Children's Bureau ▼
+• 1913 — Federal income tax: top rate 7% in 1913, 77% by 1918 ▼
+💵 1913 — Federal Reserve System ▼
+• 1913 — Department of Labor (cabinet-level) ▼
+• 1914 — Federal Trade Commission; Clayton Antitrust Act ▼
+• 1916 — Permanent federal estate tax; National Park Service; Federal Farm Loan Act; Adamson Act (federal 8-hour day for railroads) ▼
+• 1917 — Selective Service; War Industries Board; U.S. Railroad Administration; Committee on Public Information (war propaganda); Food Administration ▼
 • 1917 — Immigration Act (literacy test, "Asiatic Barred Zone")
 
 RESULT:
-The Progressive revolution. Washington gets its two great engines: the income tax, which lets it tax the citizen directly, and the Federal Reserve, which lets it manage money and credit. WWI shows what a mobilized state can do. Federal spending jumps from ~2% of GDP to over 20% (1919), and the national debt from $1.2 billion (1916) to $25.5 billion (1919). Much of the wartime state is dismantled afterward, but the machinery stays.
+The Progressive revolution. Washington gets its two great engines: the income tax, which lets it tax the citizen directly, and the Federal Reserve, which lets it manage money and credit. WWI shows what a mobilized state can do. Federal spending jumps from under 2% of GDP (1916) to over 20% (1919), and the national debt from $1.2 billion (1916) to $25.5 billion (1919). Much of the wartime state is dismantled afterward, but the machinery stays.
 
 
 ────────────────────────────────────────
@@ -121,18 +127,18 @@ Return to Normalcy
 • Harding (1921–23) and Coolidge (1923–29), a "return to normalcy." Treasury Secretary Andrew Mellon cuts the top income tax rate from 73% (1921) to 25% (1925) ▲
 • The budget is in surplus every year of the decade, and the national debt is cut by about a third ($25.5B in 1919, $16.2B in 1930) ▲
 • Coolidge vetoes federal farm price supports (McNary-Haugen bills, 1927 and 1928) ▲
-• The Roaring 20s: cars, radio, electrification, movies, consumer credit, the first airlines. Unemployment stays mostly under 5%.
-• Immigration Act of 1924 (national-origin quotas). Prohibition (1920–33) builds organized crime.
+💡 The Roaring 20s: cars, radio, electrification, movies, consumer credit, the first airlines. Unemployment stays mostly under 5%.
+🧳 Immigration Act of 1924 (national-origin quotas). Prohibition (1920–33) builds organized crime.
 • Hoover elected (1928). A stock-market bubble builds at the end of the decade.
 
 GOVT AGENCIES / PROGRAMS / ENTITIES
-• 1921 — Bureau of the Budget; General Accounting Office (Budget and Accounting Act); Veterans Bureau (Veterans Administration, 1930)
-• 1921 — Sheppard-Towner Act, the first federal health grants to the states (lapses in 1929 ▲)
-• 1922 — Fordney-McCumber Tariff
+• 1921 — Bureau of the Budget; General Accounting Office (Budget and Accounting Act); Veterans Bureau (Veterans Administration, 1930) ▼
+• 1921 — Sheppard-Towner Act, the first federal health grants to the states ▼ (lapses in 1929 ▲)
+• 1922 — Fordney-McCumber Tariff ▼
 • 1924 — Immigration Act; U.S. Border Patrol
-• 1926 — Air Commerce Act; Railway Labor Act
-• 1927 — Federal Radio Commission (forerunner of the FCC)
-• 1929 — Federal Farm Board (Hoover, June 1929)
+• 1926 — Air Commerce Act; Railway Labor Act ▼
+• 1927 — Federal Radio Commission (forerunner of the FCC) ▼
+• 1929 — Federal Farm Board (Hoover, June 1929) ▼
 
 RESULT:
 The best test case for small government in the 20th century. Federal spending stays around 3% of GDP, the federal workforce shrinks from ~655,000 (1920) to ~580,000 (1929), the debt is cut by a third, and Americans get cars, radios and electric lights in a single decade. It ends in a stock bubble and the Crash. What Washington does next is the next era.
@@ -144,35 +150,35 @@ The best test case for small government in the 20th century. Federal spending st
 Great Depression, New Deal, WWII
 The permanent Leviathan is built
 
-• Stock market crash (October 1929). Smoot-Hawley Tariff (1930). Hoover, contrary to myth, intervenes heavily, and the Revenue Act of 1932 raises the top rate from 25% to 63%. The Fed lets the money supply shrink by about a third.
+• Stock market crash (October 1929). Smoot-Hawley Tariff (1930). Hoover, contrary to myth, intervenes heavily, and the Revenue Act of 1932 raises the top rate from 25% to 63%. The Fed lets the money supply shrink by about a third. ▼
 • ~9,000 banks fail (1930–33). Unemployment peaks near 25% (1933).
-• FDR (1933): bank holiday, the Hundred Days. Private gold confiscated (Executive Order 6102, 1933) and the dollar devalued from $20.67 to $35 per ounce (1934).
-• 21st Amendment repeals Prohibition (1933) ▲
-• The Supreme Court strikes down the NRA (Schechter, 1935) and the AAA (Butler, 1936) ▲. FDR's court-packing plan fails (1937), but the Court then reverses course and approves the New Deal.
+💵 FDR (1933): bank holiday, the Hundred Days. Private gold confiscated (Executive Order 6102, 1933) and the dollar devalued from $20.67 to $35 per ounce (1934). ▼
+📜 21st Amendment repeals Prohibition (1933) ▲
+• The Supreme Court strikes down the NRA (Schechter, 1935) and the AAA (Butler, 1936) ▲. FDR's court-packing plan fails (1937), but the Court then reverses course and approves the New Deal. ▼
 • Recession within the Depression (1937–38). Unemployment is still ~17% in 1939.
-• First peacetime draft (1940). Lend-Lease (March 1941). Pearl Harbor (December 7, 1941).
-• World War II: 16 million Americans serve, ~405,000 die.
-• Executive Order 9066 (1942): ~120,000 Japanese Americans interned.
-• Wickard v. Filburn (1942): the Commerce Clause is stretched to cover wheat a farmer grew to feed his own animals.
-• Rationing and wage-price controls. The income tax becomes a mass tax: payroll withholding begins (1943), the number of taxpayers grows from ~4 million (1939) to ~43 million (1945), and the top rate reaches 94% (1944–45).
-• Bretton Woods (1944): the dollar becomes the world's reserve currency, pegged to gold at $35 an ounce.
+⚔️ First peacetime draft (1940) ▼. Lend-Lease (March 1941). Pearl Harbor (December 7, 1941).
+⚔️ World War II: 16 million Americans serve, ~405,000 die.
+⛓️ Executive Order 9066 (1942): ~120,000 Japanese Americans interned.
+• Wickard v. Filburn (1942): the Commerce Clause is stretched to cover wheat a farmer grew to feed his own animals. ▼
+• Rationing and wage-price controls. The income tax becomes a mass tax: payroll withholding begins (1943), the number of taxpayers grows from under 4 million (1939) to over 40 million (1945), and the top rate reaches 94% (1944–45). ▼
+💵 Bretton Woods (1944): the dollar becomes the world's reserve currency, pegged to gold at $35 an ounce.
 • FDR dies (April 1945). Atomic bombs, victory (1945). United Nations founded (1945).
 
 GOVT AGENCIES / PROGRAMS / ENTITIES
-• 1932 — Reconstruction Finance Corporation; Federal Home Loan Bank system
-• 1933 — Civilian Conservation Corps; Agricultural Adjustment Administration; Tennessee Valley Authority; Federal Emergency Relief Administration; National Recovery Administration; Public Works Administration; Civil Works Administration; Home Owners' Loan Corporation; Farm Credit Administration; Commodity Credit Corporation
-• 1933 — Glass-Steagall Act and the FDIC; Securities Act
-• 1934 — Securities and Exchange Commission; Federal Communications Commission; Federal Housing Administration; Export-Import Bank
-• 1935 — Social Security Act: old-age pensions, unemployment insurance, Aid to Dependent Children (welfare)
-• 1935 — Works Progress Administration; National Labor Relations Board (Wagner Act); Rural Electrification Administration; National Youth Administration; "Wealth Tax" (top rate 79%)
-• 1937 — U.S. Housing Authority (federal public housing)
-• 1938 — Fair Labor Standards Act (minimum wage, 40-hour week); Fannie Mae; Food, Drug and Cosmetic Act; Civil Aeronautics Authority
-• 1939 — Executive Office of the President
-• 1940 — Selective Service (peacetime draft)
-• 1941 — Office of Price Administration
-• 1942 — War Production Board; Office of War Information; Office of Strategic Services (OSS)
-• 1943 — Current Tax Payment Act (income tax withholding)
-• 1944 — GI Bill; IMF and World Bank (Bretton Woods)
+• 1932 — Reconstruction Finance Corporation; Federal Home Loan Bank system ▼
+• 1933 — Civilian Conservation Corps; Agricultural Adjustment Administration; Tennessee Valley Authority; Federal Emergency Relief Administration; National Recovery Administration; Public Works Administration; Civil Works Administration; Home Owners' Loan Corporation; Farm Credit Administration; Commodity Credit Corporation ▼
+• 1933 — Glass-Steagall Act and the FDIC; Securities Act ▼
+• 1934 — Securities and Exchange Commission; Federal Communications Commission; Federal Housing Administration; Export-Import Bank ▼
+• 1935 — Social Security Act: old-age pensions, unemployment insurance, Aid to Dependent Children (welfare) ▼
+• 1935 — Works Progress Administration; National Labor Relations Board (Wagner Act); Rural Electrification Administration; National Youth Administration; "Wealth Tax" (top rate 79%) ▼
+• 1937 — U.S. Housing Authority (federal public housing) ▼
+• 1938 — Fair Labor Standards Act (minimum wage, 40-hour week); Fannie Mae; Food, Drug and Cosmetic Act; Civil Aeronautics Authority ▼
+• 1939 — Executive Office of the President ▼
+• 1940 — Selective Service (peacetime draft) ▼
+• 1941 — Office of Price Administration ▼
+• 1942 — War Production Board; Office of War Information; Office of Strategic Services (OSS) ▼
+• 1943 — Current Tax Payment Act (income tax withholding) ▼
+• 1944 — GI Bill; IMF and World Bank (Bretton Woods) ▼
 
 RESULT:
 Washington appoints itself manager of the economy: banks, wages, farm prices, housing, securities and labor. Social Security becomes the first permanent entitlement. Federal spending triples in the 1930s, from ~3% of GDP to ~10%, yet unemployment is still ~17% ten years after the crash. Compare 1920–21, a depression met with spending cuts that was over in 18 months. Then the war: spending peaks at ~43% of GDP (1944), the federal workforce reaches ~3.8 million, and income tax is withheld from nearly every paycheck. The U.S. comes out of it as the world's dominant economic and military power, producing roughly half the world's manufactured goods. Much of the war machine is taken apart afterward. The New Deal state is not.
@@ -187,24 +193,24 @@ The postwar consensus
 • Demobilization: federal spending is cut from ~$93 billion (1945) to ~$30 billion (1948). The postwar depression many economists predicted never comes ▲
 • Baby boom (1946 on), the suburbs. Real median family income roughly doubles between 1947 and 1973.
 • Cold War: Truman Doctrine (1947), Marshall Plan (1948), Berlin Airlift (1948–49), NATO (1949). The USSR gets the bomb and China falls to Mao (1949).
-• Korean War (1950–53): ~36,000 Americans die.
+⚔️ Korean War (1950–53): ~36,000 Americans die.
 • Taft-Hartley Act (1947, passed over Truman's veto) ▲. 22nd Amendment, a two-term limit for presidents (1951) ▲
 • McCarthy era (1950–54). Eisenhower (1953–61) keeps the New Deal but adds little to it.
-• Civil Rights Movement: Brown v. Board of Education (1954), Montgomery Bus Boycott (1955–56), Little Rock (1957), March on Washington (1963).
+• Civil Rights Movement: Brown v. Board of Education (1954) ⚖️, Montgomery Bus Boycott (1955–56), Little Rock (1957), March on Washington (1963).
 • Interstate Highway System (1956). Sputnik (1957) starts the Space Race.
 • JFK (1961): Bay of Pigs, Cuban Missile Crisis (1962), assassinated November 1963.
 • Kennedy-Johnson tax cut (proposed by JFK, signed by LBJ in February 1964): top rate from 91% to 70% ▲
 
 GOVT AGENCIES / PROGRAMS / ENTITIES
-• 1946 — Employment Act (Council of Economic Advisers; federal responsibility for "maximum employment"); Administrative Procedure Act (the rulebook for the administrative state); Atomic Energy Commission; Hill-Burton hospital program; National School Lunch Act; Communicable Disease Center (CDC)
-• 1947 — National Security Act: CIA, National Security Council, U.S. Air Force, a unified military establishment (the Department of Defense, 1949)
-• 1948 — Economic Cooperation Administration (Marshall Plan)
-• 1950 — National Science Foundation
-• 1952 — National Security Agency
-• 1953 — Department of Health, Education and Welfare; Small Business Administration; U.S. Information Agency
-• 1956 — Federal-Aid Highway Act; Social Security Disability Insurance
-• 1958 — NASA; National Defense Education Act (first big federal school aid); Federal Aviation Agency
-• 1961 — Peace Corps
+• 1946 — Employment Act (Council of Economic Advisers; federal responsibility for "maximum employment"); Administrative Procedure Act (the rulebook for the administrative state); Atomic Energy Commission; Hill-Burton hospital program; National School Lunch Act; Communicable Disease Center (CDC) ▼
+• 1947 — National Security Act: CIA, National Security Council, U.S. Air Force, a unified military establishment (the Department of Defense, 1949) ▼
+• 1948 — Economic Cooperation Administration (Marshall Plan) ▼
+• 1950 — National Science Foundation ▼
+• 1952 — National Security Agency ▼
+• 1953 — Department of Health, Education and Welfare; Small Business Administration; U.S. Information Agency ▼
+• 1956 — Federal-Aid Highway Act; Social Security Disability Insurance ▼
+• 1958 — NASA; National Defense Education Act (first big federal school aid); Federal Aviation Agency ▼
+• 1961 — Peace Corps ▼
 
 RESULT:
 The postwar consensus: both parties accept the New Deal, and Eisenhower keeps it without adding much to it. Federal spending holds around 15–18% of GDP and the federal workforce around 2–2.5 million. The economy booms, and the debt falls from ~106% of GDP (1946) to under 40% (1964) because the economy outgrows it, not because it is paid off. What stays permanently is the peacetime national-security state: the CIA, the Pentagon, NATO and a large standing military fighting the Cold War.
@@ -216,36 +222,36 @@ The postwar consensus: both parties accept the New Deal, and Eisenhower keeps it
 Great Society, Vietnam, Off Gold, Stagflation
 Guns and butter, then the bill
 
-• Civil Rights Act (1964) and Voting Rights Act (1965) ▲. These finally enforce equal rights under law, a real gain for individual freedom.
-• LBJ declares a War on Poverty (1964). The Great Society.
-• Vietnam: Gulf of Tonkin (1964), troop levels peak at ~536,000 (1968), ~58,000 Americans die in all. The U.S. leaves (1973) and Saigon falls (1975).
-• Immigration and Nationality Act (1965) ends national-origin quotas.
+• Civil Rights Act (1964) and Voting Rights Act (1965) ⚖️. These finally enforce equal rights under law, a real gain for individual freedom.
+• LBJ declares a War on Poverty (1964). The Great Society. ▼
+⚔️ Vietnam: Gulf of Tonkin (1964), troop levels peak at ~543,000 (April 1969), ~58,000 Americans die in all. The U.S. leaves (1973) and Saigon falls (1975).
+🧳 Immigration and Nationality Act (1965) ends national-origin quotas.
 • Urban riots (Watts 1965, Newark and Detroit 1967, many cities 1968). MLK and RFK assassinated (1968). Apollo 11 lands on the Moon (1969).
-• Nixon (1969–74) governs as a big-government Republican: EPA, OSHA, wage-price controls, Social Security indexed to inflation.
-• August 15, 1971, the "Nixon Shock": the gold window closes and a 90-day wage-price freeze begins. Bretton Woods is dead by 1973. The dollar becomes pure fiat money.
+• Nixon (1969–74) governs as a big-government Republican: EPA, OSHA, wage-price controls, Social Security indexed to inflation. ▼
+💵 August 15, 1971, the "Nixon Shock": the gold window closes and a 90-day wage-price freeze begins. Bretton Woods is dead by 1973. The dollar becomes pure fiat money. ▼
 • Arab oil embargo and gas lines (1973). Roe v. Wade (1973). Watergate, and Nixon resigns (1974).
-• Stagflation: inflation climbs from ~1% (early 1960s) to ~14.8% (1980) while unemployment rises too.
+💵 Stagflation: inflation climbs from ~1% (early 1960s) to ~14.8% (1980) while unemployment rises too.
 • Iranian Revolution, second oil shock and the hostage crisis (1979–81).
 • Carter-era deregulation of airlines, trucking and railroads (1978–80) ▲. Carter appoints Paul Volcker to run the Fed (1979).
-• The personal computer revolution starts in garages: microprocessor (1971), Microsoft (1975), Apple (1976), Apple II (1977).
+💡 The personal computer revolution starts in garages: microprocessor (1971), Microsoft (1975), Apple (1976), Apple II (1977).
 
 GOVT AGENCIES / PROGRAMS / ENTITIES
-• 1964 — Food Stamp Act (SNAP); Economic Opportunity Act (Office of Economic Opportunity, Job Corps, VISTA, Community Action); Equal Employment Opportunity Commission (from the Civil Rights Act); Urban Mass Transportation Act
-• 1965 — Medicare and Medicaid; Elementary and Secondary Education Act; Higher Education Act (federal student aid); Head Start; Department of Housing and Urban Development; National Endowments for the Arts and Humanities; Older Americans Act
-• 1966 — Department of Transportation
-• 1967 — Corporation for Public Broadcasting
-• 1968 — Fair Housing Act
-• 1970 — Environmental Protection Agency; OSHA (Occupational Safety and Health Act); NOAA; Clean Air Act
-• 1971 — U.S. Postal Service (replaces the Post Office Department); Amtrak
-• 1971–74 — Nixon wage and price controls
-• 1972 — Consumer Product Safety Commission; Supplemental Security Income (begins 1974); automatic cost-of-living raises for Social Security; Title IX; Clean Water Act
-• 1973 — Drug Enforcement Administration; Endangered Species Act; CETA (federal jobs program); federal oil price and allocation controls
-• 1974 — Congressional Budget Office; ERISA (federal pension rules); Federal Election Commission
-• 1975 — Earned Income Tax Credit
-• 1977 — Department of Energy; Community Reinvestment Act
+• 1964 — Food Stamp Act (SNAP); Economic Opportunity Act (Office of Economic Opportunity, Job Corps, VISTA, Community Action); Equal Employment Opportunity Commission (from the Civil Rights Act); Urban Mass Transportation Act ▼
+• 1965 — Medicare and Medicaid; Elementary and Secondary Education Act; Higher Education Act (federal student aid); Head Start; Department of Housing and Urban Development; National Endowments for the Arts and Humanities; Older Americans Act ▼
+• 1966 — Department of Transportation ▼
+• 1967 — Corporation for Public Broadcasting ▼
+• 1968 — Fair Housing Act ⚖️
+• 1970 — Environmental Protection Agency; OSHA (Occupational Safety and Health Act); NOAA; Clean Air Act ▼
+• 1971 — U.S. Postal Service (replaces the Post Office Department); Amtrak ▼
+• 1971–74 — Nixon wage and price controls ▼
+• 1972 — Consumer Product Safety Commission; Supplemental Security Income (begins 1974); automatic cost-of-living raises for Social Security; Title IX; Clean Water Act ▼
+• 1973 — Drug Enforcement Administration; Endangered Species Act; CETA (federal jobs program); federal oil price and allocation controls ▼
+• 1974 — Congressional Budget Office; ERISA (federal pension rules); Federal Election Commission ▼
+• 1975 — Earned Income Tax Credit ▼
+• 1977 — Department of Energy; Community Reinvestment Act ▼
 • 1978 — Airline Deregulation Act (Civil Aeronautics Board abolished in 1985) ▲
-• 1979 — Department of Education (opens 1980); FEMA
-• 1980 — Superfund; Staggers Rail Act and Motor Carrier Act ▲
+• 1979 — Department of Education (opens 1980); FEMA ▼
+• 1980 — Superfund ▼; Staggers Rail Act and Motor Carrier Act ▲
 
 RESULT:
 Civil rights are a genuine gain for liberty. Nearly everything else moves the other way. The Great Society builds a permanent welfare state on top of the New Deal, and Medicare, Medicaid and food stamps become some of the biggest items in the budget. Poverty had already been falling fast before the War on Poverty (22% in 1959, 17% in 1965). It reaches ~11% by 1973 and has barely moved since, despite trillions spent. Births outside marriage rise from ~5% (1960) toward ~40% (2010s). Paying for Vietnam and the Great Society without raising taxes to cover them fuels the inflation that breaks the dollar's link to gold. By the late 1970s the managed economy is failing on its own terms: inflation, unemployment and gas lines all at once. Federal spending climbs from ~17% to ~21% of GDP.
@@ -258,19 +264,19 @@ Reagan Revival, Cold War Won
 "Government is not the solution to our problem; government is the problem."
 
 • Reagan elected (1980), inaugurated (1981).
-• Volcker raises interest rates to ~20% (1980–81) and breaks inflation. Mortgage rates reach ~18% (1981) and unemployment hits 10.8% (1982). Then the boom.
+💵 Volcker raises interest rates to ~20% (1980–81) and breaks inflation. Mortgage rates reach ~18% (1981) and unemployment hits 10.8% (1982). Then the boom.
 • Tax cuts (1981, 1986) ▲, deregulation ▲, a military buildup. Reagan fires the striking air-traffic controllers (1981).
-• Tech boom: IBM PC (1981), TCP/IP internet protocols (1983), Macintosh (1984), World Wide Web invented (1989).
+💡 Tech boom: IBM PC (1981), TCP/IP internet protocols (1983), Macintosh (1984), World Wide Web invented (1989).
 • Stock market crash (1987). Savings and Loan crisis (late 1980s).
-• "Tear down this wall!" (1987). The Berlin Wall falls (November 9, 1989). Germany reunified (1990). Gulf War (1991). The USSR dissolves (December 26, 1991).
+⚔️ "Tear down this wall!" (1987). The Berlin Wall falls (November 9, 1989). Germany reunified (1990). Gulf War (1991). The USSR dissolves (December 26, 1991).
 
 GOVT AGENCIES / PROGRAMS / ENTITIES
 • 1981 — Economic Recovery Tax Act: top rate from 70% to 50% ▲
-• 1983 — Social Security rescue: payroll tax increases, retirement age phased up to 67
+• 1983 — Social Security rescue: payroll tax increases, retirement age phased up to 67 ▼
 • 1985 — Gramm-Rudman-Hollings Act: automatic deficit-reduction targets, largely evaded ▲
-• 1986 — Tax Reform Act: top rate cut to 28% ▲; Immigration Reform and Control Act (amnesty for ~2.7 million); EMTALA (hospitals must treat everyone, an unfunded mandate)
-• 1989 — Department of Veterans Affairs (cabinet-level); Resolution Trust Corporation (S&L bailout, ~$124 billion taxpayer cost)
-• 1990 — Americans with Disabilities Act; Clean Air Act Amendments; Budget Enforcement Act (Bush's "read my lips" tax increase)
+• 1986 — Tax Reform Act: top rate cut to 28% ▲; Immigration Reform and Control Act (amnesty for ~2.7 million); EMTALA (hospitals must treat everyone, an unfunded mandate) ▼
+• 1989 — Department of Veterans Affairs (cabinet-level); Resolution Trust Corporation (S&L bailout, ~$124 billion taxpayer cost) ▼
+• 1990 — Americans with Disabilities Act; Clean Air Act Amendments; Budget Enforcement Act (Bush's "read my lips" tax increase) ▼
 
 RESULT:
 Tight money, tax cuts and deregulation end the inflation and start a long boom, with ~18 million new jobs from 1983 to 1989. The Cold War is won without the superpowers ever fighting each other directly, and freedom defeats the Soviet empire. But the spending never comes down; it stays around 21–23% of GDP. Federal debt passes $1 trillion (1981) and more than triples by 1990. Deficits become permanent.
@@ -283,27 +289,27 @@ Cold War over, Tech Boom continues
 "The era of big government is over"
 
 • The "peace dividend": defense spending falls from ~5% of GDP (1990) to ~3% (2000).
-• Clinton (1993). Tax increase, top rate 39.6% (1993). NAFTA (1994). HillaryCare fails (1993–94) ▲
+• Clinton (1993). Tax increase, top rate 39.6% (1993) ▼. NAFTA (1994). HillaryCare fails (1993–94) ▲
 • Republican Revolution (1994): the Contract with America, the first GOP House in 40 years.
 • Clinton, State of the Union (1996): "The era of big government is over."
 • Welfare reform (1996): AFDC is replaced by TANF, with time limits and work requirements ▲
 • Balanced Budget Act and capital-gains tax cut (1997) ▲. Four straight budget surpluses (FY1998–2001).
-• Internet boom: Amazon (1994), the Netscape IPO (1995), Google (1998). The dot-com bubble bursts (March 2000).
+💡 Internet boom: Amazon (1994), the Netscape IPO (1995), Google (1998). The dot-com bubble bursts (March 2000).
 • Terror rising: World Trade Center bombing (1993), Oklahoma City (1995), U.S. embassy bombings (1998), USS Cole (2000).
 • Kosovo (1999). Bush v. Gore (2000). Permanent normal trade relations with China (2000), and China joins the WTO (December 2001).
 
 GOVT AGENCIES / PROGRAMS / ENTITIES
-• 1993 — Family and Medical Leave Act; AmeriCorps; Brady Act; "Motor Voter" Act
+• 1993 — Family and Medical Leave Act; AmeriCorps; Brady Act; "Motor Voter" Act ▼
 • 1993–2000 — "Reinventing Government": the federal civilian workforce is cut by hundreds of thousands of positions ▲
-• 1994 — Violent Crime Control Act (COPS program, 100,000 police)
+• 1994 — Violent Crime Control Act (COPS program, 100,000 police) ▼
 • 1995 — Unfunded Mandates Reform Act ▲; Social Security Administration becomes an independent agency
 • 1996 — Personal Responsibility and Work Opportunity Act (TANF) ▲; Telecommunications Act; HIPAA; Congressional Review Act ▲; Freedom to Farm Act, a farm subsidy phase-out reversed by 1998–2002 ▲; Illegal Immigration Reform Act
-• 1997 — Children's Health Insurance Program (CHIP); Taxpayer Relief Act (capital gains cut from 28% to 20%, child tax credit) ▲
-• 1998 — IRS Restructuring and Reform Act ▲; Workforce Investment Act
+• 1997 — Children's Health Insurance Program (CHIP) ▼; Taxpayer Relief Act (capital gains cut from 28% to 20%, child tax credit) ▲
+• 1998 — IRS Restructuring and Reform Act ▲; Workforce Investment Act ▼
 • 1999 — Gramm-Leach-Bliley Act (repeals the Glass-Steagall wall between commercial and investment banks)
 
 RESULT:
-The best decade for limited government since the 1920s, made possible by divided government. Federal spending falls to ~17.6% of GDP (2000), there are four straight surpluses, welfare rolls are cut roughly in half, and unemployment reaches ~4%. Underneath, cheap money inflates the dot-com bubble, Washington pushes Fannie Mae and Freddie Mac toward riskier mortgages, and a terror threat grows that the "end of history" mood ignores.
+The best decade for limited government since the 1920s, made possible by divided government. Federal spending falls to ~17.7% of GDP (2000), there are four straight surpluses, welfare rolls are cut roughly in half, and unemployment reaches ~4%. Underneath, cheap money inflates the dot-com bubble, Washington pushes Fannie Mae and Freddie Mac toward riskier mortgages, and a terror threat grows that the "end of history" mood ignores.
 
 
 ────────────────────────────────────────
@@ -312,19 +318,19 @@ The best decade for limited government since the 1920s, made possible by divided
 9-11, Afghanistan War, Iraq War, Housing Bubble
 The security state
 
-• September 11, 2001: ~2,977 killed. War in Afghanistan (October 2001). USA PATRIOT Act (October 2001).
-• Iraq War (March 2003). The post-9/11 wars eventually cost about 7,000 U.S. service members' lives.
-• Bush tax cuts (2001, 2003) ▲. But also No Child Left Behind (2002) and Medicare Part D (2003), the biggest entitlement expansion since 1965.
-• With Republicans holding the White House and both houses of Congress (2003–07), spending grows faster than it did under Clinton.
-• Hurricane Katrina (2005). The iPhone (2007), the smartphone and social-media age.
-• Housing bubble: the Fed holds rates at 1% (2003–04) while federal housing goals push Fannie Mae and Freddie Mac deeper into subprime lending. It starts to burst in 2007.
+⚔️ September 11, 2001: ~2,977 killed. War in Afghanistan (October 2001). USA PATRIOT Act (October 2001). ▼
+⚔️ Iraq War (March 2003). The post-9/11 wars eventually cost about 7,000 U.S. service members' lives.
+• Bush tax cuts (2001, 2003) ▲. But also No Child Left Behind (2002) and Medicare Part D (2003), the biggest entitlement expansion since 1965. ▼
+• With Republicans holding the White House and both houses of Congress (2003–07), spending grows faster than it did under Clinton. ▼
+💡 Hurricane Katrina (2005). The iPhone (2007), the smartphone and social-media age.
+💵 Housing bubble: the Fed holds rates at 1% (2003–04) while federal housing goals push Fannie Mae and Freddie Mac deeper into subprime lending. It starts to burst in 2007. ▼
 
 GOVT AGENCIES / PROGRAMS / ENTITIES
-• 2001 — Transportation Security Administration (TSA); USA PATRIOT Act
-• 2002 — Department of Homeland Security (merges 22 agencies; operating 2003); Sarbanes-Oxley (Public Company Accounting Oversight Board); No Child Left Behind
-• 2003 — Medicare Part D (prescription drugs, begins 2006)
-• 2004 — Office of the Director of National Intelligence
-• 2005 / 2007 — Renewable Fuel Standard (ethanol mandates)
+• 2001 — Transportation Security Administration (TSA); USA PATRIOT Act ▼
+• 2002 — Department of Homeland Security (merges 22 agencies; operating 2003); Sarbanes-Oxley (Public Company Accounting Oversight Board); No Child Left Behind ▼
+• 2003 — Medicare Part D (prescription drugs, begins 2006) ▼
+• 2004 — Office of the Director of National Intelligence ▼
+• 2005 / 2007 — Renewable Fuel Standard (ethanol mandates) ▼
 
 RESULT:
 The security state explodes: a new cabinet department, airport screening for every traveler, warrantless surveillance and two long wars. At home, Medicare Part D adds an unfunded entitlement. Federal debt grows from ~$5.8 trillion (2001) to ~$10 trillion (2008), and spending from ~18% to ~20% of GDP. A housing bubble built on cheap money and federal mortgage policy is about to burst.
@@ -336,26 +342,26 @@ The security state explodes: a new cabinet department, airport screening for eve
 Great Recession, Bailouts, Obamacare
 The bailout state
 
-• Subprime crash: Bear Stearns (March 2008), Fannie and Freddie taken over (September 2008), Lehman Brothers fails (September 15, 2008). TARP, a $700 billion bailout (October 2008).
-• Obama (2009): the ~$800 billion stimulus, GM and Chrysler bailouts, Cash for Clunkers.
-• Affordable Care Act (March 2010). Dodd-Frank (July 2010).
+• Subprime crash: Bear Stearns (March 2008), Fannie and Freddie taken over (September 2008), Lehman Brothers fails (September 15, 2008). TARP, a $700 billion bailout (October 2008). ▼
+• Obama (2009): the ~$800 billion stimulus, GM and Chrysler bailouts, Cash for Clunkers. ▼
+• Affordable Care Act (March 2010). Dodd-Frank (July 2010). ▼
 • Tea Party revolt (2009–10): the GOP takes the House (2010) ▲
-• The Fed holds rates near zero (December 2008 – December 2015) and buys bonds with new money (QE1, 2008; QE2, 2010; QE3, 2012).
+💵 The Fed holds rates near zero (December 2008 – December 2015) and buys bonds with new money (QE1, 2008; QE2, 2010; QE3, 2012). ▼
 • Unemployment peaks at 10% (2009). Budget Control Act and sequester (2011) ▲. S&P strips the U.S. of its AAA credit rating (August 2011).
-• Iraq withdrawal (2011). Bin Laden killed (2011). Rise of ISIS (2014).
-• DACA by executive memo (2012).
-• 2013: the IRS is caught targeting Tea Party and conservative groups. Snowden reveals NSA mass surveillance. The Obamacare exchanges launch.
+⚔️ Iraq withdrawal (2011). Bin Laden killed (2011). Rise of ISIS (2014).
+🧳 DACA by executive memo (2012).
+• 2013: the IRS is caught targeting Tea Party and conservative groups. Snowden reveals NSA mass surveillance. The Obamacare exchanges launch. ▼
 • Ferguson (2014) and Black Lives Matter. Obergefell (2015). Campus protests over "safe spaces," "microaggressions" and speech (2015): woke ideology takes hold in the universities.
 
 GOVT AGENCIES / PROGRAMS / ENTITIES
-• 2008 — Federal Housing Finance Agency; Fannie Mae and Freddie Mac in federal conservatorship; TARP
-• 2009 — American Recovery and Reinvestment Act (stimulus); auto bailouts
-• 2010 — Affordable Care Act (individual mandate, exchanges, Medicaid expansion)
-• 2010 — Dodd-Frank: Consumer Financial Protection Bureau (opens 2011), Financial Stability Oversight Council, the Volcker Rule
-• 2010 — Federal takeover of student lending (bank-based loans ended)
+• 2008 — Federal Housing Finance Agency; Fannie Mae and Freddie Mac in federal conservatorship; TARP ▼
+• 2009 — American Recovery and Reinvestment Act (stimulus); auto bailouts ▼
+• 2010 — Affordable Care Act (individual mandate, exchanges, Medicaid expansion) ▼
+• 2010 — Dodd-Frank: Consumer Financial Protection Bureau (opens 2011), Financial Stability Oversight Council, the Volcker Rule ▼
+• 2010 — Federal takeover of student lending (bank-based loans ended) ▼
 • 2011 — Budget Control Act (spending caps, sequester) ▲
 • 2012 — DACA
-• 2014 — ACA exchanges, individual mandate and Medicaid expansion take effect
+• 2014 — ACA exchanges, individual mandate and Medicaid expansion take effect ▼
 
 RESULT:
 "Too big to fail" means private gains and public losses. Federal debt nearly doubles, from ~$10 trillion (2008) to ~$19.5 trillion (2016). Spending hits ~24% of GDP (2009) before the sequester and Tea Party pressure pull it back toward ~20%. The Fed's balance sheet grows five-fold, from ~$0.9 trillion to ~$4.5 trillion, and interest rates sit at zero for seven years. The recovery is the slowest since WWII. Healthcare, finance and student lending all move further under federal control, and a new ideology takes hold in the universities.
@@ -369,29 +375,29 @@ Revolt against the managerial state
 
 • "Woke" ideology spreads from the universities into HR departments, corporations, media and government: DEI bureaucracies, speech codes, cancel culture.
 • Trump elected (2016). Tax Cuts and Jobs Act (2017), corporate rate from 35% to 21% ▲. "Two-for-one" deregulation order (2017) ▲. Gorsuch, Kavanaugh and Barrett join the Supreme Court (2017–20).
-• Tariffs and a trade war with China (2018). First impeachment (2019).
-• COVID-19 (2020): lockdowns, school closures, mandates, ~$5 trillion in relief spending (2020–21). George Floyd riots (summer 2020).
+• Tariffs and a trade war with China (2018) ▼. First impeachment (2019).
+• COVID-19 (2020): lockdowns, school closures, mandates, more than $5 trillion in relief (2020–21) ▼. George Floyd riots (summer 2020).
 • January 6 (2021). Biden (2021). The Afghanistan withdrawal (August 2021).
-• Inflation peaks at 9.1% (June 2022), the highest since 1981.
-• Russia invades Ukraine (2022). The ChatGPT launch kicks off the AI boom (November 2022). Hamas attacks Israel (October 7, 2023).
-• Border crisis (2021–24): record crossings, more than 2 million encounters a year at the southwest border.
+💵 Inflation peaks at 9.1% (June 2022), the highest since 1981.
+⚔️ Russia invades Ukraine (2022). The ChatGPT launch kicks off the AI boom (November 2022). Hamas attacks Israel (October 7, 2023).
+🧳 Border crisis (2021–24): record crossings, more than 2 million encounters a year at the southwest border.
 • The Supreme Court reins in the administrative state ▲: OSHA vaccine mandate blocked (2022); West Virginia v. EPA, the "major questions" doctrine (2022); race-based admissions ended (SFFA v. Harvard, 2023); student-loan forgiveness struck down (2023); Chevron deference overturned (Loper Bright, 2024).
 • Assassination attempt on Trump (July 2024). Trump re-elected (November 2024).
-• Second Trump term (2025): DOGE, federal DEI programs ended, deportation drive, sweeping tariffs ("Liberation Day," April 2025), the One Big Beautiful Bill Act (July 4, 2025), and the longest government shutdown in history (43 days, October 1 – November 12, 2025).
+• Second Trump term (2025): DOGE ▲, federal DEI programs ended ▲, deportation drive, sweeping tariffs ("Liberation Day," April 2025) ▼, the One Big Beautiful Bill Act (July 4, 2025), and the longest government shutdown in history (43 days, October 1 – November 12, 2025).
 • America turns 250 (July 4, 2026). Midterm elections (November 3, 2026): { add result }
 
 GOVT AGENCIES / PROGRAMS / ENTITIES
 • 2017 — Tax Cuts and Jobs Act ▲ (the individual-mandate penalty is zeroed out from 2019 ▲); Executive Order 13771, "two-for-one" deregulation ▲
-• 2018 — Cybersecurity and Infrastructure Security Agency (CISA); First Step Act (criminal-justice reform); Right to Try Act ▲
+• 2018 — Cybersecurity and Infrastructure Security Agency (CISA) ▼; First Step Act (criminal-justice reform); Right to Try Act ▲
 • 2019 — U.S. Space Force
-• 2020 — CARES Act (~$2.2 trillion: PPP loans, stimulus checks, expanded unemployment); December 2020 relief (~$900 billion); CDC eviction moratorium (struck down 2021 ▲)
-• 2021 — American Rescue Plan (~$1.9 trillion, a temporary expanded child tax credit); Infrastructure Investment and Jobs Act (~$1.2 trillion)
-• 2022 — CHIPS and Science Act; Inflation Reduction Act (green-energy subsidies, ~$80 billion for the IRS); ARPA-H
+• 2020 — CARES Act (~$2.2 trillion: PPP loans, stimulus checks, expanded unemployment); December 2020 relief (~$900 billion) ▼; CDC eviction moratorium (struck down 2021 ▲)
+• 2021 — American Rescue Plan (~$1.9 trillion, a temporary expanded child tax credit); Infrastructure Investment and Jobs Act (~$1.2 trillion) ▼
+• 2022 — CHIPS and Science Act; Inflation Reduction Act (green-energy subsidies, ~$80 billion for the IRS); ARPA-H ▼
 • 2025 — Department of Government Efficiency (DOGE) ▲; USAID shut down and folded into State ▲; order to wind down the Department of Education ▲; CFPB cut back ▲
 • 2025 — One Big Beautiful Bill Act: the 2017 tax cuts made permanent ▲, Medicaid work requirements ▲, deductions for tips and overtime, a $5 trillion debt-limit increase
 
 RESULT:
-The debt passes $20 trillion (2017), $30 trillion (2022) and $38 trillion (October 2025). In 2024, interest on the debt costs more than the entire defense budget. COVID pushes federal spending to ~31% of GDP (2020), and the inflation follows. The culture war over speech, race and gender becomes the main political divide. On the other side are the first serious attempts in decades to shrink the federal government, and a Supreme Court restoring constitutional limits on agencies. Whether this is the turn back UP the vertical axis is still open: { add 2026 midterm outcome / verdict }
+The debt passes $20 trillion (2017), $30 trillion (2022) and $38 trillion (October 2025). In 2024, interest on the debt costs more than the entire defense budget. COVID pushes federal spending to ~30.5% of GDP (2020), and the inflation follows. The culture war over speech, race and gender becomes the main political divide. On the other side are the first serious attempts in decades to shrink the federal government, and a Supreme Court restoring constitutional limits on agencies. Whether this is the turn back UP the vertical axis is still open: { add 2026 midterm outcome / verdict }
 
 
 ────────────────────────────────────────
@@ -406,8 +412,8 @@ SCOREBOARD — The size of the federal government, era by era (approximate)
   1861                          ~1.5%           ~37,000
 
 1860–1900  Civil War & Gilded Age
-  1881                          ~2.5%           ~100,000
-  1901                          ~2.5%           ~239,000
+  1881                          ~2%             ~100,000
+  1901                          ~2.3%           ~239,000
 
 1900–1920  Progressive Era, WWI
   1911                          ~2%             ~396,000
@@ -446,7 +452,7 @@ SCOREBOARD — The size of the federal government, era by era (approximate)
   2016                          ~21%            ~2.8 million
 
 2016–2026  Age of Woke, Trump
-  2020 (COVID)                  ~31%            ~2.9 million
+  2020 (COVID)                  ~30.5%          ~2.9 million
   2024                          ~23%            ~3.0 million
   Late 2025 (after DOGE cuts)   ~23%            ~2.75 million
 
@@ -457,3 +463,6 @@ Notes on the employee count:
 • Uniformed military, not counted above: ~12 million at the 1945 peak, ~2 million at the end of the Cold War (1990), ~1.3 million active duty today.
 
 Small Govt / Big Citizen → Big Govt / Small Citizen.
+
+Sources for every figure in this file: https://liberalism-vs-collectivism.netlify.app/sources#us-eras
+(kept in United-States-Eras-Sources.txt)
