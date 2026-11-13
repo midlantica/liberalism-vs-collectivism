@@ -14,13 +14,13 @@
   },
   "dependencies": {
     "nuxt": "^4.6.1",
-    "vue": "^3.5.43",
-    "vue-router": "^5.4.0"
+    "vue": "^3.5.45",
+    "vue-router": "^5.5.0"
   },
   "devDependencies": {
     "@nuxt/fonts": "^1.0.1",
     "@types/culori": "^4.0.1",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.1",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.13"
   }
