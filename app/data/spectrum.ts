@@ -375,9 +375,6 @@ export const layers: Layer[] = [
     fx: 'drop',
     alt: 'Liberals: the US Founders — the Betsy Ross and Gadsden flags',
   }),
-  L('createdby', 'svg', 637.42, 249.08, 128, 20, 'spark', {
-    alt: 'Created by Britain',
-  }),
   L('arrowbar', 'svg', 120.05, 976.91, 838.89, 165.09, 'floor'),
   L('fascist', 'png', 973.36, 1058, 82.14, 82.79, 'floor', {
     fx: 'drop',

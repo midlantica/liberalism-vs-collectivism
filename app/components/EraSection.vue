@@ -99,7 +99,10 @@
         <span class="es-name">{{ era.name }}</span>
         <span class="es-sub">
           <span class="es-dates">{{ era.dates }}</span>
-          <span class="es-man">the common man: {{ standing }}</span>
+          <span class="es-man">
+            <ManMarch class="es-march" :men="era.commonMan" />
+            <span>the common man: {{ standing }}</span>
+          </span>
         </span>
       </span>
     </div>
@@ -176,7 +179,12 @@
     <div v-else class="era-body">
       <div class="spine" :style="{ background: spineGradient }" />
       <template v-for="(ev, i) in displayEvents" :key="ev.id">
-        <TimeGap v-if="gapBefore[i]" :years="gapBefore[i]!" :index="i" />
+        <TimeGap
+          v-if="gapBefore[i]"
+          :years="gapBefore[i]!"
+          :index="i"
+          :man="era.commonMan[0]!.figure"
+        />
         <EventCard :event="ev" :side="i % 2 === 0 ? 'right' : 'left'" />
       </template>
     </div>
@@ -253,7 +261,14 @@
     color: var(--era-chrome-accent);
   }
   .es-man {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7em;
     color: #bfb7a5;
+  }
+  /* centred on the words, the figures' feet hang low: lift them a touch */
+  .es-march {
+    transform: translateY(-0.14em);
   }
 
   .era-body {

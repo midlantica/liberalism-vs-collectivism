@@ -5,9 +5,12 @@
    * apart, so the reader feels the distance instead of skipping it.
    *
    * The panel looks the same in every era on purpose: it is the page speaking,
-   * not the age, and the hourglass on it never stops.
+   * not the age, and the hourglass on it never stops. Only the men in it
+   * change: one figure from THE MARCH per generation, all of them the same.
    */
-  const props = defineProps<{ years: number; index: number }>()
+  import type { Standing } from '~/data/march'
+
+  const props = defineProps<{ years: number; index: number; man: Standing }>()
 
   /** round to something a person would say: 1,346 → "1,350" */
   const said = computed(() => {
@@ -59,6 +62,9 @@
       <div class="tg-words">
         <p class="tg-years">{{ said }} years pass</p>
         <p class="tg-line">{{ generations }} generations. {{ line }}</p>
+        <div class="tg-gens" aria-hidden="true">
+          <ManFigure v-for="g in generations" :key="g" :is="man" />
+        </div>
       </div>
     </div>
   </div>
@@ -103,6 +109,19 @@
     font-size: 1rem;
     line-height: 1.5;
     color: #e4ddcb;
+  }
+
+  /* one man per generation, shoulder to shoulder */
+  .tg-gens {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+    margin-top: 0.85rem;
+    color: #e8cf8a;
+  }
+  .tg-gens > * {
+    height: 1.15rem;
+    margin-right: -0.22rem;
   }
 
   /* ── the hourglass ── */

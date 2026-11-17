@@ -5,6 +5,8 @@
 // Years: negative = BC, positive = AD.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import type { Standing } from './march'
+
 export interface EraTheme {
   /** CSS background for the whole era section */
   bg: string
@@ -35,6 +37,10 @@ export interface CommonMan {
   lane?: 'world' | 'america'
   /** one or two words: his standing — shown in the sticky header too */
   status: string
+  /** which figure in THE MARCH he is (see data/march.ts) */
+  figure: Standing
+  /** his standing is an open question: the figure is only half lit */
+  doubt?: boolean
   /** who he is */
   who: string
   /** who owns his labour */
@@ -79,6 +85,7 @@ export const eras: Era[] = [
     commonMan: [
       {
         status: 'Slave',
+        figure: 'slave',
         who: "A field hand or a hauler of stone. He works the land of a god-king he will never see, and is drafted to build that king's tomb.",
         owner: 'Pharaoh and the temple',
       },
@@ -112,6 +119,7 @@ export const eras: Era[] = [
     commonMan: [
       {
         status: 'Slave',
+        figure: 'slave',
         who: 'Captured in war or born in the household. In Athens he mines the silver; in Rome he rows, farms, and fights in the arena. The citizens debating liberty are a small minority above him.',
         owner: 'His master',
       },
@@ -143,6 +151,7 @@ export const eras: Era[] = [
     commonMan: [
       {
         status: 'Serf',
+        figure: 'serf',
         who: "Bound to the soil he was born on. He may not leave, marry, or mill his own grain without his lord's leave, and owes days of labour every week.",
         owner: 'His lord',
       },
@@ -173,6 +182,7 @@ export const eras: Era[] = [
     commonMan: [
       {
         status: 'Subject',
+        figure: 'subject',
         who: "A peasant with a king above his lord. If he lives on the wrong coast, a corsair's captive at the oar; on the wrong continent, cargo.",
         owner: 'King, landlord — or corsair',
       },
@@ -204,6 +214,7 @@ export const eras: Era[] = [
     commonMan: [
       {
         status: 'Subject → Citizen',
+        figure: 'free',
         who: 'A farmer or tradesman who can read, own land, and speak his mind — and is beginning to suspect he does not need a king. Not yet true of everyone. For the first time, true of someone.',
         owner: 'Increasingly, himself',
       },
@@ -236,12 +247,14 @@ export const eras: Era[] = [
       {
         lane: 'world',
         status: 'Freed serf',
+        figure: 'subject',
         who: "Emancipated on paper, a subject still. He trades the lord's field for the factory, the colony, or the conscript army.",
         owner: 'Tsar, Kaiser, empire',
       },
       {
         lane: 'america',
         status: 'Free man',
+        figure: 'free',
         who: 'A farmer on his own land, a wage worker, an immigrant just off the boat from one of those empires — and, after 1865, the slave made a citizen.',
         owner: 'Himself',
       },
@@ -273,12 +286,14 @@ export const eras: Era[] = [
       {
         lane: 'world',
         status: 'Property of the Party',
+        figure: 'party',
         who: "A collective farmer who may not leave his village; a prisoner in the Gulag; a soldier in someone's total war. The serf is back, with a red star on his cap.",
         owner: 'The State',
       },
       {
         lane: 'america',
         status: 'Citizen',
+        figure: 'citizen',
         who: 'He owns a house, a car, and a vote. No ordinary man in history has lived this well — and each decade a little more of his pay is spoken for before he sees it.',
         owner: 'Himself — less the tax share',
       },
@@ -311,12 +326,16 @@ export const eras: Era[] = [
       {
         lane: 'world',
         status: 'It depends where',
+        figure: 'party',
+        doubt: true,
         who: 'Free and prosperous in Seoul, Warsaw or Tallinn. Watched, scored and silenced in Beijing or Pyongyang. The line between them is the one this timeline has been tracing.',
         owner: 'Himself — or the Party',
       },
       {
         lane: 'america',
         status: 'Citizen?',
+        figure: 'citizen',
+        doubt: true,
         who: 'The most prosperous ordinary person who has ever lived, by a distance. Also the most taxed, regulated, licensed and monitored free man there has been.',
         owner: 'The open question',
       },
