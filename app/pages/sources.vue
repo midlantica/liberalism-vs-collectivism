@@ -14,16 +14,18 @@
    *   the pictures            — the same credits as the foot of the main page
    */
   const { public: pub } = useRuntimeConfig()
+  const title = 'Sources — The Long Road to Freedom'
+  const description =
+    'Where every figure on The Long Road to Freedom comes from: federal spending, debt, payroll, war deaths, tax rates and more, checked against primary data.'
   useHead({
-    title: 'Sources — The Long Road to Freedom',
-    meta: [
-      {
-        name: 'description',
-        content:
-          'Where every figure on The Long Road to Freedom comes from: federal spending, debt, payroll, war deaths, tax rates and more, checked against primary data.',
-      },
-    ],
     link: [{ rel: 'canonical', href: `${pub.siteUrl}/sources` }],
+  })
+  // the link preview keeps the site's card (app.vue) but names this page
+  useSeoMeta({
+    title,
+    description,
+    ogTitle: title,
+    ogDescription: description,
   })
 
   const keys = new Set(us.keys.map((k) => k.key))

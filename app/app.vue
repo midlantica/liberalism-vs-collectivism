@@ -1,13 +1,34 @@
 <script setup lang="ts">
-  useHead({
-    title: 'The Long Road to Freedom — Liberalism vs Collectivism',
-    meta: [
-      {
-        name: 'description',
-        content:
-          "A scroll-through timeline of humanity's long road from tyranny to liberty — and the slow slide back toward the collective.",
-      },
-    ],
+  const { public: pub } = useRuntimeConfig()
+  const route = useRoute()
+
+  const title = 'The Long Road to Freedom — Liberalism vs Collectivism'
+  const description =
+    "A scroll-through timeline of humanity's long road from tyranny to liberty — and the slow slide back toward the collective."
+
+  /**
+   * Title, description and the link preview (Facebook, X, LinkedIn, iMessage,
+   * Slack, WhatsApp…). One card serves the whole site for now:
+   * public/og/og-home.jpg, exported from the "og-home" frame on the Share
+   * Images page of the Liberalism-vs-Collectivism Figma file. A page can
+   * override any of these with its own useSeoMeta (see pages/sources.vue).
+   * Scrapers don't run JavaScript: these land in the server-rendered HTML.
+   */
+  useSeoMeta({
+    title,
+    description,
+    ogType: 'website',
+    ogSiteName: 'The Long Road to Freedom',
+    ogTitle: title,
+    ogDescription: description,
+    ogUrl: () => `${pub.siteUrl}${route.path}`,
+    ogImage: `${pub.siteUrl}/og/og-home.jpg`,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt:
+      'The West’s long road to Freedom… and the slide back to Tyranny: a bar from Total State to Liberty, with tyrants at one end and the Founders at the other.',
+    twitterCard: 'summary_large_image',
   })
 </script>
 
