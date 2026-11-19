@@ -1107,10 +1107,10 @@ export const images: Record<string, SiteImage> = {
     src: '/images/faces/p-thatcher.webp',
     w: 300,
     h: 300,
-    title: 'Margaret Thatcher stock portrait (cropped)',
-    artist: 'derivative work by Begoon',
+    title: 'Margaret Thatcher stock portrait',
+    artist: 'Margaret Thatcher Foundation; derivative work by Begoon',
     license: 'Copyrighted free use',
-    page: 'https://commons.wikimedia.org/wiki/File:Margaret_Thatcher_stock_portrait_(cropped).jpg',
+    page: 'https://commons.wikimedia.org/wiki/File:Margaret_Thatcher_stock_portrait.jpg',
   },
   'steam-engine': {
     src: '/images/history/steam-engine.webp',
