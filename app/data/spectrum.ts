@@ -17,6 +17,8 @@
 //          pans to this rectangle so the detail can actually be read.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import type { ShotPlan } from '~/utils/cannonShot'
+
 export const ARTBOARD = { w: 1080, h: 1161 }
 
 export interface Rect {
@@ -526,11 +528,21 @@ export const eraNotes: Record<string, { head: string; lines: string[] }> = {
 //    note leaves free during Act VI ──
 export const WALL: Rect = { x: 22, y: 330, w: 258, h: 470 }
 
-// ── the French cannonball: out of the crown, up, and off to the Left ──
-export const BALL_PATH =
-  'M539 990 C 525 700, 500 420, 430 330 C 398 300, 372 420, 300 880 ' +
-  'C 282 760, 250 740, 232 884 C 216 820, 196 812, 180 888 ' +
-  'C 140 890, 90 930, 31 979'
+// ── the French cannonball: fired out of the crown, up toward the Republic,
+//    and back down to the floor, where it bounces off to the Left and rolls
+//    to a stop on France's own flag in the corner. A real flight under
+//    gravity (see utils/cannonShot.ts): the floor is the level of the True
+//    Left arrow, and the resting place is the French flag's centre. ──
+export const SHOT: ShotPlan = {
+  from: [AXIS_X, 977],
+  apex: [388, 325],
+  floor: 977,
+  rest: 31.5,
+  radius: 23,
+  gravity: 2000,
+  bounce: 0.42,
+  grip: 0.85,
+}
 
 // ── Act I: the left–right line the reader was taught, before it is dropped
 //    to the floor. Tags sit along it at these x positions (artboard px). ──

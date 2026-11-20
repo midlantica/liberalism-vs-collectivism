@@ -32,6 +32,13 @@
   function goToAct(a: number) {
     goTo(steps.findIndex((s) => s.act === a))
   }
+
+  /* ── the chart as one picture, to download or copy ── */
+  const saveEl = ref<{ open: () => void } | null>(null)
+  function onStageClick(event: MouseEvent) {
+    if ((event.target as Element).closest('button, a')) return
+    saveEl.value?.open()
+  }
 </script>
 
 <template>
@@ -45,8 +52,22 @@
 
     <!-- ═════════ the pinned chart ═════════ -->
     <div ref="stageEl" class="stage-col">
-      <div class="stage-box">
+      <!-- a click anywhere on the chart offers it as one picture to keep;
+           its own controls (the Liberalism card) keep their clicks -->
+      <div class="stage-box" @click="onStageClick">
         <SpectrumStage :step="step" :whole="whole" />
+        <button
+          type="button"
+          class="save-chart"
+          aria-haspopup="dialog"
+          aria-label="Save the chart: download or copy it as a picture"
+          @click.stop="saveEl?.open()"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+          </svg>
+          <span>Save the chart</span>
+        </button>
       </div>
       <nav class="acts" aria-label="Acts of the Spectrum">
         <button
@@ -73,6 +94,19 @@
           @click="whole = !whole"
         >
           {{ whole ? 'Follow the story' : 'Whole chart' }}
+        </button>
+        <!-- where there is no hover to show the pill on the chart, the way to
+             save it lives here instead -->
+        <button
+          type="button"
+          class="act-save"
+          aria-haspopup="dialog"
+          aria-label="Save the chart: download or copy it as a picture"
+          @click="saveEl?.open()"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+          </svg>
         </button>
       </nav>
     </div>
@@ -114,6 +148,8 @@
         </div>
       </article>
     </div>
+
+    <SpectrumSave ref="saveEl" />
   </section>
 </template>
 
@@ -158,6 +194,72 @@
     position: relative;
     flex: 1;
     min-height: 0;
+    cursor: zoom-in;
+  }
+  /* shown on hover; on a touch screen the acts row carries it instead */
+  .save-chart {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.75rem 0.34rem 0.6rem;
+    border: 1px solid rgba(232, 217, 168, 0.45);
+    border-radius: 999px;
+    background: rgba(16, 15, 14, 0.82);
+    color: #efe6d2;
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    opacity: 0;
+    transition:
+      opacity 0.25s ease,
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+  .save-chart svg,
+  .act-save svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .act-save {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0.35rem;
+    padding: 0.28rem 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: none;
+    color: #e9e2d4;
+    cursor: pointer;
+  }
+  .stage-box:hover .save-chart,
+  .save-chart:focus-visible {
+    opacity: 1;
+  }
+  .save-chart:hover,
+  .save-chart:focus-visible {
+    background: #e8d9a8;
+    color: #14120f;
+    outline: none;
+  }
+  @media (hover: none) {
+    .save-chart {
+      display: none;
+    }
+    .act-save {
+      display: flex;
+    }
   }
   /* sits at the end of the acts row, under the chart */
   .view-toggle {
@@ -370,6 +472,14 @@
       border-left: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 0;
       font-size: 0.6rem;
+    }
+    .act-save {
+      flex: none;
+      margin: 0;
+      padding: 0 0.7rem;
+      border: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 0;
     }
     .act-chip.current {
       background: #e8d9a8;
