@@ -156,7 +156,9 @@
   })
   onUnmounted(() => cancelAnimationFrame(raf))
 
+  const { $track } = useNuxtApp()
   function begin() {
+    $track?.('act', 'begin')
     document
       .getElementById(`era-${eras[0]!.id}`)
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' })

@@ -20,9 +20,11 @@
   })
   onUnmounted(() => clearTimeout(timer))
 
+  const { $track } = useNuxtApp()
   function open() {
     copied.value = 'idle'
     dialog.value?.showModal()
+    $track?.('act', 'save-open')
   }
   function close() {
     dialog.value?.close()
@@ -43,6 +45,7 @@
         )
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })])
       copied.value = 'done'
+      $track?.('act', 'save-copy')
     } catch {
       copied.value = 'failed'
     }
@@ -80,7 +83,12 @@
         alt="The Political Spectrum. Along the floor runs the left–right line, from international socialism and communism on the left to national socialism and fascism on the right, all of it 100% government, with monarchy at its centre. Straight up from the crown runs the freedom axis, to 0% government at the top. The US parties sit along it: the Founders, the original liberals, and the libertarians near the top; then Republicans; the uniparty in the mixed middle; Democrats and progressives near the bottom."
       />
       <div class="save-actions">
-        <a class="save-btn" :href="SRC" :download="FILE">
+        <a
+          class="save-btn"
+          :href="SRC"
+          :download="FILE"
+          @click="$track?.('act', 'save-download')"
+        >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
           </svg>

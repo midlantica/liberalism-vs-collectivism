@@ -166,6 +166,23 @@
     if (event.key === 'ArrowLeft') move(-1)
     if (event.key === 'ArrowRight') move(1)
   }
+
+  /* ── for /stats: which speeches people choose, and which they start. A click
+        into the YouTube player moves focus into its frame, which is the only
+        sign of a play a cross-site frame gives the page. ── */
+  const { $track } = useNuxtApp()
+  const filmEl = ref<HTMLElement | null>(null)
+  const label = (v: Voice) => `${v.speaker}: ${v.occasion}`
+  watch(current, () => $track?.('speech', label(voice.value)))
+  function onBlur() {
+    setTimeout(() => {
+      const el = document.activeElement
+      if (el?.tagName === 'IFRAME' && filmEl.value?.contains(el))
+        $track?.('play', label(voice.value))
+    })
+  }
+  onMounted(() => window.addEventListener('blur', onBlur))
+  onUnmounted(() => window.removeEventListener('blur', onBlur))
 </script>
 
 <template>
@@ -219,7 +236,7 @@
     </nav>
 
     <div class="voice-stage">
-      <div class="voice-film">
+      <div ref="filmEl" class="voice-film">
         <iframe
           :key="voice.id"
           :src="embedUrl"

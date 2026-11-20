@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Stats · The Long Road to Freedom</title>
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@500;700&display=swap" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #14120f; --surface: #1f1b17; --surface-2: #181512; --text: #ece6d9; --muted: #a9a191; --faint: #6f675a;
+      --border: #3a332b; --grid: #2e2822;
+      --series-new: #4c86e0; --series-back: #c9aa68; --bar: #4c86e0; --red: #e98080; --gold: #e8d9a8;
+    }
+    * { box-sizing: border-box; }
+    html { scrollbar-color: #5a4a35 #14120f; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 16px 48px; }
+    header.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 20px; }
+    h1 { font: 700 2rem/1 Khand, sans-serif; text-transform: uppercase; letter-spacing: 0.03em; margin: 0; }
+    h1 a { color: inherit; text-decoration: none; }
+    h1 small { display: block; font: 500 0.85rem/1.3 system-ui, sans-serif; text-transform: none; letter-spacing: 0; color: var(--muted); margin-top: 4px; }
+    .ranges { display: flex; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 3px; margin-left: auto; }
+    .ranges button { font: 700 1rem/1 Khand, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: none; border: 0; border-radius: 5px; padding: 8px 12px 6px; cursor: pointer; }
+    .ranges button:hover { color: var(--text); }
+    .ranges button[aria-pressed="true"] { background: var(--gold); color: #14120f; }
+    .logout button { font: inherit; font-size: 0.85rem; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+    .logout button:hover { color: var(--text); border-color: var(--muted); }
+
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .kpi .label { font-size: 0.8rem; color: var(--muted); }
+    .kpi .value { font: 700 2.3rem/1.05 Khand, sans-serif; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi .sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .kpi.lead .value { font-size: 2.9rem; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; min-width: 0; }
+    .card h2 { font: 700 1.25rem/1.1 Khand, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 2px; }
+    .card .hint { font-size: 0.8rem; color: var(--muted); margin: 0 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-top: 16px; }
+    @media (max-width: 420px) { .grid { grid-template-columns: 1fr; } .ranges { margin-left: 0; } }
+
+    .legend { display: flex; gap: 16px; font-size: 0.8rem; color: var(--muted); margin: 0 0 8px; }
+    .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+    .chart { position: relative; }
+    .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart .axis text { fill: var(--faint); font-size: 11px; font-family: system-ui, sans-serif; }
+    .chart .gridline { stroke: var(--grid); stroke-width: 1; }
+    .chart .hit { fill: transparent; cursor: default; }
+    .chart g.bar.is-hover > * { filter: brightness(1.25); }
+    .tip { position: absolute; pointer-events: none; background: #0f0d0b; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 0.8rem; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); opacity: 0; transition: opacity 0.1s; z-index: 2; }
+    .tip.on { opacity: 1; }
+    .tip b { display: block; margin-bottom: 2px; }
+    .tip i { font-style: normal; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--c); }
+    details.table { margin-top: 10px; font-size: 0.8rem; color: var(--muted); }
+    details.table summary { cursor: pointer; }
+    details.table table { width: 100%; border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+    details.table th, details.table td { text-align: right; padding: 3px 6px; border-bottom: 1px solid var(--grid); }
+    details.table th:first-child, details.table td:first-child { text-align: left; }
+    details.table .scroll { max-height: 260px; overflow: auto; }
+
+    ol.bars, ul.bars { list-style: none; margin: 0; padding: 0; }
+    .bars li { padding: 6px 0 7px; border-top: 1px solid var(--grid); }
+    .bars li:first-child { border-top: 0; }
+    .bars .row { display: flex; gap: 12px; align-items: baseline; }
+    .bars .name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .bars .name small { display: block; color: var(--muted); font-size: 0.75rem; }
+    .bars .name a { color: inherit; text-decoration: none; }
+    .bars .name a:hover { text-decoration: underline; }
+    .bars .num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+    .bars .num small { color: var(--muted); font-weight: 400; margin-left: 4px; }
+    .bars .track { height: 4px; margin-top: 5px; border-radius: 2px; background: var(--surface-2); }
+    .bars .fill { height: 4px; border-radius: 2px; background: var(--bar); min-width: 2px; }
+    .bars.state .fill { background: var(--red); }
+    .bars.gold .fill { background: var(--series-back); }
+    .rank { color: var(--faint); font-variant-numeric: tabular-nums; width: 1.6em; flex: none; }
+    .empty { color: var(--faint); font-size: 0.9rem; padding: 8px 0; }
+    .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0 20px; }
+    .split h3 { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 6px 0 4px; }
+
+    footer { margin-top: 24px; font-size: 0.8rem; color: var(--muted); display: grid; gap: 8px; }
+    footer button { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 3px 8px; cursor: pointer; margin-left: 6px; }
+    .status { color: var(--muted); font-size: 0.85rem; min-height: 1.2em; }
+    .err { color: #f2b4b4; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1><a href="/" target="_blank" rel="noopener">The Long Road to Freedom</a><small>Stats · humans only · <span id="asof"></span></small></h1>
+    <div class="ranges" role="group" aria-label="Date range">
+      <button type="button" data-days="1">Today</button>
+      <button type="button" data-days="7">7 days</button>
+      <button type="button" data-days="30">30 days</button>
+      <button type="button" data-days="90">90 days</button>
+      <button type="button" data-days="365">Year</button>
+    </div>
+    <form class="logout" method="post" action="/stats"><input type="hidden" name="action" value="logout" /><button type="submit">Log out</button></form>
+  </header>
+
+  <p class="status" id="status" aria-live="polite">Loading…</p>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card">
+    <h2 id="trend-title">Visitors per day</h2>
+    <p class="hint" id="trend-hint">New visitors (first time here) and returning ones, stacked.</p>
+    <div class="legend" id="trend-legend"><span style="--c: var(--series-new)">New</span><span style="--c: var(--series-back)">Returning</span></div>
+    <div class="chart" id="trend"></div>
+    <details class="table"><summary>Show as a table</summary><div class="scroll" id="trend-table"></div></details>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>How far people read</h2>
+      <p class="hint">Share of visits that spent at least 3 seconds in each section, in page order: the road from the intro to the Fight for Freedom.</p>
+      <ul class="bars" id="seen"></ul>
+    </section>
+    <section class="card">
+      <h2>Things people did</h2>
+      <p class="hint">Visits that did each at least once.</p>
+      <ul class="bars gold" id="actions"></ul>
+    </section>
+    <section class="card">
+      <h2>Dueling Spectrums: how far</h2>
+      <p class="hint">Of the visits that reached the Spectrum, how many scrolled on to each step.</p>
+      <ol class="bars" id="far-spectrum"></ol>
+    </section>
+    <section class="card">
+      <h2>The Leviathan: how far</h2>
+      <p class="hint">Of the visits that reached the Leviathan, how many scrolled on to each step.</p>
+      <ol class="bars state" id="far-leviathan"></ol>
+    </section>
+    <section class="card">
+      <h2>Quote cards opened</h2>
+      <p class="hint">Faces clicked in the intro, to read their words.</p>
+      <ol class="bars" id="people"></ol>
+    </section>
+    <section class="card">
+      <h2>The era rail</h2>
+      <p class="hint">Jumps people made with the rail.</p>
+      <ol class="bars" id="nav"></ol>
+    </section>
+    <section class="card">
+      <h2>The Dream of Freedom</h2>
+      <div class="split">
+        <div><h3>Speeches chosen</h3><ol class="bars gold" id="speeches"></ol></div>
+        <div><h3>Videos started</h3><ol class="bars gold" id="plays"></ol></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Top outbound links</h2>
+      <p class="hint">Clicks that leave the site, and the section they were in.</p>
+      <ol class="bars" id="outlinks"></ol>
+    </section>
+    <section class="card">
+      <h2>Where they came from</h2>
+      <p class="hint">The site that sent them. “(direct)” means typed, bookmarked, or an app that hides it.</p>
+      <ol class="bars" id="referrers"></ol>
+      <div id="campaigns-wrap" hidden><h3 class="hint" style="margin-top:14px">utm_source tags</h3><ol class="bars" id="campaigns"></ol></div>
+    </section>
+    <section class="card">
+      <h2>Where they landed</h2>
+      <p class="hint">The section the visit began on: the home page, or a shared link like /spectrum.</p>
+      <ol class="bars" id="landings"></ol>
+    </section>
+    <section class="card">
+      <h2>Time spent reading</h2>
+      <p class="hint">Active time with the page in view. Stops counting after a minute with no scrolling or touching.</p>
+      <div class="chart" id="eng"></div>
+    </section>
+    <section class="card">
+      <h2>Time of day</h2>
+      <p class="hint">Visits by the hour they started, U.S. Central time.</p>
+      <div class="chart" id="hours"></div>
+    </section>
+    <section class="card">
+      <h2>Where they are</h2>
+      <div class="split">
+        <div><h3>Countries</h3><ol class="bars" id="countries"></ol></div>
+        <div><h3>U.S. states</h3><ol class="bars" id="states"></ol></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>What they use</h2>
+      <div class="split">
+        <div><h3>Device</h3><ol class="bars" id="devices"></ol></div>
+        <div><h3>Browser</h3><ol class="bars" id="browsers"></ol></div>
+        <div><h3>System</h3><ol class="bars" id="systems"></ol></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div id="optout"></div>
+    <div>Robots and spam are left out: a visit is only counted once a real person scrolls, taps, moves the mouse or presses a key, from a browser that isn’t automated, on liberalism-vs-collectivism.com itself. Crawlers, link previewers, AI bots and scripts are dropped on arrival. Visitors are counted by a random ID kept in their browser, so the same person on a phone and a laptop counts twice, and a private window counts as new. A video counts as started when someone clicks into its player. No cookies, no IP addresses, nothing sent to anyone else.</div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const OPTOUT_KEY = 'lvc-stats-optout'
+  const RANGE_KEY = 'lvc-stats-range'
+  const ACTIONS = [
+    ['begin', 'Pressed “Begin at 3500 BC”'],
+    ['save-open', 'Opened Save the chart'],
+    ['save-download', 'Downloaded the chart'],
+    ['save-copy', 'Copied the chart'],
+    ['whole-chart', 'Switched the Spectrum to Whole chart'],
+    ['poster', 'Enlarged the Reckoning poster'],
+    ['sources', 'Went to the Sources page'],
+    ['print', 'Printed a page'],
+  ]
+  const $ = id => document.getElementById(id)
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+  const num = n => Number(n || 0).toLocaleString('en-US')
+  const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0) + '%'
+  const visitsWord = n => `${num(n)} visit${n === 1 ? '' : 's'}`
+  const dur = s => s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s` : `${Math.floor(s / 3600)}h ${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}m`
+  const store = {
+    get(k) { try { return localStorage.getItem(k) } catch { return null } },
+    set(k, v) { try { localStorage.setItem(k, v) } catch {} }
+  }
+  let regionName = code => code
+  try { const dn = new Intl.DisplayNames(['en'], { type: 'region' }); regionName = code => (code === '??' ? 'Unknown' : dn.of(code) || code) } catch {}
+
+  // Your own visits stay out of the numbers: logging in here marks this browser.
+  if (store.get(OPTOUT_KEY) === null) store.set(OPTOUT_KEY, '1')
+  function renderOptout() {
+    const out = store.get(OPTOUT_KEY) === '1'
+    $('optout').innerHTML = out
+      ? `This browser is <strong>not counted</strong>, so your own reading doesn’t skew the numbers.<button type="button">Count it</button>`
+      : `This browser <strong>is counted</strong>.<button type="button">Stop counting it</button>`
+    $('optout').querySelector('button').onclick = () => { store.set(OPTOUT_KEY, out ? '0' : '1'); renderOptout() }
+  }
+  renderOptout()
+
+  let days = Number(store.get(RANGE_KEY)) || 30
+  let data = null
+  const rangeButtons = [...document.querySelectorAll('.ranges button')]
+  rangeButtons.forEach(b => b.addEventListener('click', () => {
+    days = Number(b.dataset.days)
+    store.set(RANGE_KEY, String(days))
+    load()
+  }))
+
+  async function load() {
+    rangeButtons.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.days) === days)))
+    $('status').textContent = 'Loading…'
+    $('status').className = 'status'
+    try {
+      const res = await fetch(`/api/stats?days=${days}`, { credentials: 'same-origin', cache: 'no-store' })
+      if (res.status === 401) { location.reload(); return }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      data = await res.json()
+      render()
+      const shortRange = data.daily.length < data.span
+      $('status').textContent = shortRange && data.span > 1 ? `Counting started ${fmtDay(data.start, true)}, so this covers ${data.daily.length} day${data.daily.length === 1 ? '' : 's'}.` : ''
+    } catch (error) {
+      $('status').textContent = `Couldn’t load the numbers (${error.message}). Try again in a moment.`
+      $('status').className = 'status err'
+    }
+  }
+
+  function fmtDay(day, long) {
+    const d = new Date(`${day}T12:00:00Z`)
+    return d.toLocaleDateString('en-US', long ? { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' } : { month: 'short', day: 'numeric', timeZone: 'UTC' })
+  }
+
+  function render() {
+    const t = data.totals
+    $('asof').textContent = `updated ${new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`
+    const kpis = [
+      { lead: true, label: 'Visitors', value: num(t.visitors), sub: `${num(t.newVisitors)} new · ${num(t.returningVisitors)} returning` },
+      { label: 'New visitors', value: num(t.newVisitors), sub: 'first time on the site' },
+      { label: 'Returning visitors', value: num(t.returningVisitors), sub: 'had been here before this period' },
+      { label: 'New visitors who came back', value: pct(t.newCameBack, t.newVisitors), sub: `${num(t.newCameBack)} of ${num(t.newVisitors)}` },
+      { label: 'Visits', value: num(t.visits), sub: t.visitors ? `${(t.visits / t.visitors).toFixed(1)} per visitor` : '—' },
+      { label: 'Average time reading', value: dur(t.avgEngaged), sub: 'active, page in view' },
+      { label: 'Read to the end', value: pct(t.reachedEnd, t.visits), sub: `${visitsWord(t.reachedEnd)} reached the Fight for Freedom` },
+      { label: 'Opened a quote card', value: pct(t.perVisits, t.visits), sub: visitsWord(t.perVisits) },
+      { label: 'Started a video', value: pct(t.playVisits, t.visits), sub: visitsWord(t.playVisits) },
+      { label: 'Used the era rail', value: pct(t.navVisits, t.visits), sub: visitsWord(t.navVisits) },
+    ]
+    $('kpis').innerHTML = kpis.map(k => `<div class="kpi${k.lead ? ' lead' : ''}"><div class="label">${esc(k.label)}</div><div class="value">${esc(k.value)}</div><div class="sub">${esc(k.sub)}</div></div>`).join('')
+
+    renderTrend()
+    const label = id => data.labels[id] || id
+
+    // the sections, in page order (the rail's order), then the Sources page
+    const order = Object.keys(data.labels).filter(id => !id.includes(':') && id !== 'sources')
+    const seenIds = [...order, ...Object.keys(data.seen).filter(id => !order.includes(id) && id !== 'sources'), 'sources']
+    bars('seen', seenIds.map(id => ({ name: label(id), n: data.seen[id] || 0, extra: pct(data.seen[id] || 0, t.visits) })), { max: t.visits, empty: 'No reading data yet.', keepZero: true })
+
+    bars('actions', ACTIONS.map(([key, name]) => ({ name, n: data.actions[key] || 0, extra: pct(data.actions[key] || 0, t.visits) })), { max: t.visits, keepZero: true })
+
+    funnel('spectrum')
+    funnel('leviathan')
+
+    bars('people', data.people.map(([name, n]) => ({ name, n })), { rank: true, empty: 'No quote cards opened yet.' })
+    bars('nav', data.nav.map(([id, n]) => ({ name: label(id), n })), { rank: true, empty: 'No rail clicks yet.' })
+    bars('speeches', data.speeches.map(([name, n]) => ({ name, n })), { rank: true, empty: 'None chosen yet.' })
+    bars('plays', data.plays.map(([name, n]) => ({ name, n })), { rank: true, empty: 'None started yet.' })
+
+    bars('outlinks', data.outlinks.map(o => {
+      let host = o.url
+      try { const u = new URL(o.url); host = u.hostname.replace(/^www\./, '') + (u.pathname.length > 1 ? u.pathname : '') } catch {}
+      const where = o.section ? ` · in ${label(o.section)}` : ''
+      return { name: `<a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${esc(o.label || host)}</a><small>${esc(host.length > 60 ? host.slice(0, 57) + '…' : host)}${esc(where)}</small>`, html: true, n: o.clicks, extra: o.visits !== o.clicks ? `${num(o.visits)} visits` : '' }
+    }), { rank: true, empty: 'No outbound clicks yet.' })
+
+    bars('referrers', data.referrers.map(([host, n]) => ({ name: host, n, extra: pct(n, t.visits) })), { empty: 'No visits yet.' })
+    $('campaigns-wrap').hidden = !data.campaigns.length
+    bars('campaigns', data.campaigns.map(([src, n]) => ({ name: src, n })))
+    bars('landings', data.landings.map(([id, n]) => ({ name: id === 'intro' ? 'The home page' : `/${id}`, n, extra: id !== 'intro' && label(id) !== id ? label(id) : pct(n, t.visits) })), { empty: 'No visits yet.' })
+    bars('countries', data.countries.map(([cc, n]) => ({ name: regionName(cc), n })), { empty: 'No data yet.' })
+    bars('states', data.states.map(([st, n]) => ({ name: st, n })), { empty: 'No data yet.' })
+    bars('devices', data.devices.map(([d, n]) => ({ name: d[0].toUpperCase() + d.slice(1), n, extra: pct(n, t.visits) })), { empty: '—' })
+    bars('browsers', data.browsers.map(([b, n]) => ({ name: b, n })), { empty: '—' })
+    bars('systems', data.systems.map(([s, n]) => ({ name: s, n })), { empty: '—' })
+
+    columns('eng', ['<10s', '10–30s', '30s–1m', '1–3m', '3–10m', '10–30m', '30m+'], data.engHist, 'visits')
+    columns('hours', Array.from({ length: 24 }, (_, h) => (h % 12 || 12) + (h < 12 ? 'a' : 'p')), data.hours, 'visits', 3)
+  }
+
+  // A scroll story, step by step: how many visits got at least this far.
+  function funnel(story) {
+    const hist = data.far[story] || {}
+    const stepIds = Object.keys(data.labels).filter(k => k.startsWith(`${story}:`)).map(k => Number(k.split(':')[1]))
+    const last = Math.max(-1, ...stepIds, ...Object.keys(hist).map(Number))
+    const started = Object.values(hist).reduce((a, b) => a + b, 0)
+    if (!started) { $(`far-${story}`).innerHTML = '<li class="empty">Nobody has reached it yet.</li>'; return }
+    const rows = []
+    let reached = started
+    for (let i = 0; i <= last; i++) {
+      rows.push({ name: `${i + 1}. ${data.labels[`${story}:${i}`] || `Step ${i + 1}`}`, n: reached, extra: pct(reached, started) })
+      reached -= hist[i] || 0
+    }
+    bars(`far-${story}`, rows, { max: started, keepZero: true })
+  }
+
+  // Ranked list: label and count, a thin bar underneath scaled to the largest value.
+  function bars(id, rows, opts = {}) {
+    const el = $(id)
+    const list = opts.keepZero ? rows : rows.filter(r => r.n > 0)
+    if (!list.length) { el.innerHTML = `<li class="empty">${esc(opts.empty || 'Nothing yet.')}</li>`; return }
+    const max = opts.max || Math.max(...list.map(r => r.n), 1)
+    el.innerHTML = list.map((r, i) => `<li><div class="row">${opts.rank ? `<span class="rank">${i + 1}</span>` : ''}<span class="name">${r.html ? r.name : esc(r.name)}</span><span class="num">${num(r.n)}${r.extra ? `<small>${esc(r.extra)}</small>` : ''}</span></div><div class="track"${opts.rank ? ' style="margin-left:calc(1.6em + 12px)"' : ''}><div class="fill" style="width:${Math.max(0, Math.min(100, (r.n / max) * 100)).toFixed(1)}%"></div></div></li>`).join('')
+  }
+
+  // ---- charts (plain SVG). One axis, thin bars, 4px rounded tops, hover tooltip on every bar.
+  const tip = document.createElement('div')
+  tip.className = 'tip'
+  function showTip(chartEl, x, y, html) {
+    if (tip.parentNode !== chartEl) chartEl.appendChild(tip)
+    tip.innerHTML = html
+    tip.style.left = `${Math.min(Math.max(x, 60), chartEl.clientWidth - 60)}px`
+    tip.style.top = `${y}px`
+    tip.classList.add('on')
+  }
+  const hideTip = () => tip.classList.remove('on')
+
+  function niceMax(v) {
+    if (v <= 4) return 4
+    const pow = 10 ** Math.floor(Math.log10(v))
+    for (const m of [1, 2, 2.5, 5, 10]) if (m * pow >= v) return m * pow
+    return 10 * pow
+  }
+
+  // A bar whose top corners are rounded and whose base sits square on the baseline.
+  function barPath(x, y, w, h, r) {
+    if (h <= 0) return ''
+    r = Math.min(r, w / 2, h)
+    return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`
+  }
+
+  // series: [{ key, color, values[] }], stacked bottom-up in order.
+  function stacked(el, labels, series, opts) {
+    const W = Math.max(el.clientWidth, 280)
+    const H = opts.height || 220
+    const pad = { l: 34, r: 6, t: 8, b: 22 }
+    const n = labels.length
+    const totals = labels.map((_, i) => series.reduce((s, ser) => s + ser.values[i], 0))
+    const max = niceMax(Math.max(...totals, 0))
+    const plotW = W - pad.l - pad.r
+    const plotH = H - pad.t - pad.b
+    const slot = plotW / n
+    const bw = Math.max(1, Math.min(slot * 0.72, 44))
+    const y = v => pad.t + plotH - (v / max) * plotH
+    let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(opts.aria)}"><g class="axis">`
+    for (let k = 0; k <= 4; k++) {
+      const v = (max / 4) * k
+      svg += `<line class="gridline" x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${pad.l - 6}" y="${y(v) + 4}" text-anchor="end">${num(Math.round(v))}</text>`
+    }
+    const every = Math.max(1, Math.ceil(n / Math.floor(plotW / 54)))
+    labels.forEach((lab, i) => {
+      if (i % every === 0 || (opts.labelEvery && i % opts.labelEvery === 0 && every <= opts.labelEvery)) {
+        svg += `<text x="${pad.l + slot * i + slot / 2}" y="${H - 6}" text-anchor="middle">${esc(lab)}</text>`
+      }
+    })
+    svg += '</g>'
+    labels.forEach((lab, i) => {
+      const x = pad.l + slot * i + (slot - bw) / 2
+      let base = 0
+      svg += `<g class="bar" data-i="${i}">`
+      series.forEach((ser, s) => {
+        const v = ser.values[i]
+        if (!v) return
+        const top = y(base + v)
+        const bottom = y(base)
+        // 2px surface gap between stacked segments; only the topmost segment gets rounded corners.
+        const isTop = series.slice(s + 1).every(o => !o.values[i])
+        const h = bottom - top - (base > 0 ? 2 : 0)
+        svg += isTop ? `<path d="${barPath(x, top, bw, h, Math.min(4, bw / 2))}" style="fill:${ser.color}"/>` : `<rect x="${x}" y="${top}" width="${bw}" height="${Math.max(0, h)}" style="fill:${ser.color}"/>`
+        base += v
+      })
+      svg += `</g><rect class="hit" data-i="${i}" x="${pad.l + slot * i}" y="${pad.t}" width="${slot}" height="${plotH}"/>`
+    })
+    svg += '</svg>'
+    el.innerHTML = svg
+    el.querySelectorAll('.hit').forEach(hit => {
+      const i = Number(hit.dataset.i)
+      const bar = el.querySelector(`g.bar[data-i="${i}"]`)
+      hit.addEventListener('mouseenter', () => {
+        bar.classList.add('is-hover')
+        const rows = series.map(ser => `<div><i style="--c:${ser.color}"></i>${esc(ser.key)}: <b style="display:inline">${num(ser.values[i])}</b></div>`).join('')
+        const scale = el.clientWidth / W
+        showTip(el, (pad.l + slot * i + slot / 2) * scale, y(totals[i]) * scale, `<b>${esc(opts.tipTitle(i))}</b>${rows}${opts.tipExtra ? opts.tipExtra(i) : ''}`)
+      })
+      hit.addEventListener('mouseleave', () => { bar.classList.remove('is-hover'); hideTip() })
+    })
+  }
+
+  function columns(id, labels, values, unit, labelEvery) {
+    stacked($(id), labels, [{ key: unit[0].toUpperCase() + unit.slice(1), color: 'var(--bar)', values }], {
+      height: 170, aria: `${id} distribution`, labelEvery, tipTitle: i => labels[i]
+    })
+  }
+
+  function renderTrend() {
+    const el = $('trend')
+    if (data.span === 1) {
+      $('trend-title').textContent = 'Visits today, by hour'
+      $('trend-hint').textContent = 'When today’s visits started, U.S. Central time.'
+      $('trend-legend').hidden = true
+      const labels = Array.from({ length: 24 }, (_, h) => (h % 12 || 12) + (h < 12 ? 'a' : 'p'))
+      stacked(el, labels, [{ key: 'Visits', color: 'var(--series-new)', values: data.hours }], { aria: 'Visits today by hour', labelEvery: 3, tipTitle: i => labels[i] })
+      $('trend-table').innerHTML = table(['Hour', 'Visits'], labels.map((l, i) => [l, data.hours[i]]))
+      return
+    }
+    $('trend-title').textContent = 'Visitors per day'
+    $('trend-hint').textContent = 'New visitors (first time on the site) and returning ones, stacked.'
+    $('trend-legend').hidden = false
+    const d = data.daily
+    stacked(el, d.map(r => fmtDay(r.day)), [
+      { key: 'New', color: 'var(--series-new)', values: d.map(r => r.new) },
+      { key: 'Returning', color: 'var(--series-back)', values: d.map(r => r.returning) }
+    ], {
+      aria: 'Visitors per day, new and returning',
+      tipTitle: i => fmtDay(d[i].day, true),
+      tipExtra: i => `<div style="color:var(--muted);margin-top:2px">${num(d[i].visits)} visits</div>`
+    })
+    $('trend-table').innerHTML = table(['Day', 'Visitors', 'New', 'Returning', 'Visits'], [...d].reverse().map(r => [fmtDay(r.day, true), r.visitors, r.new, r.returning, r.visits]))
+  }
+
+  function table(head, rows) {
+    return `<table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${esc(i && typeof c === 'number' ? num(c) : c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+  }
+
+  let resizeTimer
+  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => data && render(), 150) })
+  // Refresh every two minutes while the tab is open.
+  setInterval(() => { if (!document.hidden) load() }, 120000)
+  load()
+})()
+</script>
+</body>
+</html>

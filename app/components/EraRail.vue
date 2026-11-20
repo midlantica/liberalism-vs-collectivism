@@ -114,6 +114,7 @@
         v-for="item in railItems"
         :key="item.id"
         class="rail-box"
+        :data-rail="item.id"
         :class="{ active: activeEra === item.id }"
         :aria-current="activeEra === item.id ? 'true' : undefined"
         :style="{ '--rail-accent': item.accent }"

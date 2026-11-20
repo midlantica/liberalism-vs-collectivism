@@ -12,9 +12,11 @@
   const shown = ref<{ face: Face; side: Side } | null>(null)
   const nameId = useId()
 
+  const { $track } = useNuxtApp()
   function open(face: Face, side: Side) {
     shown.value = { face, side }
     card.value?.showModal()
+    $track?.('person', face.name)
   }
   function close() {
     card.value?.close()

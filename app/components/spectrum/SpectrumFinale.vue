@@ -29,6 +29,12 @@
     return `${pct < 10 ? '≈ ' : ''}${pct}%`
   }
 
+  const { $track } = useNuxtApp()
+  function toggleWhole() {
+    whole.value = !whole.value
+    if (whole.value) $track?.('act', 'whole-chart')
+  }
+
   function goToAct(a: number) {
     goTo(steps.findIndex((s) => s.act === a))
   }
@@ -91,7 +97,7 @@
               ? 'Follow the story: zoom to the part being discussed'
               : 'Hold the whole chart in view'
           "
-          @click="whole = !whole"
+          @click="toggleWhole"
         >
           {{ whole ? 'Follow the story' : 'Whole chart' }}
         </button>

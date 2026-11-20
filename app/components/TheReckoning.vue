@@ -74,8 +74,10 @@
   const poster = '/images/history/reckoning.webp'
   const posterModal = ref<HTMLDialogElement | null>(null)
 
+  const { $track } = useNuxtApp()
   function openPoster() {
     posterModal.value?.showModal()
+    $track?.('act', 'poster')
   }
 
   function closePoster() {

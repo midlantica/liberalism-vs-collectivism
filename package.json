@@ -13,15 +13,16 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "nuxt": "^4.6.1",
+    "@netlify/blobs": "^11.1.9",
+    "nuxt": "^4.6.4",
     "vue": "^3.5.45",
-    "vue-router": "^5.5.0"
+    "vue-router": "^5.5.1"
   },
   "devDependencies": {
-    "@nuxt/fonts": "^1.0.1",
+    "@nuxt/fonts": "^1.2.0",
     "@types/culori": "^4.0.1",
     "prettier": "^3.10.1",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.3.13"
+    "vue-tsc": "^3.3.14"
   }
 }
