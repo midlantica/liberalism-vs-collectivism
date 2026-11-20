@@ -1,10 +1,8 @@
 /**
- * The faces that hang from the axis, each with one line in their own words.
- * `key` is the `p-…` portrait in data/images.ts.
- *
- * Faces are dealt round-robin into strings, so the first few in each list head
- * the strings. Mussolini and Hitler lead on purpose: the fascists were
- * collectivists too.
+ * The faces of the two answers to "who rules?", each with one line in their
+ * own words. `key` is the `p-…` portrait in data/images.ts. The intro
+ * (IntroBand.vue) sets the tyrants in order of their reigns and liberty's
+ * people in the order they are listed here; a click opens VoiceCard.vue.
  *
  * Quotes are from the speech, book or letter named in `source`. The one
  * exception is Louis XIV's "L'État, c'est moi": it is said to have been spoken
@@ -21,6 +19,11 @@ export interface AxisPerson {
   quote: string
   source: string
 }
+
+/** which answer a face gave: the total state, or liberty */
+export type Side = 'state' | 'liberty'
+/** a person with their portrait's file */
+export type Face = AxisPerson & { src: string }
 
 export const tyrants: AxisPerson[] = [
   {

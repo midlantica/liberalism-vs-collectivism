@@ -392,7 +392,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Age of Exploration',
     blurb:
-      'Columbus crosses the Atlantic; da Gama rounds Africa. The world becomes one system — of trade, of empire, of conquest, and of the transatlantic slave trade that will stain the coming centuries.',
+      'Columbus crosses the Atlantic; da Gama rounds Africa. The world becomes one system — of trade, of empire, of conquest, and of the transatlantic slave trade that will stain the coming centuries: younger than the Arab trades across the Sahara and the Indian Ocean, and fed at the coast by African kingdoms selling their captives.',
     category: 'civilization',
     freedom: 20,
     magnitude: 2,
@@ -662,11 +662,13 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Britain Abolishes the Slave Trade, Then Slavery',
     blurb:
-      "The world's strongest navy turns from protecting the slave trade to hunting it, at ruinous cost and no profit. An institution as old as civilization is dismantled by the very liberal ideas its critics call hypocrisy.",
+      "The world's strongest navy turns from protecting the slave trade to hunting it, at ruinous cost and no profit. An institution as old as civilization is dismantled by the very liberal ideas its critics call hypocrisy. Brazil, the last in the Americas, follows in 1888; China in 1910; Saudi Arabia in 1962; Mauritania in 1981.",
     category: 'liberty',
     freedom: 60,
     magnitude: 3,
     icon: '🔓',
+    source:
+      'Slave Trade Act 1807; Slavery Abolition Act 1833; Brazil, Lei Áurea, 1888; Qing edict of 1910; Saudi Arabia, royal decree of 1962; Mauritania, ordinance of 1981 (made a crime only in 2007).',
   },
   {
     id: 'tocqueville',
@@ -1271,6 +1273,22 @@ export const events: TimelineEvent[] = [
     magnitude: 2,
     icon: '🔓',
     source: 'Emancipation Manifesto, 3 March 1861 (O.S. 19 February).',
+  },
+  {
+    id: 'slavery-today',
+    year: 2021,
+    yearLabel: '2021',
+    era: 'now',
+    track: 'world',
+    title: 'Slavery Is Not Over',
+    blurb:
+      "Some 50 million people are held in what the UN labour agency counts as modern slavery: forced labour and forced marriage. The highest rates are in North Korea, where the state itself is the master, then Eritrea and Mauritania. The oldest institution on Earth has never yet ended everywhere at once.",
+    category: 'tyranny',
+    freedom: 15,
+    magnitude: 2,
+    icon: '⛓️',
+    source:
+      'ILO, Walk Free and IOM, Global Estimates of Modern Slavery (2022): 49.6 million in 2021. National rates: Walk Free, Global Slavery Index 2023.',
   },
 
   // ══════════════ THE CRUSADES ══════════════

@@ -13,9 +13,9 @@
   }
 
   /**
-   * The rail runs chronologically: Intro at the top, the Spectrum finale at
-   * the bottom — a plain list of names between hairlines, the current one
-   * filled with its era's colour.
+   * The rail runs in page order: Intro at the top, the eras, then the
+   * closing sections down to the Fight for Freedom — a plain list of names
+   * between hairlines, the current one filled with its era's colour.
    */
   const railItems: RailItem[] = [
     {
@@ -34,13 +34,6 @@
       heroImage: era.theme.heroImage,
     })),
     {
-      id: 'reckoning',
-      label: 'The Reckoning',
-      targetId: 'reckoning',
-      accent: '#c8362a',
-      bg: '',
-    },
-    {
       id: 'spectrum',
       label: 'Dueling Spectrums',
       targetId: 'spectrum',
@@ -53,6 +46,13 @@
       targetId: 'leviathan',
       accent: '#e0703a',
       bg: 'linear-gradient(135deg, #1a0f0c 0%, #3a1608 100%)',
+    },
+    {
+      id: 'reckoning',
+      label: 'The Reckoning',
+      targetId: 'reckoning',
+      accent: '#c8362a',
+      bg: '',
     },
     {
       id: 'dream',

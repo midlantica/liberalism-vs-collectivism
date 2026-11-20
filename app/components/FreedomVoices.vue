@@ -75,6 +75,15 @@
       ],
     },
     {
+      id: 'mccloskey-great-enrichment',
+      speaker: 'Deirdre McCloskey',
+      occasion: 'What Caused the Economic Boom of Wealth?',
+      date: 'Learn Liberty, April 29, 2014',
+      videoId: 'a0nsKBx77EQ',
+      // her words to come: only lines she actually says in the video go here
+      cues: [],
+    },
+    {
       id: 'sowell-free-man',
       speaker: 'Thomas Sowell',
       occasion: 'A Free Man',
@@ -236,7 +245,7 @@
           <p>{{ voice.occasion }} · {{ voice.date }}</p>
         </header>
 
-        <div class="transcript">
+        <div v-if="voice.cues.length" class="transcript">
           <p v-for="cue in voice.cues" :key="cue.text">{{ cue.text }}</p>
         </div>
       </article>

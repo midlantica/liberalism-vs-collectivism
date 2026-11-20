@@ -227,22 +227,32 @@
     background: #0b0a09;
     box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
   }
+  /* type as every other section's header (EraStickyHeader) */
   .rk-title {
     margin: 0;
     font-family: var(--font-headline);
-    font-weight: 400;
-    font-size: clamp(1.9rem, min(3.6vw, 6.6vh), 3rem);
-    line-height: 1;
+    font-weight: 700;
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+    line-height: 1.1;
+    letter-spacing: 0.03em;
     color: #ece5d3;
   }
   .rk-sub {
-    margin: 0.35em 0 0;
+    margin: 0.3rem 0 0;
     font-family: var(--font-ui);
-    font-size: clamp(0.8rem, 2.1vh, 1.05rem);
-    font-weight: 700;
+    font-size: 1.05rem;
+    font-weight: 500;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: #d97070;
+  }
+  @media (max-width: 900px) {
+    .rk-title {
+      font-size: clamp(1.3rem, 6vw, 1.85rem);
+    }
+    .rk-sub {
+      font-size: 0.72rem;
+    }
   }
 
   .rk-body {

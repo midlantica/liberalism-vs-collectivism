@@ -395,6 +395,8 @@
     line-height: 1.55;
     color: var(--era-text);
     letter-spacing: -0.01em;
+    /* no last line left with a single word on it */
+    text-wrap: pretty;
   }
 
   .source {

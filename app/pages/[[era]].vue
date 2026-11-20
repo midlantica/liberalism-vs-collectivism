@@ -178,6 +178,11 @@
   })
 
   const eventCount = events.length
+
+  /* the intro's two counts, answered by the last screen: there is no year
+     zero, so 3500 BC to AD 1776 is 5,275 years */
+  const theirYears = 1776 + 3500 - 1
+  const ourYears = new Date().getFullYear() - 1776
 </script>
 
 <template>
@@ -186,46 +191,8 @@
       <YearOdometer />
     </EraRail>
 
-    <!-- ═══════════════ INTRODUCTION — one screen, no scrolling ═══════════════ -->
-    <header id="intro" class="plinth hero" data-era="intro">
-      <h1 class="plinth-title">
-        <span>The West’s long road to Freedom…</span>
-        <span>and the slow slide back</span>
-      </h1>
-
-      <FreedomAxis
-        class="plinth-axis"
-        medley
-        note="The timeline’s spine is coloured by this axis. Watch it as you travel through the centuries."
-      >
-        <div class="plinth-text">
-          <p>
-            For nearly all of recorded history, the question “who rules?” had
-            one answer: someone else. Kings, pharaohs, emperors — power
-            concentrated, the individual owned. Liberty appeared only as a
-            flicker: Athens for a century, Rome for a few.
-          </p>
-          <p>
-            Then, for one brief moment, a whole nation was founded on the
-            opposite answer: <em>you rule yourself</em>. Government limited,
-            rights unalienable, power divided and chained. This is how long that
-            took — and how quickly, under gentler names, the old answer has been
-            creeping back.
-          </p>
-          <p class="plinth-aside">
-            A declaration first: this is the West’s story, told from the West —
-            the line from Athens and Rome through England to Philadelphia. Other
-            civilizations have their own roads and their own tellers. This is
-            ours.
-          </p>
-        </div>
-      </FreedomAxis>
-
-      <div class="scroll-hint">
-        <span>{{ eventCount }} moments · 5,500 years · scroll</span>
-        <span class="chevron">▾</span>
-      </div>
-    </header>
+    <!-- ═══════════════ INTRODUCTION — 5,500 years in one band ═══════════════ -->
+    <IntroBand id="intro" data-era="intro" :moments="eventCount" />
 
     <!-- ═══════════════ THE TIMELINE (top = ancient, bottom = now) ═══════════════ -->
     <main>
@@ -239,14 +206,14 @@
 
     <TrackToggle v-model="trackFocus" :visible="inForkedEra" />
 
-    <!-- ═══════════════ THE RECKONING (what the total state cost) ═══════════════ -->
-    <TheReckoning />
-
     <!-- ═══════════════ THE SPECTRUM (animated finale) ═══════════════ -->
     <SpectrumFinale />
 
     <!-- ═══════════════ THE LEVIATHAN (what the slide does to a people) ═══════════════ -->
     <LeviathanFinale />
+
+    <!-- ═══════════════ THE RECKONING (where the slide ends: what the total state cost) ═══════════════ -->
+    <TheReckoning />
 
     <!-- ═══════════════ THE DREAM OF FREEDOM ═══════════════ -->
     <section id="dream" class="coda-declaration" data-era="dream">
@@ -273,55 +240,130 @@
         detail="The work of every generation"
         accent="#7aa8f0"
       />
-      <div class="fight-content">
-        <div class="keep">
-          <figure class="keep-art">
-            <FreedomTemple />
-            <figcaption>
-              To the future and beyond — or back to the ash heap.
-            </figcaption>
-          </figure>
-          <div class="keep-how">
-            <blockquote>
-              “All organizations that are not actually right-wing will over time
-              become left-wing.”
-              <cite>
-                O’Sullivan’s First Law
-                <span
-                  >(also often called or mixed up with Conquest’s Second
-                  Law)</span
-                >
-              </cite>
-            </blockquote>
-            <ol>
-              <li>
-                <b>Keep power divided.</b> Distrust anyone who wants it gathered
-                in one place “just this once.”
-              </li>
-              <li>
-                <b>Guard the words.</b> Liberal means free. Do not let it mean
-                its opposite.
-              </li>
-              <li>
-                <b>Defend the speech you hate.</b> It is the only kind that ever
-                needs defending.
-              </li>
-              <li>
-                <b>Ask what it costs, and who decides.</b> Every program is a
-                brick. Count them.
-              </li>
-              <li>
-                <b>Raise a family.</b> No program can stand in for the people
-                who were never born.
-              </li>
-              <li>
-                <b>Teach your children how rare this is.</b> Nobody misses what
-                they were never told they had.
-              </li>
-            </ol>
-          </div>
+      <!-- the closing essay: kept in sync with Fight-for-Freedom.txt -->
+      <article class="fight">
+        <p class="fight-kicker">
+          <span class="nobr"
+            >{{ theirYears.toLocaleString('en-US') }} years of someone
+            else</span
+          >
+          · <span class="nobr">{{ ourYears }} years of you</span>
+        </p>
+        <h2 class="fight-title">
+          <span>Freedom was not defeated.</span>{{ ' ' }}
+          <span>It was betrayed.</span>
+        </h2>
+
+        <div class="fight-essay">
+          <p>
+            For five thousand years the answer to "who rules?" was someone else.
+            Pharaohs, emperors, kings, commissars: the names changed, the answer
+            never did. Then a few stubborn Englishmen, and their even more
+            stubborn cousins across the Atlantic, wrote down the opposite answer
+            and dared the world to stop them. <em>You do.</em>
+          </p>
+          <p>
+            It worked. It worked better than anything in the history of the
+            species. The freest people on Earth became the richest, the most
+            inventive and the most generous. They hunted the slave trade off the
+            seas. They broke the Nazis. They outlasted the Soviets, and hundreds
+            of millions walked out of the prison states and into the light.
+          </p>
+          <p class="fight-turn turn-warn">
+            Nobody could beat it in the open. So they stopped trying.
+          </p>
+          <p>
+            The collectivists lost the argument, again and again, so they went
+            around it. A German student radical gave the plan its name in 1967:
+            the long march through the institutions. The schools, the
+            universities, the newsrooms, the bureaucracies, the churches. One
+            appointment, one syllabus, one style guide at a time. Patient,
+            polite and relentless.
+          </p>
+          <blockquote>
+            "All organizations that are not actually
+            <span class="nobr">right-wing</span> will over time become
+            <span class="nobr">left-wing</span>."
+            <cite>
+              O’Sullivan’s First Law
+              <span
+                >(also often called or mixed up with Conquest’s Second
+                Law)</span
+              >
+            </cite>
+          </blockquote>
+          <p>
+            They lied about what they were building. The income tax of 1913 was
+            sold as a levy on the rich, starting at one percent; five years
+            later the top rate was 77. They renamed everything. Socialism became
+            progress, spending became investment, censorship became safety, envy
+            became equity. They took our word, liberal, and wore it.
+          </p>
+          <p>
+            And they taught us to be ashamed of what worked. Thrift became
+            greed. The family became a patriarchy. Love of country became
+            bigotry. Merit became privilege. The Founders became nothing but
+            slaveholders, as if every civilization on Earth had not kept slaves,
+            and as if theirs were not the very words that ended it.
+          </p>
+          <p class="fight-turn turn-warn">
+            We were not conquered. We were talked out of it.
+          </p>
+          <p>
+            We know where that road ends, because we have counted the graves: a
+            hundred million in a single century, from Ukraine to Cambodia,
+            killed by an idea worked out in the reading room of the British
+            Museum. Every one of them was promised paradise.
+          </p>
+          <p class="fight-turn">
+            But a betrayal is not a defeat. What was taught can be taught again.
+            What was renamed can be called by its name. What was taken by
+            stealth can be taken back in the open.
+          </p>
+          <p class="fight-turn turn-call">
+            So fight. Not with rifles. With something harder to find.
+          </p>
         </div>
-      </div>
+
+        <ol class="fight-orders">
+          <li>
+            <b>Keep power divided.</b> Distrust anyone who wants it gathered in
+            one place "just this once."
+          </li>
+          <li>
+            <b>Guard the words.</b> Liberal means free. Do not let it mean its
+            opposite.
+          </li>
+          <li>
+            <b>Defend the speech you hate.</b> It is the only kind that ever
+            needs defending.
+          </li>
+          <li>
+            <b>Ask what it costs, and who decides.</b> Every program is a brick.
+            Count them.
+          </li>
+          <li>
+            <b>Raise a family.</b> No program can stand in for the people who
+            were never born.
+          </li>
+          <li>
+            <b>Teach your children how rare this is.</b> Nobody misses what they
+            were never told they had.
+          </li>
+        </ol>
+
+        <div class="fight-essay">
+          <p>
+            The men of 1776 pledged their lives, their fortunes and their sacred
+            honor. We are asked for far less: attention, a little courage, some
+            backbone at the dinner table, the school board and the ballot box.
+            They climbed out of five thousand years of someone else. We can
+            climb back.
+          </p>
+        </div>
+
+        <p class="fight-last">Not left. Not right. <span>Up.</span></p>
+      </article>
 
       <p class="sources-link">
         <NuxtLink to="/sources"
@@ -353,9 +395,10 @@
     overflow-x: clip;
   }
 
-  /* ═══════════════ THE PLINTH — introduction and coda share one look ═══════════════
-     Both are built to fit ONE screen with nothing cut off, down to a 14-inch
-     laptop: sizes are tied to the height of the window as well as its width. */
+  /* ═══════════════ THE PLINTH — the coda's ground ═══════════════
+     Built to fit ONE screen with nothing cut off, down to a 14-inch laptop:
+     sizes are tied to the height of the window as well as its width. (The
+     introduction has its own look now: IntroBand.vue.) */
   .plinth {
     display: flex;
     flex-direction: column;
@@ -375,82 +418,6 @@
       ),
       linear-gradient(180deg, #16141a 0%, #171412 100%);
   }
-  .hero {
-    min-height: 100vh;
-    min-height: 100svh;
-  }
-  /* compact coda headline: dramatic, but subordinate to the finale */
-  .plinth-title {
-    margin: 0;
-    text-align: center;
-    font-family: var(--font-headline);
-    font-weight: 400;
-    font-size: clamp(2.3rem, min(5.2vw, 8.6vh), 4.6rem);
-    line-height: 1.02;
-    letter-spacing: 0.005em;
-    color: #ece5d3;
-  }
-  .plinth-title span {
-    display: block;
-  }
-  .plinth-title span + span {
-    margin-top: 0.18em;
-    font-style: italic;
-    color: #d9c9a8;
-  }
-  .plinth-axis {
-    margin-top: clamp(0.9rem, 3.2vh, 2rem);
-    max-width: 78rem;
-  }
-  /* body copy in two short columns: never near sixty characters to the line */
-  .plinth-text {
-    columns: 2 15rem;
-    column-gap: clamp(1.2rem, 2.6vw, 2.4rem);
-    /* Baskerville sets wide: a touch smaller keeps the intro on one screen */
-    font-size: clamp(0.8rem, min(1.15vw, 2.05vh), 1.08rem);
-  }
-  .plinth-text p {
-    margin: 0 0 0.8em;
-    line-height: 1.42;
-    color: #e6dfcf;
-    break-inside: avoid;
-  }
-  .plinth-text em {
-    color: #ece5d3;
-  }
-  .plinth-aside {
-    padding-left: 0.8em;
-    border-left: 3px solid #e8d9a8;
-    color: #d0c9b8 !important;
-  }
-
-  .scroll-hint {
-    margin-top: auto;
-    padding-top: 0.6rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-family: var(--font-ui);
-    font-size: 0.82rem;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    color: #bfb7a5;
-  }
-  .chevron {
-    font-size: 1.1rem;
-    line-height: 1;
-    animation: bob 2s ease-in-out infinite;
-  }
-  @keyframes bob {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(5px);
-    }
-  }
-
   /* ═══════════════ THE CHOICE — a full-screen typographic pause ═══════════════ */
   .coda-declaration {
     min-height: 100vh;
@@ -503,116 +470,175 @@
     display: block;
     padding: 0;
   }
-  .fight-content {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: clamp(8rem, 15vh, 10rem) clamp(1.2rem, 3.4vw, 3rem)
+  /* ── the closing essay: one column, read like a speech ── */
+  .fight {
+    /* the essay's headline and its last line: always a step below the
+       section's masthead (EraStickyHeader), and above the turns */
+    --fight-head: clamp(1.25rem, 2.5vw, 2.1rem);
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: clamp(8rem, 16vh, 10rem) clamp(1.2rem, 4vw, 2rem)
       clamp(1rem, 3vh, 2.4rem);
   }
-  .keep {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(1.4rem, 4vw, 3.6rem);
-    width: 100%;
-    max-width: 62rem;
+  .fight-kicker {
     margin: 0;
-  }
-  .keep-art {
-    margin: 0;
-    max-width: min(100%, 52vh);
-    justify-self: end;
-  }
-  .keep-art figcaption {
-    margin-top: 0.5rem;
     text-align: center;
-    font-style: italic;
-    font-size: clamp(0.9rem, 2.2vh, 1.1rem);
-    color: #d0c9b8;
+    font-family: var(--font-ui);
+    font-size: clamp(0.78rem, 1.15vw, 0.9rem);
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: #c9aa68;
   }
-  .keep-how blockquote {
-    margin: 0 0 clamp(0.8rem, 2vh, 1.2rem);
+  .fight-title {
+    margin: 0.35em 0 1.25em;
+    text-align: center;
+    font-family: var(--font-headline);
+    font-size: var(--fight-head);
+    font-weight: 600;
+    line-height: 1.1;
+    color: #ece5d3;
+    text-wrap: balance;
+  }
+  /* each sentence on a line of its own, where it fits */
+  .fight-title span {
+    display: inline-block;
+  }
+  .fight-essay p {
+    margin: 0 0 1.05em;
+    font-family: var(--font-body);
+    font-size: clamp(0.98rem, 1.3vw, 1.05rem);
+    line-height: 1.7;
+    color: #e2dacb;
+    text-wrap: pretty;
+  }
+  .fight-essay em {
+    font-style: normal;
+    font-weight: 600;
+    color: #8fb4f0;
+  }
+  /* the turns of the argument: the essay's own serif, a step up, in colour */
+  .fight-essay .fight-turn {
+    margin: 1.4em 0;
+    font-family: var(--font-body);
+    font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.45;
+    color: #ece5d3;
+    text-wrap: balance;
+  }
+  .fight-essay .turn-warn {
+    color: #e98080;
+  }
+  .fight-essay .turn-call {
+    color: #8fb4f0;
+  }
+  .fight blockquote {
+    margin: 1.6em 0;
     padding: 0.15rem 0 0.15rem 1rem;
     border-left: 2px solid rgba(122, 168, 240, 0.62);
     font-family: var(--font-body);
-    font-size: clamp(0.82rem, min(1.05vw, 1.9vh), 0.98rem);
-    font-style: italic;
-    line-height: 1.48;
-    color: #d8d0c0;
+    /* the quote leads, at the size of the essay; who said it, and the
+       footnote to that, step down from it */
+    font-size: clamp(0.98rem, 1.3vw, 1.05rem);
+    line-height: 1.5;
+    color: #e2dac8;
+    text-wrap: balance;
   }
-  .keep-how cite {
+  .nobr {
+    white-space: nowrap;
+  }
+  .fight cite {
     display: block;
-    margin-top: 0.5rem;
+    margin-top: 0.6em;
     font-family: var(--font-ui);
-    font-size: 0.72em;
+    font-size: 0.78em;
     font-style: normal;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: #8eb2eb;
   }
-  .keep-how cite span {
+  .fight cite span {
     display: block;
-    margin-top: 0.2rem;
-    font-weight: 400;
-    letter-spacing: 0;
-    color: #aaa291;
+    margin-top: 0.1em;
+    font-size: 0.92em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: #a9a191;
+    text-wrap: balance;
   }
-  .keep-how ol {
-    margin: 0;
-    padding-left: 1.3em;
-    font-size: clamp(0.95rem, min(1.4vw, 2.6vh), 1.2rem);
-    line-height: 1.38;
+  /* the six orders: numbered, in two columns where there is room */
+  .fight-orders {
+    counter-reset: order;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin: 0.4rem 0 2rem;
+    padding: 0;
+    list-style: none;
+  }
+  .fight-orders li {
+    counter-increment: order;
+    position: relative;
+    padding: 0.8rem 0.95rem 0.85rem 2.5rem;
+    border: 1px solid rgba(122, 168, 240, 0.18);
+    border-radius: 8px;
+    background: rgba(30, 44, 80, 0.22);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    line-height: 1.5;
     color: #d3cbb9;
+    text-wrap: pretty;
   }
-  .keep-how li {
-    margin-bottom: 0.5em;
-    padding-left: 0.2em;
-  }
-  .keep-how li::marker {
-    font-family: var(--font-ui);
-    font-weight: 700;
+  .fight-orders li::before {
+    content: counter(order);
+    position: absolute;
+    left: 0.95rem;
+    top: 0.72rem;
+    font-family: var(--font-headline);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1;
     color: #7aa8f0;
   }
-  .keep-how b {
+  .fight-orders b {
+    display: block;
+    margin-bottom: 0.15rem;
+    font-family: var(--font-headline);
+    font-size: 1.08em;
+    font-weight: 600;
+    line-height: 1.2;
     color: #ece5d3;
+  }
+  /* the last word: the axis the whole site argues for */
+  .fight-last {
+    margin: 1.6em 0 0;
+    text-align: center;
+    font-family: var(--font-headline);
+    font-size: var(--fight-head);
+    font-weight: 600;
+    line-height: 1;
+    color: #ece5d3;
+  }
+  .fight-last span {
+    background: linear-gradient(180deg, #a9c6ff 0%, #4c86e0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   .coda :deep(.credits) {
     padding: 1rem clamp(1.2rem, 3.4vw, 3rem);
   }
 
   @media (max-width: 900px) {
-    .plinth-title {
-      max-width: 24rem;
-      font-size: clamp(2.9rem, 12vw, 3.6rem);
-      line-height: 1.12;
+    .fight {
+      padding-top: 6.5rem;
     }
-    .plinth-title span + span {
-      margin-top: 0.32em;
-    }
-    .plinth-axis {
-      margin-top: clamp(1.5rem, 5vh, 2.5rem);
-    }
-    .plinth-axis :deep(.axis-note) {
-      max-width: 22rem;
-      margin-right: auto;
-      margin-bottom: 1.2rem;
-      margin-left: auto;
-      font-size: 0.95rem;
-      line-height: 1.35;
-    }
-    .plinth-text {
-      columns: 1;
-    }
-    .keep {
+    .fight-orders {
       grid-template-columns: 1fr;
-      margin: 0;
-    }
-    .keep-art {
-      justify-self: center;
-      max-width: 22rem;
     }
   }
 </style>
