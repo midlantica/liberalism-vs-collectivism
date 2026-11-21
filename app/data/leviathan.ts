@@ -46,6 +46,8 @@ export interface LeviathanStep {
   text: string
   scene: Scene
   stat?: Stat
+  /** further reading, set in a line under the copy */
+  links?: Array<{ label: string; href: string }>
 }
 
 /** the population of the stage */
@@ -328,6 +330,16 @@ export const steps: LeviathanStep[] = [
       max: 125,
       source: 'Congressional Budget Office. Dashed: CBO projection.',
     },
+    links: [
+      {
+        label: 'Watch it climb: U.S. Debt Clock',
+        href: 'https://www.usdebtclock.org/',
+      },
+      {
+        label: 'The official daily figure: Treasury, Debt to the Penny',
+        href: 'https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny',
+      },
+    ],
   },
   {
     id: 'collapse',
@@ -353,10 +365,40 @@ export const steps: LeviathanStep[] = [
     },
   },
   {
+    id: 'extinction',
+    kicker: 'Like locusts',
+    title: 'And then a people is gone.',
+    text: 'The newcomers have the children we stopped having, for a while. Within a generation or two their families shrink to match, and the machine moves on to the next people, and the next. A culture is thousands of years of songs, prayers and stories handed down from parent to child. Stop handing it down and it is gone in a few generations, and the land passes to whoever is still having children. Every people that took the road of the Left has paid this way. China, after the one-child policy, is down to one child per woman and shrinking. Bulgaria has lost more than a quarter of its people since 1988. North Korea traded an ancient culture for the worship of one family. No culture on earth deserves to be erased, ours or any other.',
+    scene: { giant: 1, absorbed: 110, taken: 16 },
+    stat: {
+      label: 'Children per woman, China',
+      value: '1.0',
+      unit: 'in 2023, from 6.1 in 1970',
+      series: [
+        [1960, 4.45],
+        [1965, 6.61],
+        [1970, 6.08],
+        [1975, 3.57],
+        [1980, 2.74],
+        [1990, 2.51],
+        [1995, 1.59],
+        [2000, 1.63],
+        [2010, 1.69],
+        [2016, 1.77],
+        [2020, 1.24],
+        [2023, 1.0],
+      ],
+      refLine: { value: 2.1, label: 'replacement' },
+      max: 7,
+      source:
+        'World Bank, from the UN Population Division. One-child policy: 1980 to 2015.',
+    },
+  },
+  {
     id: 'quote',
-    kicker: 'Not Seneca',
+    kicker: 'Edward Gibbon, 1776',
     title: 'Good, false, and useful.',
-    text: 'Edward Gibbon wrote of the gods of Rome that the people thought them all equally true, the philosopher equally false, and the magistrate equally useful. He published it in 1776, the year of the Declaration of Independence, in the first volume of The Decline and Fall of the Roman Empire. The line is often pinned on Seneca. It fits our own state religion just as well.',
+    text: 'Edward Gibbon wrote of the gods of Rome that the people thought them all equally true, the philosopher equally false, and the magistrate equally useful. He published it in 1776, the year of the Declaration of Independence, in the first volume of The Decline and Fall of the Roman Empire. The line is often pinned on Seneca. Update it for the new religion of the Secular Left, with its own saints and its own catechisms, and it fits just as well.',
     scene: { giant: 1, absorbed: 110, taken: 16 },
   },
   {
@@ -380,14 +422,16 @@ export const QUOTE = {
     'by the wise as false, and',
     'by the rulers as useful.',
   ],
-  cite: 'Not Seneca',
+  cite: 'after Edward Gibbon',
 }
 
-/** The debt, for the stage's running counter: $38 trillion on 22 October
- *  2025 (Treasury), growing about $2 trillion a year. An estimate, and
- *  labelled as one. */
+/** The debt, for the stage's running counter. The page asks /api/debt for
+ *  Treasury's latest daily figure (Debt to the Penny) and runs on from it at
+ *  the past year's pace. This is the fallback if that fails: Treasury's total
+ *  for 19 November 2026, rising $2.41 trillion over the year before. */
 export const DEBT = {
-  at: Date.UTC(2025, 9, 22),
-  dollars: 38e12,
-  perSecond: 2e12 / (365.25 * 24 * 3600),
+  at: Date.parse('2026-11-19T21:00:00Z'),
+  dollars: 40_709_780_700_317,
+  perSecond: 2_410_407_614_339 / (365 * 24 * 3600),
+  date: '2026-11-19',
 }

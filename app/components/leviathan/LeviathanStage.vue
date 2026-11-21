@@ -147,6 +147,7 @@
   const DEMORALIZED = IDX.demoralized!
   const IMPORT = IDX.import!
   const COLLAPSE = IDX.collapse!
+  const EXTINCTION = IDX.extinction!
   const UP = IDX.up!
 
   interface Person {
@@ -281,6 +282,14 @@
         squash = 0.86
         r = p.tilt
       }
+      if (st === EXTINCTION) {
+        // a people fading out of its own country: the first first, and then,
+        // a while later, the newcomers too
+        opacity = 0.14
+        dur = 2.6
+        ease = 'ease-in'
+        delay = p.newcomer ? 1.6 + p.delay * 2 : p.delay * 2
+      }
       if (p.newcomer && st >= IMPORT && st < IMPORT + 1) {
         // walking in from the right
         dur = 2.4
@@ -354,23 +363,42 @@
     }
   })
 
-  /* ── the debt, running: an estimate from Treasury's last round number ── */
+  /* ── the debt, running: from Treasury's latest daily figure (/api/debt),
+        at the past year's pace; the built-in figure if that can't be had ── */
+  const debtBase = ref({ ...DEBT, live: false })
   const debtNow = ref<number | null>(null)
   let timer: ReturnType<typeof setInterval> | undefined
   onMounted(() => {
     const tick = () =>
       (debtNow.value =
-        DEBT.dollars + ((Date.now() - DEBT.at) / 1000) * DEBT.perSecond)
+        debtBase.value.dollars +
+        ((Date.now() - debtBase.value.at) / 1000) * debtBase.value.perSecond)
     tick()
     timer = setInterval(tick, 120)
+    $fetch<typeof DEBT>('/api/debt')
+      .then((d) => {
+        if (d && d.dollars > 1e13 && d.at > 0 && d.perSecond > 0)
+          debtBase.value = { ...d, live: true }
+      })
+      .catch(() => {})
   })
   onUnmounted(() => clearInterval(timer))
   const debtText = computed(() =>
     debtNow.value === null
-      ? '$38 TRILLION+'
+      ? '$40 TRILLION+'
       : `$${Math.round(debtNow.value).toLocaleString('en-US')}`
   )
-  const perSecond = Math.round(DEBT.perSecond / 1000) * 1000
+  const perSecond = computed(
+    () => Math.round(debtBase.value.perSecond / 1000) * 1000
+  )
+  /** "Nov 19", the day of the Treasury figure the counter runs on from */
+  const debtDay = computed(() =>
+    new Date(`${debtBase.value.date}T12:00:00Z`).toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      timeZone: 'UTC',
+    })
+  )
 
   /* ── the Academy and the Media: free at first, then wired in ── */
   const captured = computed(() => between('priesthood', 'up'))
@@ -599,8 +627,10 @@
         <text class="slab-head" x="0" y="-84">THE DEBT</text>
         <text class="slab-num" x="0" y="-40">{{ debtText }}</text>
         <text class="slab-note" x="0" y="-14">
-          estimated · about ${{ perSecond.toLocaleString('en-US') }} more every
-          second
+          Treasury, {{ debtDay }} · about ${{
+            perSecond.toLocaleString('en-US')
+          }}
+          more every second
         </text>
       </g>
 
@@ -692,7 +722,7 @@
       </g>
     </svg>
 
-    <!-- ═════════ Not Seneca ═════════ -->
+    <!-- ═════════ after Gibbon ═════════ -->
     <div class="quote" :class="{ on: at('quote') }" aria-hidden="true">
       <blockquote>
         <span v-for="l in QUOTE.lines" :key="l">{{ l }}</span>
@@ -1055,7 +1085,7 @@
     text-anchor: middle;
   }
 
-  /* ═════════ Not Seneca ═════════ */
+  /* ═════════ after Gibbon ═════════ */
   .quote {
     position: absolute;
     inset: 0;

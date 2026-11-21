@@ -1,6 +1,10 @@
 <script setup lang="ts">
   import { eras } from '~/data/eras'
   import { events } from '~/data/events'
+  import { images } from '~/data/images'
+
+  /** for the footer's link to the picture credits on the Sources page */
+  const pictureCount = Object.keys(images).length
 
   /**
    * One continuous page, but every era is a real route:
@@ -275,10 +279,11 @@
           <p>
             The collectivists lost the argument, again and again, so they went
             around it. A German student radical gave the plan its name in 1967:
-            the long march through the institutions. The schools, the
-            universities, the newsrooms, the bureaucracies, the churches. One
-            appointment, one syllabus, one style guide at a time. Patient,
-            polite and relentless.
+            <strong>the Long March Through the Institutions</strong>. The
+            schools, the universities, the newsrooms, the bureaucracies, the
+            churches. One appointment, one syllabus, one style guide at a time.
+            Patient, polite and relentless. All told, it took only four or five
+            generations to upend what had taken thousands of years to build.
           </p>
           <blockquote>
             "All organizations that are not actually
@@ -360,31 +365,69 @@
             They climbed out of five thousand years of someone else. We can
             climb back.
           </p>
+          <!-- verbatim from the Reagan Library's transcript -->
+          <blockquote>
+            "You and I are told increasingly we have to choose between a left or
+            right. Well I'd like to suggest there is no such thing as a left or
+            right. There's only an up or down: [up] man's old-aged dream, the
+            ultimate in individual freedom consistent with law and order, or
+            down to the ant heap of totalitarianism. And regardless of their
+            sincerity, their humanitarian motives, those who would trade our
+            freedom for security have embarked on this downward course."
+            <cite>
+              Ronald Reagan
+              <span>“A Time for Choosing,” October 27, 1964</span>
+            </cite>
+          </blockquote>
         </div>
 
         <p class="fight-last">Not left. Not right. <span>Up.</span></p>
       </article>
 
-      <p class="sources-link">
-        <NuxtLink to="/sources"
-          >Sources for every figure on this site →</NuxtLink
-        >
-      </p>
-      <PictureCredits />
+      <!-- the site's small print, well clear of the last line -->
+      <div class="site-foot">
+        <p>
+          <NuxtLink to="/sources"
+            >Sources for every figure on this site</NuxtLink
+          >
+          <span aria-hidden="true"> · </span>
+          <NuxtLink to="/sources#pictures"
+            >Picture credits ({{ pictureCount }})</NuxtLink
+          >
+        </p>
+        <!-- legal lines go here, one <p> each -->
+      </div>
     </footer>
   </div>
 </template>
 
 <style scoped>
-  .sources-link {
-    margin: 4rem 0 0;
+  /* the small print: a plain line at the very foot of the page */
+  .site-foot {
+    margin-top: auto;
+    padding: clamp(4rem, 14vh, 8rem) clamp(1.2rem, 3.4vw, 3rem) 1.4rem;
     text-align: center;
     font-family: var(--font-ui);
-    font-size: 0.95rem;
-    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: #7d776b;
   }
-  .sources-link a {
+  .site-foot p {
+    margin: 0 0 0.3rem;
+  }
+  .site-foot a {
+    color: #a39c8c;
+    text-decoration: none;
+  }
+  .site-foot a:hover {
     color: #e8d9a8;
+    text-decoration: underline;
+  }
+  /* on a phone, clear of the Top button floating over the corner */
+  @media (max-width: 900px) {
+    .site-foot {
+      padding-bottom: 4.6rem;
+    }
   }
   /* the page keeps clear of the rail's column / strip (see app.vue) */
   .site {
@@ -467,7 +510,9 @@
   .coda {
     min-height: 100vh;
     min-height: 100svh;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     padding: 0;
   }
   /* ── the closing essay: one column, read like a speech ── */
@@ -516,6 +561,11 @@
     font-style: normal;
     font-weight: 600;
     color: #8fb4f0;
+  }
+  /* the other side's plan, by its own name, in the colour of the warnings */
+  .fight-essay strong {
+    font-weight: 700;
+    color: #e98080;
   }
   /* the turns of the argument: the essay's own serif, a step up, in colour */
   .fight-essay .fight-turn {
@@ -628,9 +678,6 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-  }
-  .coda :deep(.credits) {
-    padding: 1rem clamp(1.2rem, 3.4vw, 3rem);
   }
 
   @media (max-width: 900px) {

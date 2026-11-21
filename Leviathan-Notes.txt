@@ -21,7 +21,8 @@ The thirteen steps, in order:
 • The Academy and the Media join the machine. Hobbes's sword and crozier; tethers and broadcast rings; the giant's eyes light. Henry II's "meddlesome priest." (Trust in media)
 • The weight. "Will no one rid me of this meddlesome debt?" The debt slab lands on the crown, with a running counter. (Debt held by the public, % of GDP, CBO projection dashed)
 • And then it falls. The giant sinks, its people tumble, the crown lands on the pile, the debt stands on the horizon like a headstone. (Silver in the Roman denarius)
-• Not Seneca. Your quote, full-screen over the ruin, with the Gibbon source in the text.
+• And then a people is gone. "Like locusts": the newcomers' families shrink to match within a generation or two, and the machine moves on to the next people; a culture not handed down is gone in a few generations. China, Bulgaria, North Korea. The crowd fades out of its own country, the newcomers a little after. (Children per woman, China)
+• After Gibbon. Your quote, full-screen over the ruin, with the Gibbon source in the text.
 • The way back is up. Dawn. The giant is small and chained ("The Constitution"), the crowd is whole, all 21 cradles filled. Cites the 1920s, 1946–48 and the 1990s as reversals that actually happened.
 
 Files: app/data/leviathan.ts (all the words and numbers, edit freely), app/components/leviathan/LeviathanStage.vue (the drawing), app/components/leviathan/LeviathanFinale.vue (the layout).
@@ -72,7 +73,7 @@ Deep link: /leviathan. It has its own entry on the era rail.
 [ ] Langbert (2018): ~10:1 Democrat to Republican faculty at top liberal-arts colleges. Indiana University (2022): 3.4% of journalists Republican.
 [ ] Gallup trust in mass media (72% in 1976; 31% in 2024).
 [ ] Debt held by the public as % of GDP series; CBO's 118% by 2035 and passing the 1946 record (106%) before 2030.
-[ ] The stage's running debt counter is an ESTIMATE: $38T on Oct 22, 2025, plus ~$2T a year. It is labelled "estimated". Swap in a real anchor if you'd rather.
+[x] The stage's running debt counter starts from Treasury's own daily figure (Debt to the Penny, via /api/debt, cached 6 hours) and runs on at the past year's pace (about $76,000 a second in Nov 2026). If Treasury can't be reached it falls back to the Nov 19, 2026 figure in app/data/leviathan.ts. The step links to usdebtclock.org (a private site, its own estimates) and to Treasury's dataset.
 [ ] Roman silver series (~97% under Augustus to ~2% by AD 268). Approximate.
 [ ] Post-WWI: federal spending $18.5B (1919) to ~$3B. Post-WWII: $93B (1945) to $30B (1948).
 
@@ -83,5 +84,6 @@ Deep link: /leviathan. It has its own entry on the era rail.
 
 [ ] "~'Will no one rid me of this meddlesome devt?!'" I read "devt" two ways and used both. Henry II's "meddlesome priest" goes on the Academy and Media step: the machine never has to give the order, its courtiers act on the sigh. "Meddlesome debt" is the kicker on the debt step. Cut whichever you didn't mean.
 [ ] The immigration step makes the fiscal argument and says plainly that it is "no knock on the people who come", in line with Liberalism-vs-Collectivism.txt. Check the tone is where you want it.
-[ ] The quote is attributed "– Not Seneca", as you wrote it. The step's text names the real source: Gibbon's line about Roman religion, Decline and Fall, vol. I, 1776, the same year as the Declaration.
+[ ] New step from your note on fertility collapse and cultural extinction, after "And then it falls", before Gibbon. Figures (World Bank / UN Population Division): China 6.1 children per woman in 1970, 1.0 in 2023; population falling since 2022; one-child policy 1980 to 2015. Bulgaria 8.98 million in 1988, 6.44 million in 2024 (-28%, emigration as well as births). North Korea is at 1.8, so it is cited for its culture, not its birth rate. "Within a generation or two their families shrink to match" is the usual finding on immigrant fertility; no single number is given for it. It says "the land passes to whoever is still having children" rather than naming the newcomers, and keeps the import step's line that this is a knock on the machine, not the people. Reword in app/data/leviathan.ts (id 'extinction').
+[x] The quote is attributed "– after Edward Gibbon" (it adapts his line, so not "Gibbon" outright), and the step's kicker is "Edward Gibbon, 1776". The text gives the original: Gibbon's line about Roman religion, Decline and Fall, vol. I, 1776, the same year as the Declaration, often pinned on Seneca.
 [ ] Party framing: the Leviathan's steps mostly describe the machine itself rather than a party ("the party that grows the state"). The Left is named in the quote, and in the Spectrum's Act VI (Progressives, New Dealers, the Great Society). Your review notes (item 4) found the growth bipartisan, so this leaves room for that. If you want it sharper, the words are all in app/data/leviathan.ts.

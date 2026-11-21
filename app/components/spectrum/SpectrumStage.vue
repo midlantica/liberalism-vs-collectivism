@@ -929,8 +929,8 @@
   /* ═════════ not all were free ═════════ */
   .sober-note {
     position: absolute;
-    left: 286px;
-    top: 408px;
+    left: 283px;
+    top: 387px;
     width: 196px;
     text-align: center;
     font-family: var(--font-display);

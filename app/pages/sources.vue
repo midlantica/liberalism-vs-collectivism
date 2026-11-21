@@ -130,6 +130,20 @@
           {{ typo(s.stat!.unit) }}.
           <span class="note">{{ typo(s.stat!.source) }}</span>
         </li>
+        <li>
+          <b>The debt</b>, the running counter on the stage: total public debt
+          outstanding.
+          <span class="note"
+            >U.S. Treasury,
+            <a
+              href="https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny"
+              target="_blank"
+              rel="noopener"
+              >Debt to the Penny</a
+            >, read each day; between updates it runs on at the past year’s
+            pace.</span
+          >
+        </li>
       </ul>
     </section>
 

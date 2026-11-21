@@ -24,7 +24,8 @@
     priesthood: 'The new priesthood',
     weight: 'The debt',
     collapse: 'The fall',
-    quote: 'Not Seneca',
+    extinction: 'A people gone',
+    quote: 'Gibbon',
     up: 'The way back',
   }
 </script>
@@ -92,6 +93,12 @@
             :max="s.stat.max"
             :source="s.stat.source"
           />
+          <p v-if="s.links" class="step-links">
+            <template v-for="(l, j) in s.links" :key="l.href">
+              <span v-if="j" aria-hidden="true"> · </span>
+              <a :href="l.href" target="_blank" rel="noopener">{{ l.label }}</a>
+            </template>
+          </p>
         </div>
       </article>
     </div>
@@ -263,6 +270,24 @@
     font-size: 1rem;
     line-height: 1.66;
     color: #e2dbcb;
+  }
+  .step-links {
+    margin: 0.9rem 0 0;
+    font-family: var(--font-ui);
+    font-size: 0.86rem;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+    color: #8f887a;
+  }
+  .step-links a {
+    color: #e0703a;
+    text-decoration: underline;
+    text-decoration-color: rgba(224, 112, 58, 0.45);
+    text-underline-offset: 0.18em;
+  }
+  .step-links a:hover {
+    color: #f0905a;
+    text-decoration-color: currentColor;
   }
   /* the hopeful turn reads in the colour of the top of the freedom axis */
   .step-up .step-title {

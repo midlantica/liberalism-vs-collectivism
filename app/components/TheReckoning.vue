@@ -93,7 +93,10 @@
   <section id="reckoning" class="reckoning" data-era="reckoning">
     <header class="rk-head">
       <h2 class="rk-title">The Reckoning</h2>
-      <p class="rk-sub">What the total state cost, in the twentieth century</p>
+      <p class="rk-sub">
+        <span>We’ve been down this road before.</span>{{ ' ' }}
+        <span>Many have tried; millions have died.</span>
+      </p>
     </header>
 
     <div class="rk-body">
@@ -156,8 +159,10 @@
           Left: a Western ideology, exported, and followed to its conclusion.
         </p>
         <p class="rk-wry">
-          Every one of them was promised a paradise. Utopia has only ever been
-          built one way, and it needs a great many graves.
+          A record like this should have left collectivism on the ash heap of
+          history. It survives on one pitch, made to decent people again and
+          again: we only want to help. Whoopsie, another million poor. Whoopsie,
+          another million dead.
         </p>
       </div>
     </div>
@@ -247,6 +252,10 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: #d97070;
+  }
+  /* where it wraps, it wraps between the two sentences */
+  .rk-sub span {
+    display: inline-block;
   }
   @media (max-width: 900px) {
     .rk-title {

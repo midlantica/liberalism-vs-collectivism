@@ -149,7 +149,7 @@ export const steps: Step[] = [
     kicker: 'The actual US political spectrum',
     title: 'It runs up the other axis.',
     text: 'American politics is an argument about altitude. The Founders, the original liberals, near the top with the libertarians. Republicans below them. The uniparty in the mixed middle. Democrats and progressives down where government is big and the individual is small.',
-    cam: { x: 240, y: 220, w: 700, h: 740 },
+    cam: { x: 170, y: 165, w: 770, h: 795 },
   },
   {
     id: 'smear',
@@ -346,7 +346,7 @@ export const layers: Layer[] = [
     alt: 'The freedom axis: blue at the top, red at the foot',
   }),
   // the axis names itself — but stands aside while the flag is travelling it
-  L('actual', 'svg', 492, 449.5, 95, 498, 'parties', {
+  L('actual', 'svg', 492.2, 432.5, 95, 515, 'parties', {
     until: 'growth',
     back: 'whole',
     alt: 'The actual US political spectrum',
@@ -355,29 +355,34 @@ export const layers: Layer[] = [
     fx: 'drop',
     alt: 'Republic. Liberalism — relabeled ‘classical liberalism’ or even ‘neo-liberalism’',
   }),
-  L('libertarians', 'svg', 317.89, 239.93, 133, 23, 'parties', {
+  // one name on each side of FREEDOM/LIBERTY, up under the anarchists
+  L('libertarians', 'svg', 181.67, 176.54, 133, 23, 'parties', {
     alt: 'Libertarians',
   }),
-  L('uniparty', 'svg', 292.2, 597.5, 183, 103, 'parties', {
+  L('libertarians2', 'svg', 746.16, 176.54, 133, 23, 'parties', {
+    src: '/spectrum-art/libertarians.svg',
+  }),
+  L('uniparty', 'svg', 289.2, 585.5, 183, 103, 'parties', {
     alt: 'Uniparty RINOs',
   }),
-  L('democrats', 'svg', 292.2, 765.46, 183, 168, 'parties', {
+  L('democrats', 'svg', 289.2, 765.46, 183, 168, 'parties', {
     alt: 'Democrats, Progressives — not liberal!',
   }),
-  L('republicans', 'svg', 292.2, 419.39, 183, 93, 'parties', {
-    alt: 'Republicans',
+  L('republicans', 'svg', 289.2, 390.39, 183, 113, 'parties', {
+    alt: 'Republicans, Conservatives',
   }),
-  L('mixed', 'svg', 639.01, 651.95, 159, 80, 'parties', {
+  L('mixed', 'svg', 638.8, 640.12, 159, 80, 'parties', {
     alt: 'Mixed government and economy',
   }),
-  L('biggovt', 'svg', 638.47, 837.24, 256, 77, 'flare', {
+  L('biggovt', 'svg', 638.26, 842.92, 256, 77, 'flare', {
     alt: 'Big government, small individual',
   }),
-  L('founders', 'png', 315.31, 286.28, 137, 117.33, 'republic', {
+  L('founders', 'png', 312.31, 265.13, 137, 117, 'republic', {
     fx: 'drop',
     alt: 'Liberals: the US Founders — the Betsy Ross and Gadsden flags',
   }),
-  L('arrowbar', 'svg', 120.05, 976.91, 838.89, 165.09, 'floor'),
+  // with its drop shadow, which spills past the bar's own box
+  L('arrowbar', 'svg', 104.05, 975.91, 871, 186, 'floor'),
   L('fascist', 'png', 973.36, 1058, 82.14, 82.79, 'floor', {
     fx: 'drop',
     alt: 'Fascism',
@@ -394,8 +399,8 @@ export const layers: Layer[] = [
     fx: 'drop',
     alt: 'Socialism',
   }),
-  L('tyranny', 'svg', 202.98, 1110.57, 687, 39, 'floor', {
-    alt: 'Totalitarianism / Dictatorship / Tyranny',
+  L('tyranny', 'svg', 202.98, 1110.57, 685, 39, 'floor', {
+    alt: 'Tyranny / Dictatorship / Totalitarianism',
   }),
   L('govt100', 'svg', 411.59, 1041.28, 270, 67, 'floor', {
     fx: 'drop',
@@ -417,8 +422,8 @@ export const layers: Layer[] = [
   L('nationalism', 'svg', 967.15, 928.84, 92, 21, 'floor', {
     alt: 'National',
   }),
-  L('mao', 'png', 92.99, 1086.65, 78.47, 52.41, 'floor', { fx: 'drop' }),
-  L('ccp', 'png', 745.59, 1031.63, 84.52, 54.14, 'floor', { fx: 'drop' }),
+  L('mao', 'png', 94.73, 1100.95, 59.55, 39.77, 'floor', { fx: 'drop' }),
+  L('ccp', 'png', 757.27, 1039.11, 61.16, 39.17, 'floor', { fx: 'drop' }),
   L('title', 'svg', 0, 0, 1080, 90.99, 'taught', { alt: 'Political Spectrum' }),
   // the band behind the anarchists is a soft-light wash over the sky: a blend
   // an <img> cannot do from inside itself, so it is a layer of its own
@@ -459,7 +464,7 @@ export const layers: Layer[] = [
 
 // ── the Liberalism card: open while it is read and in the finished chart,
 //    tucked shut in between ──
-export const CARD = { x: 637.42, y: 281.33, w: 248, hClosed: 115, hOpen: 271 }
+export const CARD = { x: 637.2, y: 252, w: 248, hClosed: 115, hOpen: 271 }
 // Figma exports an emoji as a solid box. The art in /spectrum-art is the two
 // card exports in /public with those boxes taken out, and the emoji are set
 // as live type where the boxes were: [emoji, x, y] in the card's own pixels,

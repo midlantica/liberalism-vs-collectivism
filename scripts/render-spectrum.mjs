@@ -55,7 +55,26 @@ await page.addStyleTag({
   `,
 })
 await page.waitForTimeout(3000) // every layer's transition has finished
+// on the last step the pinned column can be pushed a fraction of a pixel past
+// its stop by the end of the section, which leaves the board between pixels
+// (resampled, with a sliver of the page in the shot). Back up just enough for
+// the column to sit at its stop, on whole pixels.
+const box = (sel) =>
+  page.locator(sel).evaluate((e) => e.getBoundingClientRect().toJSON())
+const col = await box('#spectrum .stage-col')
+if (col.top < 0) {
+  await page.evaluate((d) => window.scrollBy(0, d), Math.floor(col.top))
+  await page.waitForTimeout(500)
+}
+const { x, y } = await box('#spectrum .board')
+if (x % 1 || y % 1)
+  throw new Error(`the board is off the pixel grid: ${x}, ${y}`)
 await page.mouse.move(0, 0)
-await page.locator('#spectrum .board').screenshot({ path: out })
+// a clip of the viewport, not an element shot, which would scroll the page
+// first and knock the board off the grid again
+await page.screenshot({
+  path: out,
+  clip: { x, y, width: 1080, height: 1161 },
+})
 await browser.close()
 console.log(`wrote ${out}`)
