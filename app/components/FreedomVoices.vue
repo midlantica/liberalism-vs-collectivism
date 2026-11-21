@@ -437,7 +437,7 @@
       margin: 0;
     }
     .voice-text {
-      padding: 1.4rem 0 0;
+      padding: 1.4rem 1.15rem 1.2rem;
       border-top: 1px solid rgba(201, 170, 104, 0.48);
       overflow: visible;
     }
