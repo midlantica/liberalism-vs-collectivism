@@ -6,6 +6,16 @@
   const description =
     "A scroll-through timeline of humanity's long road from tyranny to liberty — and the slow slide back toward the collective."
 
+  // The torch of freedom. The SVG is the master; favicon.ico and
+  // apple-touch-icon.png in public/ are rendered from it.
+  useHead({
+    link: [
+      { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+    ],
+  })
+
   /**
    * Title, description and the link preview (Facebook, X, LinkedIn, iMessage,
    * Slack, WhatsApp…). One card serves the whole site for now:

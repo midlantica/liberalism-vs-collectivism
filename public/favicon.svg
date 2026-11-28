@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- The torch of freedom: flat shapes only, so it still reads at 16px -->
+  <rect width="64" height="64" rx="13" fill="#14120f"/>
+  <!-- flame -->
+  <path fill="#e0703a" d="M34 2C35 10 47 15 47 25C47 31 43 35 39 36H25C20 34 17 30 17 25C17 19 21 16 23 11C25 14 25 17 27 19C26 12 29 6 34 2Z"/>
+  <path fill="#f6c453" d="M33 13C34 19 41 22 41 28C41 32 39 35 36 36H28C25 35 23 32 23 28C23 25 25 23 27 20C28 22 28 24 30 25C29 20 30 16 33 13Z"/>
+  <path fill="#fff1c2" d="M32 24C33 28 37 29 37 32C37 34 36 35.500 35 36H29C28 35.500 27 34 27 32C27 29 31 28 32 24Z"/>
+  <!-- cup -->
+  <rect x="15" y="36" width="34" height="6" rx="2" fill="#f1dfae"/>
+  <path fill="#c9aa68" d="M19 42H45L38 50H26Z"/>
+  <!-- grip -->
+  <path fill="#e8d9a8" d="M27 50H37L34.500 62H29.500Z"/>
+</svg>
