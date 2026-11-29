@@ -2,8 +2,8 @@
   import type { CommonMan } from '~/data/eras'
 
   /**
-   * THE COMMON MAN — who the ordinary person was in this age, and who owned
-   * his labour. One plate before the fork; two side by side after it: the
+   * THE COMMON MAN — who the ordinary person was in this age, and who ruled
+   * his life: freedom is the thing taken, and the rest follows. One plate before the fork; two side by side after it: the
    * same man, two roads.
    */
   import { images } from '~/data/images'
@@ -44,9 +44,9 @@
           <p v-if="m.lane" class="cm-lane">{{ laneLabel[m.lane] }}</p>
           <p class="cm-status">{{ m.status }}</p>
           <p class="cm-who">{{ typo(m.who) }}</p>
-          <p class="cm-owner">
-            <span>Who owns his labour</span>
-            {{ m.owner }}
+          <p class="cm-ruler">
+            <span>Who rules his life</span>
+            {{ m.ruler }}
           </p>
         </div>
       </div>
@@ -124,7 +124,7 @@
     line-height: 1.6;
     color: var(--era-text);
   }
-  .cm-owner {
+  .cm-ruler {
     margin: 0.85rem 0 0;
     padding-top: 0.65rem;
     border-top: 1px solid color-mix(in srgb, var(--era-accent) 20%, transparent);
@@ -133,7 +133,7 @@
     font-weight: 650;
     color: var(--era-text);
   }
-  .cm-owner span {
+  .cm-ruler span {
     display: block;
     margin-bottom: 0.15rem;
     font-family: var(--font-ui);

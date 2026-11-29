@@ -62,7 +62,7 @@ export const steps: Step[] = [
     act: 0,
     kicker: 'What everyone knows',
     title: 'Politics runs left to right.',
-    text: 'Communists at one end. Fascists at the other. Everybody else strung out in between, and the further you stand from the Left, the closer you must be to the Nazis. You have seen this line all your life. It is on every news channel and in every classroom.',
+    text: 'Communists at one end. Fascists at the other. Everybody else strung out in between, and the further you stand from the Left, the closer you must be to the Nazis. You have seen this line all your life. It is on every news channel and in every classroom. The words come from the French Assembly of 1789: those who wanted the Revolution to go further sat on the left, those who wanted it to stop sat on the right.',
     cam: { x: 0, y: 300, w: 1080, h: 470 },
   },
   {
@@ -78,7 +78,7 @@ export const steps: Step[] = [
     act: 0,
     kicker: 'So put it where it belongs',
     title: 'That line is the floor.',
-    text: 'Left to right, it only ever measured which kind of collective would own you: the international one — socialism, communism — or the national one — fascism, National Socialism. Every point on it is big government. Both ends are 100%. And it leaves a question hanging: where do the people go who want less of the state altogether?',
+    text: 'Left to right, it only ever measured which kind of collective would own you: the international one — Socialism, Communism — or the national one — Fascism, National Socialism. Every point on it is big government. Both ends are 100%. And it leaves a question hanging: where do the people go who want less of the state altogether?',
     cam: { x: 0, y: 560, w: 1080, h: 601 },
   },
 
@@ -120,7 +120,7 @@ export const steps: Step[] = [
     act: 1,
     kicker: 'But not all were free',
     title: 'The promise outran the practice.',
-    text: "Slavery had been a constant of every civilization on Earth, and the new republic did not end it. Winning independence from the British Empire had taken everything the colonies had. The Constitution promised more than the country yet delivered. Collecting on that promise would take eighty years and some 600,000 lives — and it was the Founders' own words that were used to demand it.",
+    text: "Slavery had been a constant of every civilization on Earth, and the new Republic did not end it. Winning independence from the British Empire had taken everything the colonies had. The Constitution promised more than the country yet delivered. Collecting on that promise would take eighty years and some 600,000 lives — and it was the Founders' own words that were used to demand it.",
     cam: { x: 270, y: 190, w: 660, h: 340 },
   },
 
@@ -164,7 +164,7 @@ export const steps: Step[] = [
     act: 3,
     kicker: 'Follow the arrow',
     title: 'This is the far right.',
-    text: "It is down there, next door to the far left, a stone's throw from 100% government. People who loathe concentrated power cannot be fascists; fascism is concentrated power. The label is not an argument. It is a way of never having one.",
+    text: "It is down there, next door to the far left, a stone's throw from 100% government. People who loathe concentrated power cannot be fascists; Fascism is concentrated power. The label is not an argument. It is a way of never having one.",
     cam: { x: 560, y: 430, w: 520, h: 500 },
   },
 
@@ -182,7 +182,7 @@ export const steps: Step[] = [
     act: 4,
     kicker: 'Then it was taken',
     title: 'Same word. Opposite meaning.',
-    text: 'In the 1930s the New Dealers took the name for themselves. Within a generation "liberal" meant its opposite: bigger government, higher taxes, more of your life decided for you. The original had to be relabeled just to be understood — "classical" liberalism, or even "neo-liberalism." Freedom from the state became freedom for the state.',
+    text: 'In the 1930s the New Dealers took the name for themselves. Within a generation "liberal" meant its opposite: bigger government, higher taxes, more of your life decided for you. The original had to be relabeled just to be understood — "classical" Liberalism, or even "Neo-Liberalism." Freedom from the state became freedom for the state.',
     cam: { x: 270, y: 220, w: 420, h: 730 },
   },
 
@@ -190,7 +190,7 @@ export const steps: Step[] = [
   {
     id: 'growth',
     act: 5,
-    kicker: '1789–1860 · The young republic',
+    kicker: '1789–1860 · The young Republic',
     title: 'The freest people on Earth.',
     text: 'For seventy years the federal government is almost invisible. It delivers the mail, keeps a small army and collects a tariff at the ports. There is no income tax. A farmer can live his whole life and never meet a federal official. Thirteen states on the Atlantic become thirty-three, reaching the Pacific.',
     cam: { x: 270, y: 215, w: 680, h: 420 },
@@ -219,7 +219,7 @@ export const steps: Step[] = [
     act: 5,
     kicker: '1913 · The Progressive Era',
     title: 'The first bricks.',
-    text: "A new idea arrives from Europe: the state should engineer society, and experts should run it. In a single year the 16th Amendment brings a permanent federal income tax, the 17th takes the Senate away from the state legislatures, and the Federal Reserve is given the money. Washington now holds a claim on every American's labor. This is where the slide begins.",
+    text: "A new idea arrives from Europe: the state should engineer society, and experts should run it. In a single year the 16th Amendment brings a permanent federal income tax, the 17th takes the Senate away from the state legislatures, and the Federal Reserve is given the money. Washington now has a hold on every American's life, and a claim on their pay. This is where the slide begins.",
     cam: SLIDE,
     spend: 1913,
   },
@@ -353,7 +353,7 @@ export const layers: Layer[] = [
   }),
   L('republic', 'svg', 466.2, 301.5, 145, 125, 'republic', {
     fx: 'drop',
-    alt: 'Republic. Liberalism — relabeled ‘classical liberalism’ or even ‘neo-liberalism’',
+    alt: 'Republic. Liberalism — relabeled ‘classical Liberalism’ or even ‘Neo-Liberalism’',
   }),
   // one name on each side of FREEDOM/LIBERTY, up under the anarchists
   L('libertarians', 'svg', 181.67, 176.54, 133, 23, 'parties', {

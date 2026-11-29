@@ -60,6 +60,14 @@
       ],
     },
     {
+      id: 'hayek-cartoons',
+      speaker: 'Friedrich A. Hayek',
+      occasion: 'The Road to Serfdom, in cartoons',
+      date: 'Look magazine, 1945',
+      videoId: '_Uru2Yi6tyw',
+      cues: [],
+    },
+    {
       id: 'friedman-stay-free',
       speaker: 'Milton Friedman',
       occasion: 'Free to Choose: How to Stay Free',
@@ -162,7 +170,39 @@
     current.value = (current.value + by + voices.length) % voices.length
   }
 
+  /* ── two views: one at a time with the arrows, or every video in a grid.
+        The player is taken down while the grid is open, so nothing plays on
+        out of sight. ── */
+  const grid = ref(false)
+  const oneButton = ref<HTMLButtonElement | null>(null)
+  const thumb = (v: Voice) =>
+    `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`
+  // three rows of three dots, as on any grid button
+  const gridDots = [4, 10, 16].flatMap((y) =>
+    [4, 10, 16].map((x) => ({ x, y }))
+  )
+
+  function showGrid(on: boolean) {
+    if (on && !grid.value) $track?.('act', 'video-grid')
+    grid.value = on
+  }
+
+  async function pick(i: number) {
+    current.value = i
+    grid.value = false
+    await nextTick()
+    oneButton.value?.focus({ preventScroll: true })
+    // on a phone the grid is tall: bring the player back into view
+    const film = filmEl.value?.getBoundingClientRect()
+    if (film && (film.top < 0 || film.bottom > window.innerHeight))
+      filmEl.value!.scrollIntoView({ block: 'center' })
+  }
+
   function onKeydown(event: KeyboardEvent) {
+    if (grid.value) {
+      if (event.key === 'Escape') showGrid(false)
+      return
+    }
     if (event.key === 'ArrowLeft') move(-1)
     if (event.key === 'ArrowRight') move(1)
   }
@@ -194,6 +234,7 @@
   >
     <nav class="voice-controls" aria-label="Choose a speech">
       <button
+        v-show="!grid"
         type="button"
         class="voice-arrow voice-previous"
         aria-label="Previous speech"
@@ -207,7 +248,7 @@
         </svg>
       </button>
 
-      <div class="voice-dots">
+      <div class="voice-dots" :class="{ away: grid }">
         <button
           v-for="(_, i) in voices"
           :key="i"
@@ -221,6 +262,7 @@
       </div>
 
       <button
+        v-show="!grid"
         type="button"
         class="voice-arrow voice-next"
         aria-label="Next speech"
@@ -233,9 +275,69 @@
           />
         </svg>
       </button>
+      <div class="voice-view" role="group" aria-label="View">
+        <button
+          ref="oneButton"
+          type="button"
+          :aria-pressed="!grid"
+          aria-label="One video at a time"
+          title="One at a time"
+          @click="showGrid(false)"
+        >
+          <!-- the one in front, its neighbours waiting either side -->
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="7" y="5" width="10" height="14" rx="1.2" />
+            <rect x="2" y="7.5" width="3" height="9" rx="0.8" />
+            <rect x="19" y="7.5" width="3" height="9" rx="0.8" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          :aria-pressed="grid"
+          aria-label="All videos as a grid"
+          title="Grid"
+          @click="showGrid(true)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect
+              v-for="d in gridDots"
+              :key="`${d.x}-${d.y}`"
+              :x="d.x"
+              :y="d.y"
+              width="4"
+              height="4"
+              rx="0.8"
+            />
+          </svg>
+        </button>
+      </div>
     </nav>
 
-    <div class="voice-stage">
+    <ul v-if="grid" class="voice-grid">
+      <li v-for="(v, i) in voices" :key="v.id">
+        <button
+          type="button"
+          class="voice-tile"
+          :aria-current="current === i ? 'true' : undefined"
+          @click="pick(i)"
+        >
+          <span class="voice-thumb">
+            <img
+              :src="thumb(v)"
+              alt=""
+              width="480"
+              height="360"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+            />
+          </span>
+          <span class="voice-tile-who">{{ v.speaker }}</span>
+          <span class="voice-tile-what">{{ v.occasion }}</span>
+        </button>
+      </li>
+    </ul>
+
+    <div v-else class="voice-stage">
       <div ref="filmEl" class="voice-film">
         <iframe
           :key="voice.id"
@@ -272,6 +374,8 @@
 
 <style scoped>
   .voices {
+    /* the side margin of the stage and the grid, clear of the arrows */
+    --voice-inset: clamp(2.8rem, 4.5vw, 4.25rem);
     position: relative;
     width: min(100%, 76rem);
     color: #ece5d3;
@@ -286,7 +390,7 @@
     grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.85fr);
     aspect-ratio: 2.82 / 1;
     align-items: stretch;
-    margin: 0 clamp(2.8rem, 4.5vw, 4.25rem);
+    margin: 0 var(--voice-inset);
     overflow: hidden;
     border: 1px solid rgba(201, 170, 104, 0.16);
   }
@@ -355,9 +459,10 @@
     color: #c9aa68;
   }
   .voice-controls {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: center;
+    min-height: 2rem;
     margin: 0 0 0.85rem;
   }
   .voice-arrow {
@@ -400,6 +505,7 @@
     transform: rotate(180deg);
   }
   .voice-dots {
+    grid-column: 2;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -428,8 +534,137 @@
     border-color: #c9aa68;
     background: #c9aa68;
   }
+  /* kept in place, so the grid button does not move under the finger */
+  .voice-dots.away {
+    visibility: hidden;
+  }
+  /* the switch: flush with the right edge of the stage and of the grid */
+  .voice-view {
+    grid-column: 3;
+    justify-self: end;
+    margin-right: var(--voice-inset);
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid rgba(201, 170, 104, 0.35);
+    border-radius: 0.45rem;
+  }
+  .voice-view button {
+    display: grid;
+    place-items: center;
+    width: 1.85rem;
+    height: 1.65rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.3rem;
+    background: transparent;
+    color: #bdb4a3;
+    cursor: pointer;
+    transition:
+      color 160ms ease,
+      background 160ms ease;
+  }
+  .voice-view svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: currentColor;
+  }
+  .voice-view button:hover {
+    color: #f1dfae;
+  }
+  .voice-view button:focus-visible {
+    outline: 2px solid #f1dfae;
+    outline-offset: 1px;
+  }
+  .voice-view button[aria-pressed='true'] {
+    color: #14120f;
+    background: #c9aa68;
+  }
+
+  /* ── the grid ── */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem 0.9rem;
+    margin: 0 var(--voice-inset);
+    padding: 0;
+    list-style: none;
+  }
+  .voice-tile {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .voice-thumb {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 0.75rem;
+    background: #000;
+    transition: border-color 160ms ease;
+  }
+  /* YouTube's thumbnail is 4:3 with black bars; cover crops them off */
+  .voice-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+      transform 220ms ease,
+      filter 220ms ease;
+    filter: brightness(0.86);
+  }
+  .voice-tile:hover img,
+  .voice-tile:focus-visible img {
+    transform: scale(1.05);
+    filter: brightness(1.08);
+  }
+  .voice-tile:focus-visible {
+    outline: none;
+  }
+  .voice-tile:hover .voice-thumb,
+  .voice-tile:focus-visible .voice-thumb {
+    border-color: #f1dfae;
+  }
+  .voice-tile[aria-current='true'] .voice-thumb {
+    border-color: #c9aa68;
+  }
+  .voice-tile-who,
+  .voice-tile-what {
+    display: block;
+    font-family: var(--font-ui);
+    line-height: 1.2;
+  }
+  .voice-tile-who {
+    margin-top: 0.45rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #f1dfae;
+  }
+  .voice-tile-what {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #9ca9c7;
+  }
 
   @media (max-width: 760px) {
+    .voices {
+      --voice-inset: 0px;
+    }
+    /* closer together, to leave the switch its room */
+    .voice-dots {
+      gap: 0.45rem;
+    }
+    .voice-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 0;
+    }
     .voice-stage {
       grid-template-columns: 1fr;
       aspect-ratio: auto;
@@ -459,6 +694,21 @@
     .voice-arrow svg {
       width: 1.75rem;
       height: 1.75rem;
+    }
+  }
+
+  /* the narrowest phones: no room beside the dots, so the switch goes above */
+  @media (max-width: 374px) {
+    .voice-controls {
+      grid-template-columns: 1fr;
+      row-gap: 0.6rem;
+    }
+    .voice-view {
+      grid-column: 1;
+      order: -1;
+    }
+    .voice-dots {
+      grid-column: 1;
     }
   }
 

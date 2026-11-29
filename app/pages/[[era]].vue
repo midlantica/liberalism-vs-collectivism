@@ -270,11 +270,21 @@
             It worked. It worked better than anything in the history of the
             species. The freest people on Earth became the richest, the most
             inventive and the most generous. They hunted the slave trade off the
-            seas. They broke the Nazis. They outlasted the Soviets, and hundreds
-            of millions walked out of the prison states and into the light.
+            seas. They broke the Nazis. They beat the Soviets, and hundreds of
+            millions walked out of the prison states and into the light.
+          </p>
+          <p>
+            It was no fluke. Freedom beats Collectivism every time. A free
+            people heeds real economic signals: a price says what is scarce, a
+            loss says what is wasted, and people free to act put it right.
+            Collectivism overrides the signals and crushes the spirit that would
+            answer them. It misallocates on a massive scale, and in the end
+            there is no hiding it. It can win for a while. But every intrusion
+            on freedom handicaps it, and pushed far enough it brings mass
+            poverty, or even "accidental" genocide.
           </p>
           <p class="fight-turn turn-warn">
-            Nobody could beat it in the open. So they stopped trying.
+            Nobody could beat freedom in the open. So they stopped trying.
           </p>
           <p>
             The collectivists lost the argument, again and again, so they went

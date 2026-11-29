@@ -64,7 +64,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Egypt Unified Under the Pharaohs',
     blurb:
-      'The pharaoh is not merely a king — he is a living god. The state owns the land, the grain, the labour. Three thousand years of divine monarchy begin. It works magnificently. For the pharaoh.',
+      'The pharaoh is not merely a king — he is a living god. No one beneath him is free, so the land, the grain and the labour are all the state\'s. Three thousand years of divine Monarchy begin. It works magnificently. For the pharaoh.',
     category: 'tyranny',
     freedom: 3,
     magnitude: 3,
@@ -164,7 +164,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Trial of Socrates',
     blurb:
-      'Athens, the great democracy, votes to execute its greatest mind for asking questions. A lesson filed away for later: majorities can be tyrants too. Liberty needs more than voting.',
+      'Athens, the great Democracy, votes to execute its greatest mind for asking questions. A lesson filed away for later: majorities can be tyrants too. Liberty needs more than voting.',
     category: 'idea',
     freedom: 30,
     magnitude: 2,
@@ -434,7 +434,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Dutch Republic',
     blurb:
-      'The Dutch fire their king (the Act of Abjuration reads like a first draft of 1776), form a merchant republic, invent the stock exchange, and promptly become the richest people on earth. Noted.',
+      'The Dutch fire their king (the Act of Abjuration reads like a first draft of 1776), form a merchant Republic, invent the stock exchange, and promptly become the richest people on earth. Noted.',
     category: 'liberty',
     freedom: 50,
     magnitude: 2,
@@ -604,7 +604,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'The Constitution & Bill of Rights',
     blurb:
-      'Not a grant of rights to the people but a grant of limited, enumerated powers to a government — with separated branches, federalism, and a Bill of Rights as a fence around the individual. The high-water mark of applied classical liberalism. The unfinished business — slavery — is written in evasions, and everyone knows it.',
+      'Not a grant of rights to the people but a grant of limited, enumerated powers to a government — with separated branches, federalism, and a Bill of Rights as a fence around the individual. The high-water mark of applied classical Liberalism. The unfinished business — slavery — is written in evasions, and everyone knows it.',
     category: 'liberty',
     freedom: 95,
     magnitude: 3,
@@ -648,7 +648,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Napoleon Crowns Himself Emperor',
     blurb:
-      'Fifteen years from Bastille to Emperor. The revolution that began by abolishing monarchy ends by inventing a more efficient one. France will run through fourteen constitutions; America is still on its first.',
+      'Fifteen years from Bastille to Emperor. The revolution that began by abolishing Monarchy ends by inventing a more efficient one. France will run through fourteen constitutions; America is still on its first.',
     category: 'tyranny',
     freedom: 15,
     magnitude: 3,
@@ -678,7 +678,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'Tocqueville — Democracy in America',
     blurb:
-      'A French aristocrat tours the young republic and marvels at its self-governing citizens. He also leaves a warning: democracies can breed a "soft despotism" — an immense tutelary power that keeps men in perpetual childhood. He gave it two centuries.',
+      'A French aristocrat tours the young Republic and marvels at its self-governing citizens. He also leaves a warning: Democracies can breed a "soft despotism" — an immense tutelary power that keeps men in perpetual childhood. He gave it two centuries.',
     category: 'idea',
     freedom: 80,
     magnitude: 2,
@@ -734,7 +734,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Das Kapital',
     blurb:
-      "Marx gives his revolution the prestige of a science. History, he says, is on socialism's side — inevitable as gravity. Inevitability is a marvelous recruiting tool; it relieves believers of the burden of evidence.",
+      "Marx gives his revolution the prestige of a science. History, he says, is on Socialism's side — inevitable as gravity. Inevitability is a marvelous recruiting tool; it relieves believers of the burden of evidence.",
     category: 'collectivist',
     freedom: 25,
     magnitude: 2,
@@ -790,7 +790,9 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'The 16th Amendment & the Federal Reserve',
     blurb:
-      'In a single year: a permanent federal income tax (top rate 7%, promised never to rise) and a central bank. The two engines of unlimited government — the power to take and the power to print — are installed. Federal spending will grow a hundredfold.',
+      'In a single year: a permanent federal income tax (top rate 7%) and a central bank. The two engines of unlimited government — the power to take and the power to print — are installed. Critics saw it coming. Justice Stephen Field, against an earlier income tax in 1895: "The present assault upon capital is but the beginning." By 1918 the top rate was 77%. Federal spending will grow a hundredfold.',
+    source:
+      'Field, concurring in Pollock v. Farmers\' Loan & Trust Co., 1895, quoted in Ekirch, Cato Journal, 1981. Top rates: Tax Policy Center.',
     category: 'collectivist',
     freedom: 60,
     magnitude: 3,
@@ -834,7 +836,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: "Mussolini's March on Rome",
     blurb:
-      'A former socialist editor invents Fascism: collectivism in national colours. "Everything within the State, nothing outside the State, nothing against the State" — his words. The quarrel with communism is a family feud over which collective gets your life.',
+      'A former socialist editor invents Fascism: Collectivism in national colours. "Everything within the State, nothing outside the State, nothing against the State" — his words. The quarrel with Communism is a family feud over which collective gets your life.',
     category: 'collectivist',
     freedom: 8,
     magnitude: 2,
@@ -954,13 +956,13 @@ export const events: TimelineEvent[] = [
   },
   {
     id: 'marcuse',
-    year: 1955,
-    yearLabel: '1950s–60s',
+    year: 1934,
+    yearLabel: '1934 → 1960s',
     era: 'modern',
     track: 'america',
     title: 'The Frankfurt School Comes to America',
     blurb:
-      'Marxist theorists, exiled from Europe, settle into American universities and update the doctrine: if the workers won\'t revolt, the revolution must run through culture instead. Marcuse becomes the New Left\'s philosopher; his student Rudi Dutschke names the strategy — "the long march through the institutions."',
+      'Marxist theorists fleeing Hitler set up at Columbia and update the doctrine: if the workers won\'t revolt, run the revolution through culture. Click. A generation later Marcuse is the New Left\'s philosopher, the campuses erupt, and many students stay on as professors. Click. Rudi Dutschke calls it "the long march through the institutions." Marcuse agrees, in print. That is the ratchet.',
     category: 'collectivist',
     freedom: 65,
     magnitude: 3,
@@ -1044,7 +1046,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Khmer Rouge — Year Zero',
     blurb:
-      "Paris-educated Marxists empty Cambodia's cities overnight to build agrarian communism from scratch. Roughly a quarter of the population is worked, starved, or beaten to death. Wearing glasses is evidence of bourgeois tendencies. The purest experiment, and the fastest to mass graves.",
+      "Paris-educated Marxists empty Cambodia's cities overnight to build agrarian Communism from scratch. Roughly a quarter of the population is worked, starved, or beaten to death. Wearing glasses is evidence of bourgeois tendencies. The purest experiment, and the fastest to mass graves.",
     category: 'collectivist',
     freedom: 0,
     magnitude: 3,
@@ -1058,7 +1060,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Berlin Wall Falls',
     blurb:
-      'The wall built to keep citizens in — the detail that says everything — is torn apart by the citizens themselves. Across Eastern Europe, communism collapses not to invasion but to exhaustion. The experiment ran seventy years; the results are in.',
+      'The wall built to keep citizens in — the detail that says everything — is torn apart by the citizens themselves. Across Eastern Europe, Communism collapses not to invasion but to exhaustion. The experiment ran seventy years; the results are in.',
     category: 'liberty',
     freedom: 80,
     magnitude: 3,
@@ -1072,7 +1074,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Soviet Union Dissolves',
     blurb:
-      "The red flag comes down over the Kremlin. Total tally of communism's peacetime dead across the century: an estimated 100 million. The ideology, however, is not buried with them — it has already changed clothes.",
+      "The red flag comes down over the Kremlin. Total tally of Communism's peacetime dead across the century: an estimated 100 million. The ideology, however, is not buried with them — it has already changed clothes.",
     category: 'liberty',
     freedom: 75,
     magnitude: 3,
@@ -1088,7 +1090,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: '"The End of History"',
     blurb:
-      "Fukuyama declares liberal democracy the final form of government; the argument is over. The West relaxes, stops teaching its own story, and assumes the inheritance maintains itself. Inheritances don't.",
+      "Fukuyama declares liberal Democracy the final form of government; the argument is over. The West relaxes, stops teaching its own story, and assumes the inheritance maintains itself. Inheritances don't.",
     category: 'idea',
     freedom: 78,
     magnitude: 2,
@@ -1116,7 +1118,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'The Financial Crisis & the Bailouts',
     blurb:
-      'Wall Street\'s losses are socialized at taxpayer expense; the Fed conjures trillions and calls it "quantitative easing." Profits private, losses public — a hybrid that manages to discredit capitalism while practicing something else entirely.',
+      'Wall Street\'s losses are socialized at taxpayer expense; the Fed conjures trillions and calls it "quantitative easing." Profits private, losses public — a hybrid that manages to discredit Capitalism while practicing something else entirely.',
     category: 'collectivist',
     freedom: 58,
     magnitude: 2,
@@ -1172,7 +1174,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'The Present: $38 Trillion and Counting',
     blurb:
-      'Federal debt passed $38 trillion in October 2025, and interest on it now costs more than the military. The Federal Register runs to 90,000+ pages. The word "liberal" now denotes the ideology of state expansion — a perfect inversion of its meaning. The spine of this timeline was red for 5,000 years and blue for a moment. Which way it turns next is not written anywhere. It is chosen.',
+      'Federal debt passed $38 trillion in October 2025, and interest on it now costs more than the military. Even in a year of cutting, the Federal Register ran past 60,000 pages. The word "liberal" now denotes the ideology of state expansion — a perfect inversion of its meaning. The spine of this timeline was red for 5,000 years and blue for a moment. Which way it turns next is not written anywhere. It is chosen.',
     category: 'collectivist',
     freedom: 48,
     magnitude: 3,
@@ -1380,7 +1382,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'The Gold Rush',
     blurb:
-      "Gold at Sutter's Mill. Some three hundred thousand people — farmhands, clerks, sailors, immigrants from every monarchy on Earth — drop everything and go. No one assigns them a claim; they stake their own. Most never strike it rich. They build California anyway.",
+      "Gold at Sutter's Mill. Some three hundred thousand people — farmhands, clerks, sailors, immigrants from every Monarchy on Earth — drop everything and go. No one assigns them a claim; they stake their own. Most never strike it rich. They build California anyway.",
     category: 'civilization',
     freedom: 74,
     magnitude: 2,

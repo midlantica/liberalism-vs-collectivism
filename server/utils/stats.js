@@ -133,6 +133,9 @@ const ACTIONS = new Set([
   'save-copy',
   'whole-chart',
   'poster',
+  'video-grid',
+  'ratchet',
+  'torch',
   'sources',
   'print',
 ])

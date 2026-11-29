@@ -80,7 +80,7 @@
         width="1080"
         height="1161"
         loading="lazy"
-        alt="The Political Spectrum. Along the floor runs the left–right line, from international socialism and communism on the left to national socialism and fascism on the right, all of it 100% government, with monarchy at its centre. Straight up from the crown runs the freedom axis, to 0% government at the top. The US parties sit along it: the Founders, the original liberals, and the libertarians near the top; then Republicans and conservatives; the uniparty in the mixed middle; Democrats and progressives near the bottom."
+        alt="The Political Spectrum. Along the floor runs the left–right line, from International Socialism and Communism on the left to National Socialism and Fascism on the right, all of it 100% government, with Monarchy at its centre. Straight up from the crown runs the freedom axis, to 0% government at the top. The US parties sit along it: the Founders, the original liberals, and the libertarians near the top; then Republicans and conservatives; the uniparty in the mixed middle; Democrats and progressives near the bottom."
       />
       <div class="save-actions">
         <a

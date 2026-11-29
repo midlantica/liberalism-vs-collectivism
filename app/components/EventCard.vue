@@ -2,6 +2,7 @@
   import type { TimelineEvent } from '~/data/events'
   import { freedomColor } from '~/utils/freedom'
   import { images } from '~/data/images'
+  import { marks } from '~/data/marks'
   import { typo } from '~/utils/typo'
 
   const props = defineProps<{
@@ -31,6 +32,9 @@
         : '',
     }
   })
+
+  // the ratchet or torch, on the cards that carry one
+  const mark = computed(() => marks[props.event.id])
 
   const dotColor = computed(() => freedomColor(props.event.freedom))
 
@@ -113,6 +117,7 @@
     </figure>
     <!-- card -->
     <article class="card">
+      <CardMark v-if="mark" :mark="mark" :corner="side" />
       <header class="card-head">
         <span class="icon" aria-hidden="true">{{ event.icon }}</span>
         <div class="head-text">
@@ -286,13 +291,16 @@
 
   .card-head {
     display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
+    align-items: center;
+    gap: 1rem;
   }
+  /* as tall as the year and title together, in a box of its own */
   .icon {
-    font-size: 1.7rem;
-    line-height: 1.2;
     flex: none;
+    width: 2.65rem;
+    font-size: 2.5rem;
+    line-height: 1;
+    text-align: center;
     /* glyphs with no colour emoji (cuneiform 𒀭) are drawn in the text colour:
        give them the era's ink, not the page's pale default */
     color: var(--era-text);

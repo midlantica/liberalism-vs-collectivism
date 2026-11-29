@@ -1,0 +1,186 @@
+Florida Alignment
+
+The site against Florida's History of Communism standards. November 28, 2026.
+
+
+────────────────────────────────────────
+
+WHAT WAS COMPARED
+
+• "Florida's State Academic Standards – Social Studies, 2026", the adopted text (June 30, 2026), from the state's rules site. The rule took effect August 3, 2026.
+• Only the History of Communism (HC) strand: grades 6, 7, 8 and 9–12.
+• NOT yet compared: civics, US history, world history, Holocaust.
+• Codes below are shortened: "HC.5.2" means SS.912.HC.5.2.
+
+
+────────────────────────────────────────
+
+BOTTOM LINE
+
+The core story matches. The coverage doesn't, and doesn't need to.
+Florida's is a full course with over 100 benchmarks. The site is 5,500 years.
+Aim to say "supports these Florida benchmarks," not "follows the Florida curriculum."
+
+
+────────────────────────────────────────
+
+ALREADY IN STEP
+
+• Sparta and the helots (SS.6.HC.1.1)
+• Jacobins and the Reign of Terror (HC.1.3)
+• Marx and the Manifesto (HC.1.6, 1.7)
+• State terror, the Gulag, travel bans (HC.2)
+• Bolshevik Revolution, Holodomor, Great Terror, Berlin Wall, Soviet collapse (HC.4)
+• Mao, Great Leap, Cultural Revolution, Khmer Rouge (HC.5)
+• The death toll, and why estimates differ (HC.10.1, 10.3)
+• Founding ideals and property against totalitarian rule (HC.11), the strongest fit
+• The up/down spectrum is your own model. This strand doesn't teach it.
+
+
+────────────────────────────────────────
+
+NUMBERS
+
+Mao, total
+    Site: 40 million (range 32–48).   Florida: 65 million.
+    KEEP yours. 65 is The Black Book's figure, well above the usual estimates. (Changed November 28.)
+Great Leap Forward
+    Site: 30–45 million.   Florida: 15–55 million.   Inside their range. Keep.
+Cambodia
+    Site (Reckoning): 2.5 million, "a quarter of Cambodia".
+    Florida: about 2 million, 25%.
+    DONE: now 2 million, in the ledger and on the poster.
+Holodomor
+    Site: about 4 million (Ukraine).   Florida: 6–10 million (Ukraine and Kazakhstan).
+    KEEP yours. See below.
+Communism, total
+    Site: about 100 million in the text; 57 million in the Reckoning (the communist faces only).
+    Florida: about 100 million (Black Book) and about 170 million (Rummel).
+    See below.
+
+
+WHERE FLORIDA LOOKS WRONG OR HIGH  (don't copy these)
+
+• 170 million. Rummel's own essay puts communist regimes at about 110,000,000, "near two-thirds" of everyone killed by all governments, quasi-governments and guerrillas, 1900–1987. The figure near 170 million is that wider total. (He is reported to have later raised the communist figure to about 148 million.)
+• 6–10 million. The demographic estimates I found: Ukraine 2.6 or 3.9 million (two studies), Kazakhstan about 1.5 million. Together that is roughly 4 to 5.5 million.
+
+
+────────────────────────────────────────
+
+LEFT AND RIGHT  (an easy gain)
+
+Florida (HC.1.3) teaches where the words came from: the French Revolution.
+The Spectrum opens on left and right and never says.
+
+[x] Added to "Politics runs left to right.": "The words come from the French Assembly of 1789: those who wanted the Revolution to go further sat on the left, those who wanted it to stop sat on the right."
+
+
+────────────────────────────────────────
+
+SCHOOLS, MEDIA AND THE FRANKFURT SCHOOL
+
+The October 2025 draft named the Frankfurt School, Critical Theory, Critical Race Theory, Gramsci, Freire and Zinn. The adopted text names none of them.
+
+What remains: Marxism "repackaged" in modern terms, propaganda posing as entertainment or unbiased media (HC.9.3), and academic normalization of communist violence (HC.7.10).
+
+So the Long March and the Academy material are your argument. Florida backs only parts of it.
+
+[x] Card now dated "1934 → 1960s" and written as a ratchet. Title kept.
+Keep the Long March argument (your call, November 28).
+
+
+────────────────────────────────────────
+
+MISSING FROM THE SITE  (biggest first)
+
+• Cuba and Venezuela: nothing. A whole strand (HC.6), and Cuba matters greatly in Florida.
+• Communism inside the US: Communist Party USA, Comintern, Soviet espionage (HC.7). The statute requires this.
+• Asia: no Korean War, Vietnam or Tiananmen.
+• Cold War Europe: no Molotov–Ribbentrop Pact, containment, NATO or Solidarity.
+• Roots: no Plato or Thomas More on utopia, Babeuf, New Harmony or Brook Farm, Jamestown or Plymouth.
+• Propaganda and the cult of personality (HC.3).
+
+SIX MOMENTS THAT FIT YOUR STORY
+[ ] 1623  Plymouth gives up farming in common (SS.8.HC.1.1, HC.11.5)
+[ ] 1939  Stalin's pact with Hitler (HC.4.7). Your two ends of the floor as partners.
+[ ] 1950  Korea, North and South (HC.5.11, 5.12)
+[ ] 1959  Castro takes Cuba (HC.6.1, 6.2)
+[ ] 1975  Saigon falls; the boat people (HC.5.14)
+[ ] 1989  Tiananmen (HC.5.6)
+
+These don't cover espionage or US Communism. That would be a section of its own.
+
+
+────────────────────────────────────────
+
+FOR A FLORIDA CLASSROOM VERSION
+
+The statute (1003.42) says:
+• Required materials must meet "the highest standards for professionalism and historical accuracy."
+• American history "shall be viewed as factual, not as constructed."
+• Instruction may not be used to persuade students to a view at odds with the statute's principles or the state standards.
+
+My judgment: leave out the US party labels, the immigration step and the Fight section. I found no US Democratic or Republican party labels anywhere in the high school Communism strand.
+
+AGE
+Florida's Communism standards start in grade 6, about age 11. The booklet was planned for 7–10.
+[ ] Decide: keep 7–10 for home use and claim no Florida fit, or aim the booklet at grades 6–8.
+
+
+────────────────────────────────────────
+
+WHAT TO DO
+
+[x] The seven wording fixes in Schools-Notes.txt (Florida asks for accuracy)
+[x] Cambodia figure
+[x] Left/right sentence
+[x] Frankfurt card
+[ ] Gap moments (see below)
+[ ] Ratchet icon (see below)
+[ ] A one-page teacher sheet: each moment with its benchmark code
+[ ] Recheck yearly. The state's rule history shows changes in March, May and August 2026.
+
+
+────────────────────────────────────────
+
+WHERE THE GAPS WOULD GO
+Peppered through the timeline in date order. The Reckoning is already the one great sea.
+[ ] 1919  The Communist Party comes to America
+[ ] 1939  Stalin's pact with Hitler
+[ ] 1948  Soviet spies in Washington
+[ ] 1950  Korea
+[ ] 1959  Cuba
+[ ] 1975  Saigon falls (beside the Khmer Rouge)
+[ ] 1989  Tiananmen (beside the Berlin Wall)
+[ ] 1999  Venezuela
+
+
+────────────────────────────────────────
+
+THE RATCHET ICON (proposed)
+• Our own drawing: wheel and pawl, no party colors.
+• Use it only where something grew and never fully came back.
+• Candidates: 1913, 1917, 1933, Frankfurt, 1965, 1971, 2001, 2008, 2020.
+• Click opens: Before / The click / What never came back, with a source.
+• Picture: Ratchet-Mockup.png
+• Anchor: Robert Higgs, Crisis and Leviathan (1987). His point is that government rarely returns to where it was, so say how far it came back.
+
+
+────────────────────────────────────────
+
+ALSO TO CHECK: THE RECKONING
+[x] Leopold II added to the ledger.
+[x] All 22 figures redone as middle estimates with one counting rule, sources on the /sources page (done November 28).
+[x] Totals add up the faces: Communism 57, Fascism 17.5, others 14.5. Tojo counts once, under others.
+
+
+────────────────────────────────────────
+
+SOURCES
+
+• Adopted standards: https://flrules.org/gateway/reference.asp?No=Ref-19653
+• Rule history: https://flrules.org/gateway/RuleNo.asp?id=6A-1.09401
+• Draft (October 2025): https://feaweb.org/wp-content/uploads/2025/10/SS-Standards-2025_coded-6A-1.09401.pdf
+• Statute: https://www.flsenate.gov/Laws/Statutes/2026/1003.42
+• Rummel: https://hawaii.edu/powerkills/COM.ART.HTM
+• Ukraine and Kazakh famine estimates: https://gis.huri.harvard.edu/demographic-research and https://euromaidanpress.com/2017/11/27/ukraine-suffered-the-most-deaths-in-the-holodomor-while-kazakhstan-had-the-highest-percentage-loss-of-population-euromaidan-press/

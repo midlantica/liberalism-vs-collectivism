@@ -1,75 +1,32 @@
 <script setup lang="ts">
   /**
    * THE RECKONING — what the total state cost, on one screen, before the
-   * Spectrum. The figures are the ones printed on the graphic beside them
-   * ("History's Deadliest Dictators"); the ledger sets out its top six and its
-   * three totals. Edit the rows freely.
-   *   dead   millions
-   *   camp   which collectivism — drives the tag and the bar's colour
+   * Spectrum. The ledger sets out the top seven of the 22 faces on the graphic
+   * beside it, and the three totals. Figures, ranges and sources all live in
+   * data/reckoning.ts, which the Sources page reads too.
    */
-  interface Row {
-    who: string
-    what: string
-    when: string
-    dead: number
-    camp: 'communist' | 'fascist' | 'other'
-  }
-  const rows: Row[] = [
-    {
-      who: 'Mao Zedong',
-      what: 'The Great Leap famine, the Cultural Revolution',
-      when: '1949–1976',
-      dead: 65,
-      camp: 'communist',
-    },
-    {
-      who: 'Stalin',
-      what: 'The Holodomor, the Great Terror, the Gulag',
-      when: '1924–1953',
-      dead: 30,
-      camp: 'communist',
-    },
-    {
-      who: 'Hitler',
-      what: 'The Holocaust; civilians and prisoners murdered',
-      when: '1933–1945',
-      dead: 20,
-      camp: 'fascist',
-    },
-    {
-      who: 'Hideki Tojo',
-      what: 'Imperial Japan’s conquest of Asia',
-      when: '1941–1944',
-      dead: 6,
-      camp: 'other',
-    },
-    {
-      who: 'Lenin',
-      what: 'The Red Terror, war communism, the famine of 1921',
-      when: '1917–1924',
-      dead: 4,
-      camp: 'communist',
-    },
-    {
-      who: 'Pol Pot',
-      what: 'Year Zero — a quarter of Cambodia',
-      when: '1975–1979',
-      dead: 2.5,
-      camp: 'communist',
-    },
-  ]
+  import {
+    rulers,
+    totals as sums,
+    type Camp,
+    type Ruler,
+  } from '~/data/reckoning'
+
+  const rows = rulers.slice(0, 7) as Required<Ruler>[]
   const totals = [
-    { camp: 'communist', label: 'Communism / Socialism', dead: 110 },
-    { camp: 'fascist', label: 'Fascism', dead: 27 },
-    { camp: 'other', label: 'Other dictatorships', dead: 10 },
+    { camp: 'communist', label: 'Communism / Socialism', dead: sums.communist },
+    { camp: 'fascist', label: 'Fascism', dead: sums.fascist },
+    { camp: 'other', label: 'Other dictatorships', dead: sums.other },
   ]
-  const campLabel = {
+  const campLabel: Record<Camp, string> = {
     communist: 'Communist',
     fascist: 'Fascist',
+    colonial: 'Colonial',
     other: 'Militarist',
   }
-  const MAX = 65
+  const MAX = rows[0]!.dead
   const pct = (n: number) => `${(n / MAX) * 100}%`
+  const alt = `History’s Deadliest Dictators: a pyramid of ${rulers.length} portraits, each with a death toll, from Mao Zedong (40 million), Hitler (17 million) and Stalin (9 million) at the top down to Gaddafi, Hoxha and Ceaușescu. Totals: Communism and Socialism ${sums.communist} million, Fascism ${sums.fascist} million, other dictatorships about ${sums.other} million.`
 
   const poster = '/images/history/reckoning.webp'
   const posterModal = ref<HTMLDialogElement | null>(null)
@@ -113,7 +70,12 @@
                 >{{ r.who }}
                 <i class="rk-camp">{{ campLabel[r.camp] }}</i></span
               >
-              <span class="rk-said">{{ r.dead }} million</span>
+              <span class="rk-said"
+                ><i class="rk-range"
+                  ><span class="rk-sr">estimates range </span>{{ r.range }}</i
+                >
+                {{ r.dead }} million</span
+              >
             </div>
             <div class="rk-bar" aria-hidden="true">
               <span :style="{ width: pct(r.dead) }" />
@@ -148,9 +110,9 @@
         >
           <img
             :src="poster"
-            width="1126"
-            height="1397"
-            alt="History’s Deadliest Dictators: a pyramid of twenty-one portraits, each with a death toll, from Mao Zedong (65 million), Stalin (30 million) and Hitler (20 million) at the top down to Hoxha and Ceaușescu. Totals: Communism and Socialism about 110 million, Fascism about 27 million, other dictatorships about 10 million."
+            width="1122"
+            height="1402"
+            :alt="alt"
             loading="lazy"
           />
         </button>
@@ -159,7 +121,7 @@
           Left: a Western ideology, exported, and followed to its conclusion.
         </p>
         <p class="rk-wry">
-          A record like this should have left collectivism on the ash heap of
+          A record like this should have left Collectivism on the ash heap of
           history. It survives on one pitch, made to decent people again and
           again: we only want to help. Whoopsie, another million poor. Whoopsie,
           another million dead.
@@ -168,12 +130,12 @@
     </div>
 
     <p class="rk-notes">
-      Figures as printed on the graphic, which takes the upper estimates. Mao’s
-      65 million and the communist total of about 100 million follow Courtois,
-      <i>The Black Book of Communism</i>; archive-based counts run lower for
-      some (Mao 30–47 million: Yang, Dikötter; Stalin 6–20 million: Snyder,
-      Conquest) and no two historians agree. Famine deaths by policy are counted
-      alongside executions and camps.
+      Middle estimates, with the range in grey: civilians and prisoners killed,
+      policy famines included, battle dead not. Leopold’s is lost population,
+      much of it to disease. These are 22 rulers, not every regime:
+      <i>The Black Book of Communism</i> puts Communism worldwide near 100
+      million.
+      <NuxtLink to="/sources#reckoning">Sources for all 22</NuxtLink>
     </p>
 
     <dialog
@@ -194,7 +156,7 @@
         :src="poster"
         width="1122"
         height="1402"
-        alt="History’s Deadliest Dictators: a pyramid of twenty-one portraits and their attributed death tolls."
+        alt="History’s Deadliest Dictators: a pyramid of twenty-two portraits and their attributed death tolls."
       />
     </dialog>
   </section>
@@ -284,7 +246,7 @@
     list-style: none;
   }
   .rk-row {
-    padding: clamp(0.2rem, 0.9vh, 0.6rem) 0;
+    padding: clamp(0.1rem, 0.4vh, 0.4rem) 0;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
   .rk-line {
@@ -295,9 +257,9 @@
   }
   .rk-who {
     font-family: var(--font-display);
-    font-size: clamp(0.95rem, 2.3vh, 1.2rem);
+    font-size: clamp(0.9rem, 1.95vh, 1.2rem);
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.1;
     color: #ece5d3;
   }
   /* which collectivism: a small tag after the name */
@@ -321,20 +283,21 @@
   .camp-fascist {
     --camp: #c98a2b;
   }
+  .camp-colonial,
   .camp-other {
     --camp: #8f8a80;
   }
   .rk-when {
     font-family: var(--font-ui);
-    font-size: clamp(0.8rem, 2.1vh, 1rem);
+    font-size: clamp(0.75rem, 1.7vh, 1rem);
     font-weight: 600;
     letter-spacing: 0.14em;
     color: #bfb7a5;
   }
   .rk-bar {
     position: relative;
-    height: clamp(8px, 1.5vh, 14px);
-    margin: 0.15rem 0;
+    height: clamp(4px, 0.75vh, 9px);
+    margin: 0.1rem 0;
     background: rgba(255, 255, 255, 0.05);
     border-radius: 3px;
     overflow: hidden;
@@ -349,17 +312,33 @@
   }
   .rk-what {
     font-style: italic;
-    font-size: clamp(0.74rem, 1.7vh, 0.9rem);
-    line-height: 1.2;
+    font-size: clamp(0.72rem, 1.55vh, 0.9rem);
+    line-height: 1.15;
     color: #d0c9b8;
   }
   .rk-said {
     flex: none;
     font-family: var(--font-ui);
-    font-size: clamp(0.95rem, 2.4vh, 1.2rem);
+    font-size: clamp(0.9rem, 1.95vh, 1.2rem);
     font-weight: 700;
+    line-height: 1.1;
     letter-spacing: 0.05em;
     color: #e89a92;
+  }
+  .rk-range {
+    margin-right: 0.7em;
+    font-style: normal;
+    font-size: 0.72em;
+    font-weight: 600;
+    color: #8f8878;
+  }
+  .rk-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
   /* the three totals: one cell each, under a heavy rule */
   .rk-totals {
@@ -513,7 +492,7 @@
     letter-spacing: 0.02em;
     color: #aca594;
   }
-  .rk-notes b {
+  .rk-notes a {
     color: #d0c9b8;
   }
 

@@ -4,12 +4,15 @@
   import { SPENDING_SOURCE } from '~/data/spectrum'
   import { events } from '~/data/events'
   import { typo } from '~/utils/typo'
+  import { rulers, tollText } from '~/data/reckoning'
+  import { marks } from '~/data/marks'
 
   /**
    * Every source the site leans on, in one place:
    *   the United States eras  — read from United-States-Eras-Sources.txt
    *   the Leviathan           — the source named on each statistic
    *   the Spectrum            — the spending line under Act VI
+   *   the Reckoning           — all 22 rulers on the graphic
    *   the timeline            — events that quote a document
    *   the pictures            — the same credits as the foot of the main page
    */
@@ -55,6 +58,7 @@
         <a href="#us-eras">United States eras</a>
         <a href="#leviathan">The Leviathan</a>
         <a href="#spectrum">The Spectrum</a>
+        <a href="#reckoning">The Reckoning</a>
         <a href="#timeline">The timeline</a>
         <a href="#pictures">Pictures</a>
       </nav>
@@ -155,6 +159,29 @@
       </ul>
     </section>
 
+    <!-- ═════════ THE RECKONING ═════════ -->
+    <section id="reckoning">
+      <h2>The Reckoning</h2>
+      <p>
+        The 22 rulers on "History's Deadliest Dictators". The rule for counting:
+        civilians and prisoners killed by the regime, including famines its
+        policies caused, not soldiers killed in battle. Each figure is a middle
+        estimate from published work, rounded. Historians disagree, on some by
+        millions.
+      </p>
+      <ul class="entries">
+        <li v-for="r in rulers" :key="r.who">
+          <b>{{ r.who }}</b>, {{ tollText(r.dead) }}.
+          <span class="note"
+            >{{ r.note }}
+            <a :href="r.url" target="_blank" rel="noopener">{{
+              r.source
+            }}</a></span
+          >
+        </li>
+      </ul>
+    </section>
+
     <!-- ═════════ THE TIMELINE ═════════ -->
     <section id="timeline">
       <h2>The timeline</h2>
@@ -163,6 +190,16 @@
         <li v-for="e in quoted" :key="e.id">
           <b>{{ typo(e.title) }}</b> ({{ year(e.year) }}).
           <span class="note">{{ typo(e.source!) }}</span>
+        </li>
+      </ul>
+
+      <h3>The ratchet and the torch</h3>
+      <ul class="entries">
+        <li v-for="m in marks" :key="m.title">
+          <b>{{ m.title }}</b>
+          <span v-for="s in m.sources" :key="s.url" class="note">
+            <a :href="s.url" target="_blank" rel="noopener">{{ s.name }}</a>
+          </span>
         </li>
       </ul>
     </section>
@@ -312,6 +349,9 @@
     display: block;
     font-size: 0.88rem;
     color: #aca594;
+  }
+  .note a {
+    color: #d0c9b8;
   }
   .sr-only {
     position: absolute;

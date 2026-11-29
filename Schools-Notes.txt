@@ -1,0 +1,177 @@
+Schools?
+
+Notes on getting the project into education. November 28, 2026.
+
+
+────────────────────────────────────────
+
+THE SHORT ANSWER
+
+Yes to families. Not yet to "schools."
+Make a small booklet, put it in front of real children, then decide.
+
+The site is an argument. A school buys a lesson.
+An argument tells you the answer. A lesson hands you a good question.
+Your good question is already there: WHO DECIDES?
+
+
+────────────────────────────────────────
+
+WHY
+
+• The idea fits on one page. Up and down is easier to teach than left and right.
+• A child can get it with no politics at all: Who tells you what to do? Can you say no?
+• Homeschooling is large: roughly 3.4 million children (NHERI's estimate, seen secondhand). Growth has slowed.
+• At home, one parent decides. No committee.
+• Some states are asking for the 20th-century half of your story:
+    - Florida has new required instruction on the history of Communism.
+    - Tennessee (2026) requires at least 45 minutes of it in high school.
+    - Arkansas requires it in grades 7–12. Texas is adding it to its standards.
+    - The US Education Department urged schools to do more (September 30, 2026). Guidance, not a mandate. Its site blocked me, so this is from a search summary.
+• Print on demand means no boxes of unsold books in the garage.
+• Writing for a child forces clarity. It would sharpen the site too.
+
+
+────────────────────────────────────────
+
+WHY NOT
+
+• It's a second job: lesson guides, sources, corrections, emails, sales tax, marketing.
+• Good free material already exists (Hillsdale's K–12 history, the Bill of Rights Institute).
+• The Tuttle Twins already own much of the "liberty books for kids" shelf.
+• The money is likely small (see Printing and money).
+• Your name goes on a children's book about politics. People will come for it.
+• If it reads as indoctrination, it's the thing you accuse the Academy of, pointed the other way.
+• One compliment is encouragement, not demand. Demand is a parent you don't know asking for a copy.
+
+
+────────────────────────────────────────
+
+WHO, IN ORDER
+
+1. Homeschool families. Easiest door.
+2. Homeschool co-ops and microschools. One yes reaches several families.
+3. Classical charter schools and private Christian schools. Slower, but they like primary sources and the long Western story.
+4. Individual public high school teachers, as a free extra lesson. Not a purchase.
+5. Public school textbook adoption. Don't. State cycles, standards matching, committees.
+
+LIBERTARIANS
+They'll like the up/down axis. Many will part company with you on immigration: the moratorium and the Muslim lines in your essay, and probably the Leviathan's "imports the payers." Your closest audience is more likely classical-education and conservative homeschoolers.
+
+THE ACADEMY
+Expect hostility to parts of it. The bigger risk is being ignored.
+An attack only helps you if every fact survives it.
+
+STATE MONEY (later, if ever)
+Some states let families spend education savings accounts on curriculum. Each has its own rules, and one vendor reports registration taking months.
+
+
+────────────────────────────────────────
+
+THE BOOK: "Which Way Is Up?" (working title)
+
+Ages 7–10. One person walks through history, drawn as your March figures:
+bent under a chain, then a hoe, then a yoke, then upright with a hammer.
+
+Every page asks the same four questions:
+    What do you do all day?
+    Who decides?
+    Who keeps what you make?
+    Can you say no?
+
+• Ancient: you haul stone for a king you will never see.
+• Athens and Rome: some people vote. You are not one of them.
+• Middle Ages: you may not leave your lord's field.
+• Kings: you carry the load.
+• England, 1215–1689: people make the king obey rules.
+• 1776: you hold your own hammer. Not everyone yet.
+• 1865: more people get to hold it.
+• The turn: the serf is back, with a red star on his cap. He may not leave his farm.
+• Today: you carry a briefcase. Who decides now? Talk about it at dinner.
+• Last page: Which way is up?
+
+RULES FOR THE CHILDREN'S VERSION
+• No parties. No living politicians. No "Left" or "Right" as insults.
+• Ask, don't tell. Let the family reach the answer.
+• Tell the hard parts of your own side, slavery first.
+• Gentle on the horrors: a fence and a guard, not a body count.
+• A parent page at the back with sources.
+
+LEAVE OUT OF ANYTHING FOR SCHOOLS
+• The Spectrum's party labels ("Democrats, Progressives — not liberal!", "Uniparty RINOs").
+• The Fight section and the essay's closing arguments. Those are for adults who already chose.
+
+
+────────────────────────────────────────
+
+FIX BEFORE AN EDUCATOR SEES IT
+
+• The birth-rate claim. "And then a people is gone" says "Every people that took the road of the Left has paid this way." South Korea's rate was 0.80 in 2025 (preliminary). North Korea's was about 1.8 (UN estimate, 2023). A critic will lead with this, because South vs. North Korea is your own best example of freedom winning. Cut or narrow that sentence.
+SITE WORDING, checked November 28, 2026 (done November 28)
+[x] Left: "Every people that took the road of the Left has paid this way." → "Look at what the planners left behind."
+[x] Federal Register: "some 90,000 pages a year, every year" → "Even in 2025, a year of cutting, it ran past 60,000." Add 2024 and 2025 to its chart.
+[x] Social Security: 2033 → 2032 (2026 Trustees Report).
+[x] Debt record: "before 2030" → "in 2030" (CBO, February 2026).
+[x] Medicaid: "More than seventy million" → "About 66 million" (July 2026).
+[x] Births: "In 2024 it had 1.6, the lowest ever recorded." → "In 2024 it had 1.6, a record low, and births fell again in 2025."
+[x] Timeline: "his student Rudi Dutschke" is gone (Frankfurt card rewritten).
+
+• The 100 million figure. It follows Courtois and is debated. Say "estimates vary" in a parent or teacher guide.
+• Pictures. The site's pictures are sized for screens: the typical one is 675 pixels wide, about 2¼ inches in good print. The largest is about 4¼ inches. Print needs the larger originals.
+• Picture rights. 95 of 122 are public domain or CC0. 26 are CC BY or BY-SA (all need credit; the SA ones add share-alike terms). 1 is "copyrighted free use." Use public domain and CC0 in print.
+• Domain: liberalism-vs-collectivism.com is live.
+[ ] Link previews still point at the netlify.app address.
+
+
+────────────────────────────────────────
+
+PRINTING AND MONEY
+
+32 pages, 8.5 × 8.5, full color, per copy (from third-party guides; check the printers' own calculators):
+    Paperback   about $4.20–4.45 (Amazon KDP or IngramSpark)
+    Hardcover   about $9.90 (IngramSpark). KDP won't do a hardcover this short.
+
+Example, a $14 paperback:
+    Sold by you:            about $9.50 left, before shipping and fees
+    Sold through stores:    about $1.85 left (at a 55% trade discount)
+
+So: paperback first, sell it from your own site, think of it as a mission that might pay for itself.
+
+The biggest cost would be an illustrator. You may not need one. The March figures are a style already.
+
+
+────────────────────────────────────────
+
+THE PLAN
+
+[ ] Draft 16 pages, black and red, March figures. A booklet now, the picture book's storyboard later.
+[ ] Print 10 at a copy shop.
+[ ] Read it with 5 families, at least 3 who aren't your friends. Watch the child, not the parent.
+[ ] Ask each parent: what would you pay? Who else would want this?
+[ ] Fix what bored or confused them.
+[ ] Offer a free printable version on the site and count downloads in /stats.
+[ ] Only then: illustrate fully, order a print-on-demand proof, add a parent guide.
+
+GO / NO-GO
+Go if at least 3 of the 5 families want to keep it, and at least 1 asks for a copy for someone else.
+If not, you've spent a few weekends and the site is better for it.
+
+LATER
+A single 45-minute high school lesson on Communism in the 20th century, sober and sourced. That's where the state requirements are. Others already supply it (the Victims of Communism Memorial Foundation, for one), so yours would need the freedom axis to stand out.
+
+
+────────────────────────────────────────
+
+SOURCES (looked up November 28, 2026; mostly secondary, so check before relying on any)
+
+• Homeschool numbers: https://chalklens.org/how-many-americans-were-homeschooled/
+• Education Department letter: https://www.ed.gov/about/news/press-release/us-department-of-education-calls-schools-strengthen-education-history-and-dangers-of-communism-and-socialism
+• Florida: https://www.clickorlando.com/news/florida/2025/11/08/failed-ideology-desantis-celebrates-as-this-new-class-comes-to-florida-schools-next-year/
+• Tennessee: https://www.nashvillescene.com/news/citylimits/tennessee-victims-communism-day/article_880c0b26-4f62-424c-98b9-0536e924d97e.html
+• Other states: https://www.badgerinstitute.org/is-it-time-for-wisconsin-to-teach-students-about-the-dangers-of-communism/
+• Tuttle Twins: https://theboringmagazine.com/how-tuttle-twins-fits-into-the-broader-shift-toward-family-centered-education/
+• Free curricula: https://www.civicsrenewalnetwork.org/featured/resources-for-learning-at-home/
+• Print costs: https://authorwings.com/guides/kdp-vs-ingramspark/
+• Education savings accounts: https://www.homeschooldavinci.com/blog/texas-esa-homeschool-curriculum
+• South Korea, 2025: https://www.bloomberg.com/news/articles/2026-02-25/south-korea-s-baby-bump-extends-into-second-year-offering-hope
+• North Korea estimate: https://www.koreatimes.co.kr/foreignaffairs/northkorea/20231229/nks-total-fertility-rate-estimated-at-138-far-lower-than-un-estimate-bok-report

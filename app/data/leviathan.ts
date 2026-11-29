@@ -87,12 +87,12 @@ export const steps: LeviathanStep[] = [
     id: 'grows',
     kicker: 'The ratchet',
     title: 'It grows.',
-    text: 'Every crisis is a reason to grow, and no crisis is ever a reason to shrink. War, depression, recession, pandemic: the state swells for the emergency and never goes all the way back down. Its rulebook grows faster than its budget. The Federal Register, where new federal rules are printed, ran to 2,620 pages in 1936. It now runs to some 90,000 pages a year, every year, written by people nobody elected.',
+    text: 'Every crisis is a reason to grow, and no crisis is ever a reason to shrink. War, depression, recession, pandemic: the state swells for the emergency and never goes all the way back down. Its rulebook grows faster than its budget. The Federal Register, where new federal rules are printed, ran to 2,620 pages in 1936. Even in 2025, a year of cutting, it ran past 60,000, written by people nobody elected.',
     scene: { giant: 0.62, absorbed: 28, taken: 0 },
     stat: {
       label: 'The Federal Register',
-      value: '≈ 90,000',
-      unit: 'pages printed in a year (2023)',
+      value: '≈ 61,000',
+      unit: 'pages printed in a year (2025)',
       series: [
         [1936, 2620],
         [1950, 9562],
@@ -107,9 +107,11 @@ export const steps: LeviathanStep[] = [
         [2016, 97110],
         [2020, 87352],
         [2023, 90402],
+        [2024, 107262],
+        [2025, 61461],
       ],
       source:
-        'Office of the Federal Register. Note the dip: Reagan cut it nearly in half.',
+        'Office of the Federal Register; 2025 as reported by the Competitive Enterprise Institute. Note the dip: Reagan cut it nearly in half.',
     },
   },
   {
@@ -139,7 +141,7 @@ export const steps: LeviathanStep[] = [
     id: 'dependent',
     kicker: 'The hand that feeds',
     title: 'It makes us dependent.',
-    text: 'Each check makes a constituent, and each constituent is a vote for more checks. In 1929 about one dollar in a hundred of Americans’ personal income came from a government transfer. Today it is nearly one in five. More than seventy million people are on Medicaid. Once that many people depend on a program, no politician dares touch it, and the strings run both ways: the voter is tied to the state, and the party that grows the state is tied to the voter it has bought.',
+    text: 'Each check makes a constituent, and each constituent is a vote for more checks. In 1929 about one dollar in a hundred of Americans’ personal income came from a government transfer. Today it is nearly one in five. About 66 million people are on Medicaid. Once that many people depend on a program, no politician dares touch it, and the strings run both ways: the voter is tied to the state, and the party that grows the state is tied to the voter it has bought.',
     scene: { giant: 1, absorbed: 78, taken: 0 },
     stat: {
       label: 'Government transfers',
@@ -190,7 +192,7 @@ export const steps: LeviathanStep[] = [
     id: 'cradles',
     kicker: 'The empty nursery',
     title: 'Then we stop having children.',
-    text: 'Children were once how you were cared for in old age. Now the state promises to do it, and economists have measured what follows: the bigger the public pension, the fewer the babies. Add a culture that treats a family as a cost and a career as the point, and the cradles empty. A people needs 2.1 children per woman to replace itself. America had 3.7 in 1957. In 2024 it had 1.6, the lowest ever recorded.',
+    text: 'Children were once how you were cared for in old age. Now the state promises to do it, and economists have measured what follows: the bigger the public pension, the fewer the babies. Add a culture that treats a family as a cost and a career as the point, and the cradles empty. A people needs 2.1 children per woman to replace itself. America had 3.7 in 1957. In 2024 it had 1.6, a record low, and births fell again in 2025.',
     scene: { giant: 1, absorbed: 90, taken: 0 },
     stat: {
       label: 'Children per woman',
@@ -220,7 +222,7 @@ export const steps: LeviathanStep[] = [
     id: 'whopays',
     kicker: 'The arithmetic',
     title: 'Who pays for the Leviathan?',
-    text: 'Social Security and Medicare are not savings accounts. Today’s workers pay today’s retirees, which works only while there are many more of the first than the second. In 1950 sixteen workers paid in for every person drawing benefits. Today it is fewer than three, falling toward two. The Trustees say the retirement trust fund runs dry in 2033, and when it does the law cuts every check by more than a fifth. A pyramid needs a wide base, and ours is narrowing.',
+    text: 'Social Security and Medicare are not savings accounts. Today’s workers pay today’s retirees, which works only while there are many more of the first than the second. In 1950 sixteen workers paid in for every person drawing benefits. Today it is fewer than three, falling toward two. The Trustees say the retirement trust fund runs dry in 2032, and when it does the law cuts every check by more than a fifth. A pyramid needs a wide base, and ours is narrowing.',
     scene: { giant: 1, absorbed: 96, taken: 0 },
     stat: {
       label: 'Workers per retiree',
@@ -242,7 +244,8 @@ export const steps: LeviathanStep[] = [
         [2035, 2.3],
       ],
       max: 18,
-      source: 'Social Security Trustees Report, 2025. Dashed: projected.',
+      source:
+        'Social Security Trustees Reports: ratios 2025, trust-fund date 2026. Dashed: projected.',
     },
   },
   {
@@ -302,7 +305,7 @@ export const steps: LeviathanStep[] = [
     id: 'weight',
     kicker: '“Will no one rid me of this meddlesome debt?”',
     title: 'The weight.',
-    text: 'A machine this size costs more than any people will agree to pay in taxes, so it borrows. The federal debt passed $38 trillion in October 2025. Interest alone now costs more than the entire defense budget, and the Congressional Budget Office expects the debt to break its all-time record, set at the end of the Second World War, before 2030, this time with no war to end. Every indebted Leviathan finds the same knight in the end: the printing press. Rome clipped its coins. Revolutionary France printed assignats. In 2022 American prices rose 9.1% in a year.',
+    text: 'A machine this size costs more than any people will agree to pay in taxes, so it borrows. The federal debt passed $38 trillion in October 2025. Interest alone now costs more than the entire defense budget, and the Congressional Budget Office expects the debt to break its all-time record, set at the end of the Second World War, in 2030, this time with no war to end. Every indebted Leviathan finds the same knight in the end: the printing press. Rome clipped its coins. Revolutionary France printed assignats. In 2022 American prices rose 9.1% in a year.',
     scene: { giant: 1, absorbed: 110, taken: 16 },
     stat: {
       label: 'Federal debt held by the public',
@@ -368,7 +371,7 @@ export const steps: LeviathanStep[] = [
     id: 'extinction',
     kicker: 'Like locusts',
     title: 'And then a people is gone.',
-    text: 'The newcomers have the children we stopped having, for a while. Within a generation or two their families shrink to match, and the machine moves on to the next people, and the next. A culture is thousands of years of songs, prayers and stories handed down from parent to child. Stop handing it down and it is gone in a few generations, and the land passes to whoever is still having children. Every people that took the road of the Left has paid this way. China, after the one-child policy, is down to one child per woman and shrinking. Bulgaria has lost more than a quarter of its people since 1988. North Korea traded an ancient culture for the worship of one family. No culture on earth deserves to be erased, ours or any other.',
+    text: 'The newcomers have the children we stopped having, for a while. Within a generation or two their families shrink to match, and the machine moves on to the next people, and the next. A culture is thousands of years of songs, prayers and stories handed down from parent to child. Stop handing it down and it is gone in a few generations, and the land passes to whoever is still having children. Look at what the planners left behind. China, after the one-child policy, is down to one child per woman and shrinking. Bulgaria has lost more than a quarter of its people since 1988. North Korea traded an ancient culture for the worship of one family. No culture on earth deserves to be erased, ours or any other.',
     scene: { giant: 1, absorbed: 110, taken: 16 },
     stat: {
       label: 'Children per woman, China',
