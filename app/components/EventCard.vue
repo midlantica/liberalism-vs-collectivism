@@ -144,6 +144,10 @@
         :title="picture.credit"
         loading="lazy"
       />
+      <blockquote v-if="event.quote" class="pull">
+        <p>"{{ event.quote.text }}"</p>
+        <cite>{{ event.quote.who }}</cite>
+      </blockquote>
       <p class="blurb">{{ typo(event.blurb) }}</p>
       <p v-if="event.source" class="source">{{ typo(event.source) }}</p>
     </article>
@@ -405,6 +409,34 @@
     letter-spacing: -0.01em;
     /* no last line left with a single word on it */
     text-wrap: pretty;
+  }
+
+  /* the words that make a card a headline (straight quotes: the face draws
+     curly ones like accents) */
+  .pull {
+    margin: 0.9rem 0 0.2rem;
+    padding-left: 0.85rem;
+    border-left: 3px solid var(--era-accent);
+  }
+  .pull p {
+    margin: 0;
+    font-family: var(--font-headline);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--era-text);
+    text-wrap: balance;
+  }
+  .pull cite {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--era-muted);
   }
 
   .source {

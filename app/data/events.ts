@@ -38,6 +38,8 @@ export interface TimelineEvent {
   image?: string
   /** Optional citation, shown small under the blurb — use it for any number */
   source?: string
+  /** Optional pull quote, set large on the card: for the moments that earn it */
+  quote?: { text: string; who: string }
 }
 
 export const events: TimelineEvent[] = [
@@ -313,6 +315,20 @@ export const events: TimelineEvent[] = [
     icon: '🏹',
   },
   {
+    id: 'leon-cortes',
+    year: 1188,
+    yearLabel: '1188',
+    era: 'medieval',
+    track: 'world',
+    title: 'The Cortes of León',
+    blurb: 'A young king, Alfonso IX, needs support and summons townsmen to sit with his bishops and nobles. His decrees promise a hearing at law, the safety of home and property, and a say before war. Magna Carta is still twenty-seven years away. The parliament has a Spanish ancestor.',
+    category: 'liberty',
+    freedom: 30,
+    magnitude: 2,
+    icon: '🦁',
+    source: 'UNESCO, Memory of the World, calls the Decreta of León of 1188 the oldest documentary record of the European parliamentary system.',
+  },
+  {
     id: 'magna-carta',
     year: 1215,
     yearLabel: '1215',
@@ -334,7 +350,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: "De Montfort's Parliament",
     blurb:
-      "For the first time, commoners — knights and burgesses — are summoned to consent to the king's business. The Commons is born. Kings will spend the next four centuries regretting it.",
+      "For the first time in England, commoners — knights and burgesses — are summoned to consent to the king's business. The Commons is born. Kings will spend the next four centuries regretting it.",
     category: 'liberty',
     freedom: 32,
     magnitude: 2,
@@ -385,6 +401,19 @@ export const events: TimelineEvent[] = [
     icon: '🖨️',
   },
   {
+    id: 'pico',
+    year: 1486,
+    yearLabel: '1486',
+    era: 'earlymodern',
+    track: 'world',
+    title: 'Pico and the Dignity of Man',
+    blurb: 'A young Italian scholar writes a speech to open a debate on nine hundred theses. Its claim: every other creature has a fixed nature, but man is left free to make of himself what he chooses. The Renaissance in a sentence. The pope condemns theses, the debate never happens, and the speech is printed only after its author is dead.',
+    category: 'idea',
+    freedom: 40,
+    magnitude: 2,
+    icon: '🪞',
+  },
+  {
     id: 'exploration',
     year: 1492,
     yearLabel: '1492',
@@ -425,6 +454,19 @@ export const events: TimelineEvent[] = [
     freedom: 35,
     magnitude: 3,
     icon: '🔨',
+  },
+  {
+    id: 'salamanca',
+    year: 1539,
+    yearLabel: '1500s',
+    era: 'earlymodern',
+    track: 'world',
+    title: 'The School of Salamanca',
+    blurb: 'Spanish theologians ask hard questions of their own empire. Francisco de Vitoria argues that the peoples of the Americas were true owners of their property and their own affairs. Later Juan de Mariana attacks the king for debasing the coinage, and is arrested for it. Even a crown has limits.',
+    category: 'idea',
+    freedom: 36,
+    magnitude: 2,
+    icon: '🏫',
   },
   {
     id: 'dutch-republic',
@@ -476,7 +518,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The English Civil War',
     blurb:
-      'Parliament goes to war with its king and wins. At Putney, common soldiers debate whether the poorest man in England has a life to live as the greatest. Charles I loses his head; Cromwell becomes a tyrant anyway. Hard lessons, thoroughly learned.',
+      'Parliament goes to war with its king and wins. Charles I loses his head; Cromwell becomes a tyrant anyway. Hard lessons, thoroughly learned.',
     category: 'war',
     freedom: 35,
     magnitude: 3,
@@ -499,6 +541,21 @@ export const events: TimelineEvent[] = [
 
   // ═════════════════════════════ THE ENLIGHTENMENT ═════════════════════════
   {
+    id: 'putney',
+    year: 1647,
+    yearLabel: '1647',
+    era: 'earlymodern',
+    track: 'world',
+    title: 'The Putney Debates',
+    blurb: 'In a church by the Thames, the army that beat the king sits down to argue how England should be governed. Soldiers and Levellers press for consent, equal law, freedom of conscience and a far wider vote. Cromwell\'s son-in-law, Henry Ireton, answers that only men of property have a fixed interest in the kingdom. The question of this whole timeline, argued out loud and written down: who rules?',
+    category: 'liberty',
+    freedom: 46,
+    magnitude: 3,
+    icon: '🗣️',
+    quote: { text: 'For really I think that the poorest he that is in England hath a life to live, as the greatest he.', who: 'Colonel Thomas Rainsborough' },
+    source: 'Colonel Rainsborough, October 1647, from the record of the debates (Worcester College, Oxford, MS 65), spelling modernised.',
+  },
+  {
     id: 'hobbes',
     year: 1651,
     yearLabel: '1651',
@@ -513,6 +570,19 @@ export const events: TimelineEvent[] = [
     icon: '🐋',
   },
   {
+    id: 'amsterdam',
+    year: 1670,
+    yearLabel: '1600s',
+    era: 'enlightenment',
+    track: 'world',
+    title: 'Amsterdam, the Refuge',
+    blurb: 'Across much of Europe the ruler chooses the faith. Dutch presses print what others will not. Grotius argues that the seas are free to all. Spinoza argues that a free state lets people think what they like and say what they think. Locke, in exile there, writes on toleration.',
+    category: 'liberty',
+    freedom: 52,
+    magnitude: 2,
+    icon: '📰',
+  },
+  {
     id: 'glorious-revolution',
     year: 1688,
     yearLabel: '1688',
@@ -520,7 +590,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Glorious Revolution',
     blurb:
-      "England fires another king — this time without a war — and hires a replacement on conditions. The message to every future monarch: you serve at Parliament's pleasure.",
+      "England fires another king — almost without a fight on English soil — and hires a replacement on conditions: a Dutchman, William of Orange, who arrived with an army. The message to every future monarch: you serve at Parliament's pleasure.",
     category: 'liberty',
     freedom: 52,
     magnitude: 3,
@@ -1325,6 +1395,19 @@ export const events: TimelineEvent[] = [
     magnitude: 3,
     icon: '⚙️',
     source: 'Matthew Boulton to James Boswell, 1776.',
+  },
+  {
+    id: 'cadiz',
+    year: 1812,
+    yearLabel: '1812',
+    era: 'industrial',
+    track: 'world',
+    title: 'Cádiz and the Word "Liberal"',
+    blurb: 'With Napoleon\'s armies across Spain, a parliament meets in the besieged port of Cádiz and writes a constitution: sovereignty belongs to the nation, powers are divided, the press is free. It is here that "liberal" first becomes the name of a political side. Two years later the king tears it up.',
+    category: 'liberty',
+    freedom: 55,
+    magnitude: 2,
+    icon: '🇪🇸',
   },
   {
     id: 'railway',

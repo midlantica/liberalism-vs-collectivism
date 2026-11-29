@@ -14,6 +14,241 @@ export interface Mark {
 }
 
 export const marks: Record<string, Mark> = {
+  'leon-cortes': {
+    kind: 'torch',
+    title: 'Spark: the Cortes of León, 1188',
+    rows: [
+      {
+        label: 'Before',
+        text: ['Kings took counsel from bishops and nobles.'],
+      },
+      {
+        label: 'The spark',
+        text: [
+          'Alfonso IX called representatives of the towns to sit with them.',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          "Decrees protecting home and property, the right to seek justice, and the king's duty to consult the Cortes before going to war.",
+        ],
+      },
+      {
+        label: 'Not yet',
+        text: [
+          'These meetings were exceptional. Commoners did not yet sit regularly.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'The Decreta of León, UNESCO',
+        url: 'https://en.unesco.org/memoryoftheworld/registry/251',
+      },
+      {
+        name: 'The Cortes of León',
+        url: 'https://en.wikipedia.org/wiki/Cortes_of_Le%C3%B3n_of_1188',
+      },
+    ],
+  },
+  pico: {
+    kind: 'torch',
+    title: 'Spark: the Dignity of Man, 1486',
+    rows: [
+      { label: 'Before', text: ["Birth and rank fixed a person's place."] },
+      {
+        label: 'The spark',
+        text: [
+          'In the speech, God tells Adam that, unlike every other creature, Adam has no fixed nature and may become what Adam chooses.',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: ["The idea that a person's worth lies in the power to choose."],
+      },
+      {
+        label: 'Who tried to put it out',
+        text: [
+          'Pope Innocent VIII condemned theses the speech was written to open. Pico fled to France and was arrested there.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'Pico, Stanford Encyclopedia',
+        url: 'https://plato.stanford.edu/entries/pico-della-mirandola/',
+      },
+      {
+        name: 'The Oration',
+        url: 'https://en.wikipedia.org/wiki/Oration_on_the_Dignity_of_Man',
+      },
+    ],
+  },
+  salamanca: {
+    kind: 'torch',
+    title: 'Spark: Salamanca, 1500s',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          'Spain had conquered much of the Americas and was taking what it found.',
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          'Vitoria argued in 1539 that the native peoples were true owners of their property and their own affairs.',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          "A language of natural rights and limits on power. Mariana turned it on the king's own coinage.",
+        ],
+      },
+      {
+        label: 'Who tried to put it out',
+        text: [
+          'Mariana was arrested in 1609, and copies of the tract were taken out of circulation.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'School of Salamanca, Stanford Encyclopedia',
+        url: 'https://plato.stanford.edu/entries/school-salamanca/',
+      },
+      {
+        name: 'Juan de Mariana',
+        url: 'https://en.wikipedia.org/wiki/Juan_de_Mariana',
+      },
+    ],
+  },
+  putney: {
+    kind: 'torch',
+    title: 'Spark: the Putney Debates, 1647',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          "Kings claimed to rule by God's appointment, and the vote belonged to men of property.",
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          'Colonel Rainsborough: "For really I think that the poorest he that is in England hath a life to live, as the greatest he."',
+          '"Every man that is to live under a government ought first by his own consent to put himself under that government."',
+        ],
+      },
+      {
+        label: 'The other side',
+        text: [
+          'Henry Ireton: no one has a right to a share in the affairs of the kingdom "that hath not a permanent fixed interest in this kingdom."',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          'Government by consent, equal law and liberty of conscience, argued aloud by soldiers and officers face to face.',
+        ],
+      },
+      {
+        label: 'Who tried to put it out',
+        text: [
+          'The generals closed the debate. Private Richard Arnold was shot at Corkbush Field that November, and the record lay forgotten until 1890.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'The Putney Debates',
+        url: 'https://en.wikipedia.org/wiki/Putney_Debates',
+      },
+      {
+        name: 'The Corkbush Field mutiny',
+        url: 'https://en.wikipedia.org/wiki/Corkbush_Field_mutiny',
+      },
+    ],
+  },
+  amsterdam: {
+    kind: 'torch',
+    title: 'Spark: Amsterdam, the refuge',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          'Across much of Europe the ruler chose the religion, and the censor chose the books.',
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          "Spinoza's Theological-Political Treatise of 1670: in a free state people may think what they like and say what they think.",
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          'Grotius had argued the seas are free to all, and Locke wrote on toleration while in exile there.',
+        ],
+      },
+      {
+        label: 'Who tried to put it out',
+        text: [
+          "Grotius was imprisoned and escaped in a chest of books. Spinoza's treatise was banned in 1674.",
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: "Spinoza's treatise",
+        url: 'https://en.wikipedia.org/wiki/Tractatus_Theologico-Politicus',
+      },
+      {
+        name: 'Hugo Grotius',
+        url: 'https://en.wikipedia.org/wiki/Hugo_Grotius',
+      },
+    ],
+  },
+  cadiz: {
+    kind: 'torch',
+    title: 'Spark: the Cortes of Cádiz, 1812',
+    rows: [
+      { label: 'Before', text: ['An absolute monarchy, then a French army.'] },
+      {
+        label: 'The spark',
+        text: [
+          'A constitution: sovereignty in the nation, separated powers, a free press.',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: ['The word "liberal" as the name of a political side.'],
+      },
+      {
+        label: 'What it left out',
+        text: ['Roman Catholicism remained the only legal religion.'],
+      },
+      {
+        label: 'Who tried to put it out',
+        text: [
+          'Ferdinand VII abolished it in 1814 and arrested leading liberals. An army mutiny brought it back in 1820.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'The Constitution of 1812',
+        url: 'https://en.wikipedia.org/wiki/Spanish_Constitution_of_1812',
+      },
+      {
+        name: 'Spanish liberalism',
+        url: 'https://en.wikipedia.org/wiki/Spanish_liberalism',
+      },
+    ],
+  },
   'roman-republic': {
     kind: 'torch',
     title: 'Spark: the Roman Republic, 509 BC',

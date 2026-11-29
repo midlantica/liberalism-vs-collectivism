@@ -30,7 +30,7 @@ AGREE
 
 PARTLY
 [ ] Bismarck: you give two motives already. Quoting Bismarck would beat paraphrasing (find the source first).
-[ ] Glorious Revolution: "without a war" is true of England, not Ireland or Scotland. Say "in England".
+[x] Glorious Revolution: "without a war" is true of England, not Ireland or Scotland. Say "in England". (done November 28)
 
 DISAGREE
 • Christianity: your card says the idea was "planted," not that rights followed at once. Leave it.
@@ -64,9 +64,9 @@ ITS ADDITIONS
 Worth it, in this order:
 [ ] 1850 Bastiat, The Law. Legal plunder is your argument exactly.
 [ ] 1859 Mill, On Liberty. Tyranny of the majority, linking back to Socrates.
-[ ] 1647 Levellers. You already mention Putney.
+[x] 1647 Levellers. Putney has its own card now (done November 28).
 [ ] 1792 Wollstonecraft.
-Later: Salamanca. The Calculus of Consent belongs in a reading list.
+Salamanca: done November 28, with León, Pico, Amsterdam and Cádiz. The Calculus of Consent belongs in a reading list.
 [ ] A reading list on the Sources page. Cheap and adds weight.
 
 Do the eight gap events first (Florida-Alignment.txt).
