@@ -66,7 +66,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Egypt Unified Under the Pharaohs',
     blurb:
-      'The pharaoh is not merely a king — he is a living god. No one beneath him is free, so the land, the grain and the labour are all the state\'s. Three thousand years of divine Monarchy begin. It works magnificently. For the pharaoh.',
+      "The pharaoh is not merely a king — he is a living god. No one beneath him is free, so the land, the grain and the labour are all the state's. Three thousand years of divine Monarchy begin. It works magnificently. For the pharaoh.",
     category: 'tyranny',
     freedom: 3,
     magnitude: 3,
@@ -102,6 +102,63 @@ export const events: TimelineEvent[] = [
   },
 
   // ═════════════════════════════ THE CLASSICAL AGE ═════════════════════════
+  {
+    id: 'deuteronomy',
+    year: -622,
+    yearLabel: '7th century BC',
+    era: 'classical',
+    track: 'world',
+    title: 'A King Under the Law',
+    blurb:
+      'In Babylon the king handed down the law. Israel\'s law binds the king. Deuteronomy forbids him to pile up horses, wives, silver or gold, and orders him to copy out the law in his own hand and read it all his life, "that his heart be not lifted up above his brethren." Beside it stands the prophet Samuel\'s warning of what a king will take.',
+    category: 'idea',
+    freedom: 16,
+    magnitude: 2,
+    icon: '📜',
+    quote: {
+      text: 'He will take your sons… And he will take your fields, and your vineyards, and your oliveyards… He will take the tenth of your sheep: and ye shall be his servants.',
+      who: 'The prophet Samuel, warning Israel against a king',
+    },
+    source:
+      "Deuteronomy 17:14–20; 1 Samuel 8:11–17 (King James Version). Many scholars link Deuteronomy to King Josiah's reform of about 622 BC (2 Kings 22).",
+  },
+  {
+    id: 'solon',
+    year: -594,
+    yearLabel: '594 BC',
+    era: 'classical',
+    track: 'world',
+    title: 'Solon Frees the Debt Slaves',
+    blurb:
+      "Athens is close to civil war. Poor farmers who borrowed against their own bodies are being enslaved, some sold abroad. Solon, made archon to settle it, cancels the debts, frees the debt slaves and bans any loan secured on a person. He sets the laws up in public, lets any citizen go to court for someone wronged, and has the archons swear to obey the laws. A free man's body is no longer collateral.",
+    category: 'liberty',
+    freedom: 28,
+    magnitude: 2,
+    icon: '🔓',
+    quote: {
+      text: "And those that here in vilest slavery crouched 'neath a master's frown, I set them free.",
+      who: 'Solon, in his own verse',
+    },
+    source:
+      "Aristotle, The Athenian Constitution 2–12 (Kenyon translation), which quotes Solon's poem.",
+  },
+  {
+    id: 'twelve-tables',
+    year: -451,
+    yearLabel: '451–450 BC',
+    era: 'classical',
+    track: 'world',
+    title: 'The Twelve Tables',
+    blurb:
+      "Rome's plebeians have had enough of consuls whose power, a tribune says, is almost harsher than the kings' was. After a decade of agitation they force the law into writing: twelve tables, engraved in bronze and set up in public, one written law for patrician and plebeian alike. Two clauses lay down the rule of law itself. No law may be aimed at a single person, and no citizen's life may be decided except by the full assembly of the people.",
+    category: 'liberty',
+    freedom: 34,
+    magnitude: 3,
+    icon: '🪧',
+    source:
+      'Livy, History of Rome 3.9, 3.34, 3.57; Twelve Tables IX.1–2, as given by Cicero, On the Laws 3.44.',
+  },
+
   {
     id: 'olympiad',
     year: -776,
@@ -243,6 +300,26 @@ export const events: TimelineEvent[] = [
     icon: '✝️',
   },
   {
+    id: 'ambrose',
+    year: 390,
+    yearLabel: '390 AD',
+    era: 'classical',
+    track: 'world',
+    title: 'An Emperor Does Penance',
+    blurb:
+      "Rioters in Thessalonica kill one of the emperor's commanders, and Theodosius has the city's people cut down in reprisal. It is said seven thousand died. Ambrose, bishop of Milan, refuses him communion until he repents. The ruler of the Roman world does public penance and, by one account, decrees that death sentences must wait thirty days, so that reason can judge what anger ordered. The church has become a check on power. It is also becoming a power: ten years earlier, this same emperor made its faith compulsory.",
+    category: 'liberty',
+    freedom: 22,
+    magnitude: 2,
+    icon: '⛪',
+    quote: {
+      text: 'The Emperor is within the Church, not above it.',
+      who: 'Ambrose, bishop of Milan, 386',
+    },
+    source:
+      'Theodoret, Church History 5.17; Ambrose, Letter 51 and Sermon against Auxentius 36 (NPNF translations); Theodosian Code 16.1.2 (380).',
+  },
+  {
     id: 'rome-falls',
     year: 476,
     yearLabel: '476 AD',
@@ -255,6 +332,12 @@ export const events: TimelineEvent[] = [
     freedom: 8,
     magnitude: 3,
     icon: '🏚️',
+    quote: {
+      text: 'Justice being taken away, then, what are kingdoms but great robberies? For what are robberies themselves, but little kingdoms?',
+      who: 'Augustine, The City of God, 426',
+    },
+    source:
+      'Augustine, The City of God 4.4 (Dods translation), begun after the sack of Rome in 410.',
   },
 
   // ═════════════════════════════ THE MIDDLE AGES ═══════════════════════════
@@ -321,12 +404,14 @@ export const events: TimelineEvent[] = [
     era: 'medieval',
     track: 'world',
     title: 'The Cortes of León',
-    blurb: 'A young king, Alfonso IX, needs support and summons townsmen to sit with his bishops and nobles. His decrees promise a hearing at law, the safety of home and property, and a say before war. Magna Carta is still twenty-seven years away. The parliament has a Spanish ancestor.',
+    blurb:
+      'A young king, Alfonso IX, needs support and summons townsmen to sit with his bishops and nobles. His decrees promise a hearing at law, the safety of home and property, and a say before war. Magna Carta is still twenty-seven years away. The parliament has a Spanish ancestor.',
     category: 'liberty',
     freedom: 30,
     magnitude: 2,
     icon: '🦁',
-    source: 'UNESCO, Memory of the World, calls the Decreta of León of 1188 the oldest documentary record of the European parliamentary system.',
+    source:
+      'UNESCO, Memory of the World, calls the Decreta of León of 1188 the oldest documentary record of the European parliamentary system.',
   },
   {
     id: 'magna-carta',
@@ -407,7 +492,8 @@ export const events: TimelineEvent[] = [
     era: 'earlymodern',
     track: 'world',
     title: 'Pico and the Dignity of Man',
-    blurb: 'A young Italian scholar writes a speech to open a debate on nine hundred theses. Its claim: every other creature has a fixed nature, but man is left free to make of himself what he chooses. The Renaissance in a sentence. The pope condemns theses, the debate never happens, and the speech is printed only after its author is dead.',
+    blurb:
+      'A young Italian scholar writes a speech to open a debate on nine hundred theses. Its claim: every other creature has a fixed nature, but man is left free to make of himself what he chooses. The Renaissance in a sentence. The pope condemns theses, the debate never happens, and the speech is printed only after its author is dead.',
     category: 'idea',
     freedom: 40,
     magnitude: 2,
@@ -462,7 +548,8 @@ export const events: TimelineEvent[] = [
     era: 'earlymodern',
     track: 'world',
     title: 'The School of Salamanca',
-    blurb: 'Spanish theologians ask hard questions of their own empire. Francisco de Vitoria argues that the peoples of the Americas were true owners of their property and their own affairs. Later Juan de Mariana attacks the king for debasing the coinage, and is arrested for it. Even a crown has limits.',
+    blurb:
+      'Spanish theologians ask hard questions of their own empire. Francisco de Vitoria argues that the peoples of the Americas were true owners of their property and their own affairs. Later Juan de Mariana attacks the king for debasing the coinage, and is arrested for it. Even a crown has limits.',
     category: 'idea',
     freedom: 36,
     magnitude: 2,
@@ -547,13 +634,18 @@ export const events: TimelineEvent[] = [
     era: 'earlymodern',
     track: 'world',
     title: 'The Putney Debates',
-    blurb: 'In a church by the Thames, the army that beat the king sits down to argue how England should be governed. Soldiers and Levellers press for consent, equal law, freedom of conscience and a far wider vote. Cromwell\'s son-in-law, Henry Ireton, answers that only men of property have a fixed interest in the kingdom. The question of this whole timeline, argued out loud and written down: who rules?',
+    blurb:
+      "In a church by the Thames, the army that beat the king sits down to argue how England should be governed. Soldiers and Levellers press for consent, equal law, freedom of conscience and a far wider vote. Cromwell's son-in-law, Henry Ireton, answers that only men of property have a fixed interest in the kingdom. The question of this whole timeline, argued out loud and written down: who rules?",
     category: 'liberty',
     freedom: 46,
     magnitude: 3,
     icon: '🗣️',
-    quote: { text: 'For really I think that the poorest he that is in England hath a life to live, as the greatest he.', who: 'Colonel Thomas Rainsborough' },
-    source: 'Colonel Rainsborough, October 1647, from the record of the debates (Worcester College, Oxford, MS 65), spelling modernised.',
+    quote: {
+      text: 'For really I think that the poorest he that is in England hath a life to live, as the greatest he.',
+      who: 'Colonel Thomas Rainsborough',
+    },
+    source:
+      'Colonel Rainsborough, October 1647, from the record of the debates (Worcester College, Oxford, MS 65), spelling modernised.',
   },
   {
     id: 'hobbes',
@@ -576,7 +668,8 @@ export const events: TimelineEvent[] = [
     era: 'enlightenment',
     track: 'world',
     title: 'Amsterdam, the Refuge',
-    blurb: 'Across much of Europe the ruler chooses the faith. Dutch presses print what others will not. Grotius argues that the seas are free to all. Spinoza argues that a free state lets people think what they like and say what they think. Locke, in exile there, writes on toleration.',
+    blurb:
+      'Across much of Europe the ruler chooses the faith. Dutch presses print what others will not. Grotius argues that the seas are free to all. Spinoza argues that a free state lets people think what they like and say what they think. Locke, in exile there, writes on toleration.',
     category: 'liberty',
     freedom: 52,
     magnitude: 2,
@@ -862,7 +955,7 @@ export const events: TimelineEvent[] = [
     blurb:
       'In a single year: a permanent federal income tax (top rate 7%) and a central bank. The two engines of unlimited government — the power to take and the power to print — are installed. Critics saw it coming. Justice Stephen Field, against an earlier income tax in 1895: "The present assault upon capital is but the beginning." By 1918 the top rate was 77%. Federal spending will grow a hundredfold.',
     source:
-      'Field, concurring in Pollock v. Farmers\' Loan & Trust Co., 1895, quoted in Ekirch, Cato Journal, 1981. Top rates: Tax Policy Center.',
+      "Field, concurring in Pollock v. Farmers' Loan & Trust Co., 1895, quoted in Ekirch, Cato Journal, 1981. Top rates: Tax Policy Center.",
     category: 'collectivist',
     freedom: 60,
     magnitude: 3,
@@ -1354,7 +1447,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Slavery Is Not Over',
     blurb:
-      "Some 50 million people are held in what the UN labour agency counts as modern slavery: forced labour and forced marriage. The highest rates are in North Korea, where the state itself is the master, then Eritrea and Mauritania. The oldest institution on Earth has never yet ended everywhere at once.",
+      'Some 50 million people are held in what the UN labour agency counts as modern slavery: forced labour and forced marriage. The highest rates are in North Korea, where the state itself is the master, then Eritrea and Mauritania. The oldest institution on Earth has never yet ended everywhere at once.',
     category: 'tyranny',
     freedom: 15,
     magnitude: 2,
@@ -1364,6 +1457,26 @@ export const events: TimelineEvent[] = [
   },
 
   // ══════════════ THE CRUSADES ══════════════
+  {
+    id: 'canossa',
+    year: 1077,
+    yearLabel: '1077',
+    era: 'medieval',
+    track: 'world',
+    title: 'Canossa: The King in the Snow',
+    blurb:
+      'Pope Gregory VII forbids kings to appoint bishops. Henry IV, king of Germany and emperor-to-be, calls him "not pope but false monk" and orders him down. Gregory excommunicates him, and Henry\'s princes start to desert him. So in January 1077 the king stands before the gate of Canossa, barefoot and in wool, for three days, until the pope lifts the ban. Neither man was fighting for anyone\'s freedom. Each wanted to be supreme. But the fight left Europe with two powers, each checking the other, and freedom grew in the gap between them.',
+    category: 'liberty',
+    freedom: 18,
+    magnitude: 2,
+    icon: '❄️',
+    quote: {
+      text: 'Having laid aside all the belongings of royalty, wretchedly, with bare feet and clad in wool, he continued for three days to stand before the gate of the castle.',
+      who: 'Pope Gregory VII, to the German princes, January 1077',
+    },
+    source:
+      'Gregory VII to the German princes, 28 January 1077; Henry IV to Gregory VII, 24 January 1076 (Henderson translations, Avalon Project and Fordham).',
+  },
   {
     id: 'crusades',
     year: 1095,
@@ -1403,7 +1516,8 @@ export const events: TimelineEvent[] = [
     era: 'industrial',
     track: 'world',
     title: 'Cádiz and the Word "Liberal"',
-    blurb: 'With Napoleon\'s armies across Spain, a parliament meets in the besieged port of Cádiz and writes a constitution: sovereignty belongs to the nation, powers are divided, the press is free. It is here that "liberal" first becomes the name of a political side. Two years later the king tears it up.',
+    blurb:
+      'With Napoleon\'s armies across Spain, a parliament meets in the besieged port of Cádiz and writes a constitution: sovereignty belongs to the nation, powers are divided, the press is free. It is here that "liberal" first becomes the name of a political side. Two years later the king tears it up.',
     category: 'liberty',
     freedom: 55,
     magnitude: 2,

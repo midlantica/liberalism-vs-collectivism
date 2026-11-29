@@ -108,7 +108,7 @@
     font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.5;
-    color: #e4ddcb;
+    color: #dfddd6;
   }
 
   /* one man per generation, shoulder to shoulder */

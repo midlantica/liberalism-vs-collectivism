@@ -129,7 +129,7 @@
     overflow: visible;
     border: 0;
     background: transparent;
-    color: #efe6d2;
+    color: var(--cream);
   }
   .save::backdrop {
     background: radial-gradient(
@@ -145,7 +145,7 @@
     flex-direction: column;
     align-items: center;
     padding: 1.1rem 1.25rem 1rem;
-    border: 1px solid rgba(232, 217, 168, 0.22);
+    border: 1px solid rgba(212, 161, 58, 0.22);
     border-radius: 14px;
     background: linear-gradient(165deg, #23201b 0%, #12100d 100%);
     box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.7);
@@ -158,7 +158,7 @@
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #e8d9a8;
+    color: var(--cream);
   }
   /* as large as the screen allows, leaving room for the title and buttons */
   .save-art {
@@ -184,10 +184,10 @@
     align-items: center;
     gap: 0.45rem;
     padding: 0.5rem 1rem 0.45rem;
-    border: 1px solid rgba(232, 217, 168, 0.45);
+    border: 1px solid rgba(212, 161, 58, 0.45);
     border-radius: 999px;
     background: none;
-    color: #efe6d2;
+    color: var(--cream);
     font-family: var(--font-ui);
     font-size: 0.8rem;
     font-weight: 600;
@@ -211,8 +211,8 @@
   }
   .save-btn:hover,
   .save-btn:focus-visible {
-    background: #e8d9a8;
-    border-color: #e8d9a8;
+    background: var(--gold);
+    border-color: var(--gold);
     color: #14120f;
     outline: none;
   }
@@ -245,7 +245,7 @@
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: rgba(239, 230, 210, 0.55);
+    color: rgba(243, 239, 228, 0.55);
     cursor: pointer;
     transition:
       color 0.2s ease,
@@ -263,7 +263,7 @@
   .save-close:hover,
   .save-close:focus-visible,
   .save-close:active {
-    color: #fff;
+    color: var(--cream);
     outline: none;
     filter: drop-shadow(0 0 3px var(--glow)) drop-shadow(0 0 9px var(--glow));
   }

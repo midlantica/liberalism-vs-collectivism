@@ -35,7 +35,7 @@
     font-family: var(--font-ui);
     font-size: 0.8rem;
     line-height: 1.5;
-    color: #aca594;
+    color: #a7a59e;
   }
   summary {
     cursor: pointer;
@@ -60,6 +60,6 @@
     margin-bottom: 0.35rem;
   }
   a {
-    color: #d0c9b8;
+    color: #cbc9c2;
   }
 </style>

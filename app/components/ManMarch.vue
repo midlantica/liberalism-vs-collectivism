@@ -42,12 +42,12 @@
      each stroke is see-through on its own, and darkens wherever a limb
      crosses the body */
   .man-march > * {
-    color: #bfb7a5;
+    color: #b9b7b0;
     opacity: 0.28;
   }
   .man-march > .lit,
   .man-march > .doubt {
-    color: #ece5d3;
+    color: var(--cream);
     opacity: 1;
   }
   .man-march > .party.lit,

@@ -6,7 +6,7 @@
       detail?: string
     }>(),
     {
-      accent: '#e8d9a8',
+      accent: '#d4a13a',
       detail: '',
     }
   )
@@ -58,7 +58,7 @@
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: 0.03em;
-    color: #ece5d3;
+    color: var(--cream);
   }
   .es-sub {
     font-family: var(--font-ui);

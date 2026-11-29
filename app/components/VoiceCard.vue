@@ -72,7 +72,7 @@
     overflow: visible;
     border: 0;
     background: transparent;
-    color: #efe6d2;
+    color: var(--cream);
   }
   .voice.is-state {
     --ring: #b23a3a;
@@ -152,7 +152,7 @@
     font-family: var(--font-ui);
     font-size: 0.85rem;
     letter-spacing: 0.1em;
-    color: #a9a191;
+    color: #a4a29b;
   }
   .voice-quote {
     margin: 1.1rem 0 0;
@@ -163,7 +163,7 @@
     font-family: var(--font-body);
     font-size: 1.05rem;
     line-height: 1.5;
-    color: #efe6d2;
+    color: var(--cream);
     /* no widows: even out the lines of a short quote… */
     text-wrap: balance;
   }
@@ -179,7 +179,7 @@
     font-size: 0.78rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #a9a191;
+    color: #a4a29b;
   }
 
   /* the close X: quiet until touched, then it glows in the side's colour */
@@ -195,7 +195,7 @@
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: rgba(239, 230, 210, 0.55);
+    color: rgba(243, 239, 228, 0.55);
     cursor: pointer;
     transition:
       color 0.2s ease,
@@ -213,7 +213,7 @@
   .voice-close:hover,
   .voice-close:focus-visible,
   .voice-close:active {
-    color: #fff;
+    color: var(--cream);
     outline: none;
     filter: drop-shadow(0 0 3px var(--glow)) drop-shadow(0 0 9px var(--glow));
   }

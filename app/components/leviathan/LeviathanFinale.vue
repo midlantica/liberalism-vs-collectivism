@@ -63,7 +63,7 @@
     <div ref="storyEl" class="story">
       <header class="story-head">
         <p class="story-kicker">After the slide</p>
-        <h2 class="story-title">The Leviathan</h2>
+        <h2 class="story-title">The giant, unchained.</h2>
         <p class="story-lede">
           In 1651 Thomas Hobbes drew the state as a giant crowned man whose body
           is made of his subjects. He called it Leviathan, and he meant it as a
@@ -189,7 +189,7 @@
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #e9e2d4;
+    color: var(--cream);
   }
 
   /* ═════════ the story ═════════ */
@@ -219,14 +219,15 @@
     font-family: var(--font-display);
     font-size: clamp(2.2rem, 4.2vw, 3.4rem);
     line-height: 1.05;
-    color: #ece5d3;
+    color: var(--cream);
+    text-wrap: balance;
   }
   .story-lede {
     margin: 1.2rem 0 0;
     font-size: 1.08rem;
     line-height: 1.65;
     font-style: italic;
-    color: #d0c9b8;
+    color: #cbc9c2;
   }
 
   .step {
@@ -253,7 +254,7 @@
     font-style: italic;
     font-weight: 700;
     line-height: 1.1;
-    color: #ece5d3;
+    color: var(--cream);
   }
   .step-title {
     margin: 0 0 0.45rem;
@@ -269,7 +270,7 @@
     margin: 0;
     font-size: 1rem;
     line-height: 1.66;
-    color: #e2dbcb;
+    color: #dddbd4;
   }
   .step-links {
     margin: 0.9rem 0 0;

@@ -89,10 +89,10 @@
     if (activeEra.value === 'spectrum') return '#e05252'
     if (activeEra.value === 'leviathan') return '#e0703a'
     if (activeEra.value === 'reckoning') return '#c8362a'
-    if (activeEra.value === 'dream') return '#c9aa68'
+    if (activeEra.value === 'dream') return '#d4a13a'
     if (activeEra.value === 'fight') return '#7aa8f0'
     const era = eras.find((e) => e.id === activeEra.value)
-    return era ? (era.theme.chromeAccent ?? era.theme.accent) : '#e8d9a8'
+    return era ? (era.theme.chromeAccent ?? era.theme.accent) : '#d4a13a'
   })
   watch(
     chromeAccent,
@@ -224,7 +224,7 @@
       <EraStickyHeader
         name="The Dream of Freedom"
         detail="Voices across the generations"
-        accent="#c9aa68"
+        accent="#d4a13a"
       />
       <div class="dream-content">
         <h2 class="declaration">
@@ -426,11 +426,11 @@
     margin: 0 0 0.3rem;
   }
   .site-foot a {
-    color: #a39c8c;
+    color: #9e9c95;
     text-decoration: none;
   }
   .site-foot a:hover {
-    color: #e8d9a8;
+    color: var(--gold);
     text-decoration: underline;
   }
   /* on a phone, clear of the Top button floating over the corner */
@@ -441,7 +441,7 @@
   }
   /* the page keeps clear of the rail's column / strip (see app.vue) */
   .site {
-    padding-right: var(--rail-w);
+    padding-left: var(--rail-w);
     padding-bottom: var(--rail-h);
     /* nothing may widen the page — a phone zooms the whole site out if it does.
      (clip, not hidden: hidden would break every sticky element inside.) */
@@ -502,7 +502,7 @@
     font-family: var(--font-headline);
     font-weight: 400;
     text-align: center;
-    color: #ece5d3;
+    color: var(--cream);
   }
   .declaration > span {
     display: block;
@@ -513,7 +513,7 @@
     text-wrap: balance;
   }
   .declaration-first em {
-    color: #f1dfae;
+    color: var(--gold-hi);
   }
 
   /* ═══════════════ CODA ═══════════════ */
@@ -543,7 +543,7 @@
     font-weight: 600;
     letter-spacing: 0.26em;
     text-transform: uppercase;
-    color: #c9aa68;
+    color: var(--gold);
   }
   .fight-title {
     margin: 0.35em 0 1.25em;
@@ -552,7 +552,7 @@
     font-size: var(--fight-head);
     font-weight: 600;
     line-height: 1.1;
-    color: #ece5d3;
+    color: var(--cream);
     text-wrap: balance;
   }
   /* each sentence on a line of its own, where it fits */
@@ -564,7 +564,7 @@
     font-family: var(--font-body);
     font-size: clamp(0.98rem, 1.3vw, 1.05rem);
     line-height: 1.7;
-    color: #e2dacb;
+    color: #dddbd4;
     text-wrap: pretty;
   }
   .fight-essay em {
@@ -584,7 +584,7 @@
     font-size: clamp(1.1rem, 1.6vw, 1.25rem);
     font-weight: 600;
     line-height: 1.45;
-    color: #ece5d3;
+    color: var(--cream);
     text-wrap: balance;
   }
   .fight-essay .turn-warn {
@@ -602,7 +602,7 @@
        footnote to that, step down from it */
     font-size: clamp(0.98rem, 1.3vw, 1.05rem);
     line-height: 1.5;
-    color: #e2dac8;
+    color: #dcdad3;
     text-wrap: balance;
   }
   .nobr {
@@ -627,7 +627,7 @@
     font-weight: 500;
     letter-spacing: 0.02em;
     text-transform: none;
-    color: #a9a191;
+    color: #a4a29b;
     text-wrap: balance;
   }
   /* the six orders: numbered, in two columns where there is room */
@@ -650,7 +650,7 @@
     font-family: var(--font-body);
     font-size: 0.9rem;
     line-height: 1.5;
-    color: #d3cbb9;
+    color: #cdcbc4;
     text-wrap: pretty;
   }
   .fight-orders li::before {
@@ -671,7 +671,7 @@
     font-size: 1.08em;
     font-weight: 600;
     line-height: 1.2;
-    color: #ece5d3;
+    color: var(--cream);
   }
   /* the last word: the axis the whole site argues for */
   .fight-last {
@@ -681,7 +681,7 @@
     font-size: var(--fight-head);
     font-weight: 600;
     line-height: 1;
-    color: #ece5d3;
+    color: var(--cream);
   }
   .fight-last span {
     background: linear-gradient(180deg, #a9c6ff 0%, #4c86e0 100%);

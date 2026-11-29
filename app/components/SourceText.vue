@@ -27,11 +27,11 @@
 
 <style scoped>
   .src-url {
-    color: #d0c9b8;
+    color: #cbc9c2;
     word-break: break-word;
   }
   .src-key {
-    color: #e8d9a8;
+    color: var(--gold);
     text-decoration: none;
     font-family: var(--font-ui);
     font-weight: 600;

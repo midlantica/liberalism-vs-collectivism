@@ -76,22 +76,23 @@
 </template>
 
 <style scoped>
+  /* a black end cap: the twin of the Top button at the rail's foot */
   .odometer {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0.42rem 0.25rem 0.38rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 0.25rem 0.4rem;
+    background: #050404;
   }
   .od-year {
     display: flex;
     align-items: baseline;
-    gap: 0.2rem;
+    gap: 0.25rem;
     font-family: var(--font-display);
-    color: #ece5d3;
+    color: var(--cream);
   }
   .od-year b {
-    font-size: 0.9rem;
+    font-size: 1.5rem;
     font-weight: 700;
     line-height: 0.95;
     font-variant-numeric: tabular-nums;
@@ -99,10 +100,11 @@
   .od-year i {
     font-family: var(--font-ui);
     font-style: normal;
-    font-size: 0.47rem;
+    font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.12em;
-    color: #b09a8a;
+    color: var(--cream);
+    opacity: 0.72;
   }
 
   /* on a phone the rail is a strip: the year sits at its left end */
@@ -110,15 +112,13 @@
     .odometer {
       height: 100%;
       justify-content: center;
-      padding: 0 0.7rem;
-      border-bottom: none;
-      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0 0.6rem;
     }
     .od-year b {
-      font-size: 0.73rem;
+      font-size: 1.1rem;
     }
     .od-year i {
-      font-size: 0.37rem;
+      font-size: 0.55rem;
     }
   }
 </style>

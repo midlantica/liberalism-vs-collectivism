@@ -378,11 +378,11 @@
     --voice-inset: clamp(2.8rem, 4.5vw, 4.25rem);
     position: relative;
     width: min(100%, 76rem);
-    color: #ece5d3;
+    color: var(--cream);
     outline: none;
   }
   .voices:focus-visible {
-    outline: 2px solid #c9aa68;
+    outline: 2px solid var(--gold);
     outline-offset: 0.75rem;
   }
   .voice-stage {
@@ -425,7 +425,7 @@
     font-size: clamp(1.25rem, 1.8vw, 1.75rem);
     font-weight: 400;
     line-height: 1;
-    color: #f1dfae;
+    color: var(--cream);
   }
   .voice-text header p {
     margin: 0.5rem 0 0;
@@ -448,7 +448,7 @@
     font-family: var(--font-body);
     font-size: clamp(0.72rem, 0.9vw, 0.88rem);
     line-height: 1.5;
-    color: #d4ccbc;
+    color: #cfcdc6;
   }
   .transcript p:first-child::first-letter {
     float: left;
@@ -456,7 +456,7 @@
     font-family: var(--font-headline);
     font-size: 3.1em;
     line-height: 0.75;
-    color: #c9aa68;
+    color: var(--gold);
   }
   .voice-controls {
     display: grid;
@@ -475,7 +475,7 @@
     padding: 0;
     border: 0;
     background: transparent;
-    color: #bdb4a3;
+    color: #b7b5ae;
     cursor: pointer;
     transform: translateY(-50%);
     transition:
@@ -493,7 +493,7 @@
   }
   .voice-arrow:hover,
   .voice-arrow:focus-visible {
-    color: #f1dfae;
+    color: var(--gold-hi);
     outline: none;
     transform: translateY(-50%) scale(1.12);
   }
@@ -526,13 +526,13 @@
   }
   .voice-dot:hover,
   .voice-dot:focus-visible {
-    border-color: #f1dfae;
+    border-color: var(--gold-hi);
     outline: none;
     transform: scale(1.2);
   }
   .voice-dot.active {
-    border-color: #c9aa68;
-    background: #c9aa68;
+    border-color: var(--gold);
+    background: var(--gold);
   }
   /* kept in place, so the grid button does not move under the finger */
   .voice-dots.away {
@@ -558,7 +558,7 @@
     border: 0;
     border-radius: 0.3rem;
     background: transparent;
-    color: #bdb4a3;
+    color: #b7b5ae;
     cursor: pointer;
     transition:
       color 160ms ease,
@@ -570,15 +570,15 @@
     fill: currentColor;
   }
   .voice-view button:hover {
-    color: #f1dfae;
+    color: var(--gold-hi);
   }
   .voice-view button:focus-visible {
-    outline: 2px solid #f1dfae;
+    outline: 2px solid var(--gold-hi);
     outline-offset: 1px;
   }
   .voice-view button[aria-pressed='true'] {
     color: #14120f;
-    background: #c9aa68;
+    background: var(--gold);
   }
 
   /* ── the grid ── */
@@ -630,10 +630,10 @@
   }
   .voice-tile:hover .voice-thumb,
   .voice-tile:focus-visible .voice-thumb {
-    border-color: #f1dfae;
+    border-color: var(--gold-hi);
   }
   .voice-tile[aria-current='true'] .voice-thumb {
-    border-color: #c9aa68;
+    border-color: var(--gold);
   }
   .voice-tile-who,
   .voice-tile-what {
@@ -645,7 +645,7 @@
     margin-top: 0.45rem;
     font-size: 1rem;
     font-weight: 700;
-    color: #f1dfae;
+    color: var(--cream);
   }
   .voice-tile-what {
     font-size: 0.85rem;

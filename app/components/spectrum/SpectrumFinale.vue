@@ -120,8 +120,8 @@
     <!-- ═════════ the story ═════════ -->
     <div ref="storyEl" class="story">
       <header class="story-head">
-        <p class="story-kicker">The finale</p>
-        <h2 class="story-title">Dueling Spectrums</h2>
+        <p class="story-kicker">Left to right</p>
+        <h2 class="story-title">That line was never ours.</h2>
         <p class="story-lede">
           You have been told politics runs from left to right. There are two
           spectrums, and they run across each other. We are not on the Left's
@@ -211,10 +211,10 @@
     align-items: center;
     gap: 0.4rem;
     padding: 0.38rem 0.75rem 0.34rem 0.6rem;
-    border: 1px solid rgba(232, 217, 168, 0.45);
+    border: 1px solid rgba(212, 161, 58, 0.45);
     border-radius: 999px;
     background: rgba(16, 15, 14, 0.82);
-    color: #efe6d2;
+    color: var(--cream);
     font-family: var(--font-ui);
     font-size: 0.7rem;
     font-weight: 600;
@@ -246,7 +246,7 @@
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 999px;
     background: none;
-    color: #e9e2d4;
+    color: var(--cream);
     cursor: pointer;
   }
   .stage-box:hover .save-chart,
@@ -255,7 +255,7 @@
   }
   .save-chart:hover,
   .save-chart:focus-visible {
-    background: #e8d9a8;
+    background: var(--gold);
     color: #14120f;
     outline: none;
   }
@@ -274,7 +274,7 @@
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 999px;
     background: none;
-    color: #e9e2d4;
+    color: var(--cream);
     font-family: var(--font-ui);
     font-size: 0.66rem;
     font-weight: 600;
@@ -283,7 +283,7 @@
     cursor: pointer;
   }
   .view-toggle:hover {
-    background: #e8d9a8;
+    background: var(--gold);
     color: #14120f;
   }
 
@@ -301,7 +301,7 @@
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.04);
-    color: #aca594;
+    color: #a7a59e;
     font-family: var(--font-ui);
     font-size: 0.66rem;
     font-weight: 600;
@@ -324,12 +324,12 @@
   }
   .act-chip:hover,
   .act-chip.done {
-    color: #e4ddcb;
+    color: #dfddd6;
   }
   .act-chip.current {
     color: #14120f;
-    background: #e8d9a8;
-    border-color: #e8d9a8;
+    background: var(--gold);
+    border-color: var(--gold);
   }
 
   /* ═════════ the story ═════════ */
@@ -359,14 +359,15 @@
     font-family: var(--font-display);
     font-size: clamp(2.2rem, 4.2vw, 3.4rem);
     line-height: 1.05;
-    color: #ece5d3;
+    color: var(--cream);
+    text-wrap: balance;
   }
   .story-lede {
     margin: 1.2rem 0 0;
     font-size: 1.08rem;
     line-height: 1.65;
     font-style: italic;
-    color: #d0c9b8;
+    color: #cbc9c2;
   }
 
   .step {
@@ -382,13 +383,13 @@
   .step-act {
     margin: 0 0 1.2rem;
     padding-bottom: 0.5rem;
-    border-bottom: 1px solid rgba(232, 217, 168, 0.28);
+    border-bottom: 1px solid rgba(212, 161, 58, 0.28);
     font-family: var(--font-ui);
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: #e8d9a8;
+    color: var(--gold);
   }
   .step-act b {
     display: inline-block;
@@ -411,7 +412,7 @@
     font-style: italic;
     font-weight: 700;
     line-height: 1;
-    color: #ece5d3;
+    color: var(--cream);
   }
   .step-title {
     margin: 0 0 0.45rem;
@@ -427,7 +428,7 @@
     margin: 0;
     font-size: 1.02rem;
     line-height: 1.7;
-    color: #e2dbcb;
+    color: #dddbd4;
   }
 
   @media (min-width: 901px) {
@@ -488,7 +489,7 @@
       border-radius: 0;
     }
     .act-chip.current {
-      background: #e8d9a8;
+      background: var(--gold);
     }
     .story {
       padding: 0 1.25rem;

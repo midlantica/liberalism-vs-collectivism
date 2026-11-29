@@ -3,6 +3,8 @@
 
   const props = defineProps<{ activeEra: string }>()
 
+  const { hovered, picked, picks, point, unpoint, flash } = useEraPick()
+
   interface RailItem {
     id: string
     label: string
@@ -10,6 +12,8 @@
     accent: string
     bg: string
     heroImage?: string
+    /** not an age of history: the introduction and the closing sections */
+    chapter?: boolean
   }
 
   /**
@@ -20,9 +24,10 @@
   const railItems: RailItem[] = [
     {
       id: 'intro',
+      chapter: true,
       label: 'Intro',
       targetId: 'intro',
-      accent: '#e8d9a8',
+      accent: '#d4a13a',
       bg: 'linear-gradient(135deg, #1d1a22 0%, #2b2420 100%)',
     },
     ...eras.map((era) => ({
@@ -35,6 +40,7 @@
     })),
     {
       id: 'spectrum',
+      chapter: true,
       label: 'Dueling Spectrums',
       targetId: 'spectrum',
       accent: '#e05252',
@@ -42,6 +48,7 @@
     },
     {
       id: 'leviathan',
+      chapter: true,
       label: 'The Leviathan',
       targetId: 'leviathan',
       accent: '#e0703a',
@@ -49,6 +56,7 @@
     },
     {
       id: 'reckoning',
+      chapter: true,
       label: 'The Reckoning',
       targetId: 'reckoning',
       accent: '#c8362a',
@@ -56,13 +64,15 @@
     },
     {
       id: 'dream',
+      chapter: true,
       label: 'Dream of Freedom',
       targetId: 'dream',
-      accent: '#c9aa68',
+      accent: '#d4a13a',
       bg: 'linear-gradient(135deg, #160f11 0%, #11141e 100%)',
     },
     {
       id: 'fight',
+      chapter: true,
       label: 'Fight for Freedom',
       targetId: 'fight',
       accent: '#7aa8f0',
@@ -75,6 +85,7 @@
   }
 
   function jumpTo(item: RailItem) {
+    picked.value = null
     document
       .getElementById(item.targetId)
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -86,20 +97,36 @@
    * scrollLeft is touched — scrollIntoView would be free to move the page.
    */
   const stripEl = ref<HTMLElement | null>(null)
+  function showInStrip(box: HTMLElement | null | undefined) {
+    const strip = stripEl.value
+    if (!strip || !box || strip.scrollWidth <= strip.clientWidth) return
+    strip.scrollTo({
+      left: box.offsetLeft - (strip.clientWidth - box.offsetWidth) / 2,
+      behavior: 'smooth',
+    })
+  }
   watch(
     () => props.activeEra,
-    async () => {
+    async (id) => {
+      // arrived: the half-selection has done its job
+      if (picked.value === id) picked.value = null
       await nextTick()
-      const strip = stripEl.value
-      const active = strip?.querySelector<HTMLElement>('.rail-box.active')
-      if (!strip || !active) return
-      if (strip.scrollWidth <= strip.clientWidth) return
-      strip.scrollTo({
-        left: active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2,
-        behavior: 'smooth',
-      })
+      showInStrip(
+        stripEl.value?.querySelector<HTMLElement>('.rail-box.active')
+      )
     }
   )
+
+  /* an era chosen on the introduction's time bar flashes here */
+  watch(picks, async () => {
+    await nextTick()
+    const box = stripEl.value?.querySelector<HTMLElement>(
+      `[data-rail="${picked.value}"]`
+    )
+    if (!box) return
+    showInStrip(box)
+    flash(box, box.style.getPropertyValue('--rail-accent'))
+  })
 </script>
 
 <template>
@@ -115,10 +142,19 @@
         :key="item.id"
         class="rail-box"
         :data-rail="item.id"
-        :class="{ active: activeEra === item.id }"
+        :class="{
+          chapter: item.chapter,
+          active: activeEra === item.id,
+          lit: hovered === item.id,
+          picked: picked === item.id && activeEra !== item.id,
+        }"
         :aria-current="activeEra === item.id ? 'true' : undefined"
         :style="{ '--rail-accent': item.accent }"
         @click="jumpTo(item)"
+        @pointerenter="point(item.id, $event)"
+        @pointerleave="unpoint"
+        @focus="point(item.id, $event)"
+        @blur="unpoint"
       >
         {{ item.label }}
       </button>
@@ -139,7 +175,7 @@
   .era-rail {
     position: fixed;
     top: 0;
-    right: 0;
+    left: 0;
     bottom: 0;
     width: var(--rail-w);
     z-index: 50;
@@ -147,7 +183,7 @@
     flex-direction: column;
     /* the frame carries the colour of the age being read (see app.vue) */
     background: color-mix(in srgb, var(--chrome-accent) 9%, #1b1413);
-    box-shadow: -6px 0 22px rgba(0, 0, 0, 0.45);
+    box-shadow: 6px 0 22px rgba(0, 0, 0, 0.45);
   }
   .rail-list {
     flex: 1;
@@ -177,7 +213,7 @@
     line-height: 0.92;
     letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: #e9e2d4;
+    color: var(--cream);
     cursor: pointer;
     transition:
       background 0.4s ease,
@@ -186,28 +222,94 @@
   .rail-box:last-child {
     border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   }
+
+  /* the introduction and the closing sections are not ages of history: deep
+     blue, gold, and spoken rather than SHOUTED */
+  .rail-box.chapter {
+    background: #111b31;
+    border-top-color: rgba(150, 185, 255, 0.22);
+    font-weight: 600;
+    font-size: clamp(0.78rem, 1.55vh, 1.05rem);
+    letter-spacing: 0.03em;
+    text-transform: none;
+    color: var(--cream);
+  }
+  /* a heavier white rule where the history starts and where it ends */
+  .rail-box.chapter + .rail-box:not(.chapter),
+  .rail-box:not(.chapter) + .rail-box.chapter {
+    border-top: 2px solid var(--cream);
+  }
+
   .rail-box:hover {
     background: rgba(255, 255, 255, 0.06);
   }
-  .rail-box.active {
-    background: color-mix(in srgb, var(--rail-accent) 38%, #2a0500);
-    color: #fff;
+  .rail-box.chapter:hover {
+    background: #1b2a4a;
+  }
+  /* Intro is a swatch of the introduction itself: its ruled lines on its
+     red-to-blue ground */
+  .rail-box.chapter[data-rail='intro'] {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(190, 200, 255, 0.13) 0 1px,
+        transparent 1px 0.7rem
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(190, 200, 255, 0.13) 0 1px,
+        transparent 1px 0.7rem
+      ),
+      radial-gradient(
+        ellipse 90% 150% at 0% 100%,
+        rgba(163, 32, 32, 0.8),
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 85% 140% at 100% 0%,
+        rgba(43, 95, 208, 0.7),
+        transparent 72%
+      ),
+      #17141a;
+  }
+  .rail-box.chapter[data-rail='intro']:hover {
+    filter: brightness(1.25);
+  }
+  .rail-box.chapter[data-rail='intro'].active {
+    box-shadow: inset 0 0 0 2px var(--gold);
+    color: var(--cream);
   }
 
-  /* back to the top — at the foot of the rail's own column */
+  /* pointed at, here or on the time bar */
+  .rail-box.lit:not(.chapter) {
+    background: color-mix(in srgb, var(--rail-accent) 30%, #1b1413);
+    color: var(--cream);
+  }
+  /* chosen on the time bar, not yet gone to: half-selected */
+  .rail-box.picked {
+    background: color-mix(in srgb, var(--rail-accent) 20%, #1b1413);
+    box-shadow: inset 0 0 0 2px var(--rail-accent);
+    color: var(--cream);
+  }
+  .rail-box.active {
+    background: color-mix(in srgb, var(--rail-accent) 38%, #2a0500);
+    color: var(--cream);
+  }
+
+  /* back to the top — at the foot of the rail's own column. With the year at
+     its head it makes a pair of black end caps, unlike anything between */
   .to-top {
     flex: none;
     width: 100%;
-    padding: clamp(0.3rem, 0.72vh, 0.48rem) 0.15rem;
+    padding: clamp(0.4rem, 1.1vh, 0.68rem) 0.15rem;
     border: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(0, 0, 0, 0.3);
+    background: #050404;
     font-family: var(--font-ui);
-    font-size: 0.62rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: #e4ddcb;
+    color: var(--cream);
     cursor: pointer;
     transition:
       background 0.3s ease,
@@ -215,19 +317,18 @@
       opacity 0.4s ease;
   }
   .to-top:hover {
-    background: color-mix(in srgb, var(--chrome-accent) 30%, #1b1413);
-    color: #fff;
+    background: #1d1a17;
   }
   /* at the top already: still there, just quiet */
   .to-top.idle {
-    color: #6d665a;
+    color: #6f6b62;
   }
 
   /* ═════════ phone: a strip along the bottom, scrolling sideways ═════════ */
   @media (max-width: 900px) {
     .era-rail {
       top: auto;
-      left: 0;
+      right: 0;
       width: auto;
       height: var(--rail-h);
       flex-direction: row;
@@ -254,6 +355,15 @@
       border-bottom: none;
       border-right: 1px solid rgba(255, 255, 255, 0.2);
     }
+    .rail-box.chapter {
+      font-size: 1.02rem;
+    }
+    /* the double rules stand upright in the strip */
+    .rail-box.chapter + .rail-box:not(.chapter),
+    .rail-box:not(.chapter) + .rail-box.chapter {
+      border-top: none;
+      border-left: 2px solid var(--cream);
+    }
     .rail-box {
       white-space: nowrap;
     }
@@ -264,9 +374,8 @@
       bottom: calc(var(--rail-h) + 0.7rem);
       width: auto;
       padding: 0.6rem 0.8rem 0.55rem;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(243, 239, 228, 0.35);
       border-radius: 999px;
-      background: rgba(16, 14, 13, 0.9);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
     }
     .to-top.idle {

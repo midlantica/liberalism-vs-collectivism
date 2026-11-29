@@ -53,15 +53,24 @@
   @property --chrome-accent {
     syntax: '<color>';
     inherits: true;
-    initial-value: #e8d9a8;
+    initial-value: #d4a13a;
   }
   :root {
     transition: --chrome-accent 1.2s ease;
+    /* the one gold: bronze, toward Dijon. Brighter under a pointer, duller
+     when there is nothing to do */
+    --gold: #d4a13a;
+    --gold-hi: #e8b84e;
+    --gold-quiet: #8f7034;
+    /* the text: white with a little cream in it. Titles and labels at full
+     strength, reading text a shade softer */
+    --cream: #f3efe4;
+    --cream-text: #e9e5db;
     --font-display: 'Khand', 'Arial Narrow', sans-serif;
     --font-body: 'Kay Pho Du', Georgia, serif;
     --font-headline: 'Khand', 'Arial Narrow', sans-serif;
     --font-ui: 'Khand', 'Arial Narrow', sans-serif;
-    /* the era rail owns this much of the page — a column on the right, or on
+    /* the era rail owns this much of the page — a column on the left, or on
      a phone a strip along the bottom. Everything else is laid out around it. */
     --rail-w: 7rem;
     --rail-h: 0px;
@@ -104,7 +113,7 @@
     font-family: var(--font-body);
     font-size: 1.06rem;
     background: #14120f;
-    color: #ece6d9;
+    color: var(--cream-text);
     -webkit-font-smoothing: antialiased;
   }
 </style>

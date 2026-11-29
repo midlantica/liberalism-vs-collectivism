@@ -242,7 +242,7 @@
     font-weight: 700;
     line-height: 1.1;
     /* the header sits on the dark page frame, not on the era's own ground */
-    color: #ece5d3;
+    color: var(--cream);
     letter-spacing: 0.03em;
   }
   /* dates and standing: one line, one size */
@@ -264,7 +264,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.7em;
-    color: #bfb7a5;
+    color: #b9b7b0;
   }
   /* centred on the words, the figures' feet hang low: lift them a touch */
   .es-march {
@@ -347,7 +347,7 @@
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #e4ddcb;
+    color: #dfddd6;
     background: rgba(0, 0, 0, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 999px;

@@ -14,6 +14,242 @@ export interface Mark {
 }
 
 export const marks: Record<string, Mark> = {
+  ambrose: {
+    kind: 'torch',
+    title: 'Spark: Ambrose and Theodosius, 390',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          'Rome had worshipped its emperors as gods, and the emperor answered to no one.',
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          'After the massacre at Thessalonica, Ambrose wrote to Theodosius: "I dare not offer the sacrifice if you intend to be present." The emperor did public penance.',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          'A ruler answerable to a law above him, guarded by a body he did not control. Medieval bishops and popes would hold kings to the same standard, at Canossa among other places.',
+        ],
+      },
+      {
+        label: 'The other side',
+        text: [
+          'The church also served power. In 380 Theodosius made Nicene Christianity compulsory and branded dissenters "foolish madmen." In 388 Ambrose talked him out of making Christians rebuild a synagogue they had burned at Callinicum.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'Theodoret, Church History 5.17',
+        url: 'https://www.newadvent.org/fathers/27025.htm',
+      },
+      {
+        name: 'Ambrose, Letter 51, to Theodosius',
+        url: 'https://www.newadvent.org/fathers/340951.htm',
+      },
+      {
+        name: 'Ambrose, Sermon against Auxentius',
+        url: 'https://www.tertullian.org/fathers2/NPNF2-10/Npnf2-10-50.htm',
+      },
+      {
+        name: 'Ambrose, Letter 40, on Callinicum',
+        url: 'https://www.newadvent.org/fathers/340940.htm',
+      },
+      {
+        name: 'Theodosian Code 16.1.2',
+        url: 'https://sourcebooks.fordham.edu/source/theodcodeXVI.asp',
+      },
+    ],
+  },
+  canossa: {
+    kind: 'torch',
+    title: 'Spark: Canossa, 1077',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          'Kings named bishops, and in 1046 an emperor deposed three rival popes. Pope Gelasius had written in 494 that "there are two powers... by which this world is chiefly ruled," but the crown had swallowed both.',
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          'Gregory VII banned kings from investing bishops, excommunicated Henry IV, and made him beg at Canossa.',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          "Two powers, neither able to swallow the other. The Concordat of Worms in 1122 split a bishop's spiritual office from his lands. The legal historian Harold Berman traces the Western legal tradition to this struggle.",
+        ],
+      },
+      {
+        label: 'The other side',
+        text: [
+          'Neither side wanted liberty. Gregory claimed the right "to depose emperors," and in 1302 Pope Boniface VIII declared it "absolutely necessary for salvation that every human creature be subject to the Roman Pontiff." Henry had his revenge: he took Rome in 1084, set up his own pope, and Gregory died in exile.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'Gregory VII to the German princes, 1077 (Avalon Project)',
+        url: 'https://avalon.law.yale.edu/medieval/inv08.asp',
+      },
+      {
+        name: 'Henry IV to Gregory VII, 1076',
+        url: 'https://sourcebooks.fordham.edu/source/henry4-to-g7a.asp',
+      },
+      {
+        name: 'Dictatus Papae, 1075',
+        url: 'https://sourcebooks.fordham.edu/source/g7-dictpap.asp',
+      },
+      {
+        name: 'Gelasius I to Emperor Anastasius, 494',
+        url: 'https://sourcebooks.fordham.edu/source/gelasius1.asp',
+      },
+      {
+        name: 'Unam Sanctam, 1302',
+        url: 'https://sourcebooks.fordham.edu/source/b8-unam.asp',
+      },
+      {
+        name: 'Harold Berman, Law and Revolution (Harvard, 1983)',
+        url: 'https://www.hup.harvard.edu/books/9780674517769',
+      },
+    ],
+  },
+  deuteronomy: {
+    kind: 'torch',
+    title: 'Spark: a King Under the Law, 7th century BC',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          'Kings handed down the law and answered only to the gods. Hammurabi says the gods called him to it.',
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          'Deuteronomy 17 bars the king from hoarding horses, wives, silver and gold, and orders him to copy out the law and read it all his days, "that his heart be not lifted up above his brethren."',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          "Prophets who confronted kings to their faces: Nathan with David, Elijah with Ahab over the vineyard the king took from Naboth. In 1776 Thomas Paine quoted Samuel's warning at length in Common Sense.",
+        ],
+      },
+      {
+        label: 'Who broke it',
+        text: [
+          'Solomon, by the Bible\'s own account. He brought horses out of Egypt, made silver "as stones" in Jerusalem and took seven hundred wives, "and his wives turned away his heart."',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'Deuteronomy 17 (King James Version)',
+        url: 'https://www.biblegateway.com/passage/?search=Deuteronomy+17&version=KJV',
+      },
+      {
+        name: '1 Samuel 8 (King James Version)',
+        url: 'https://www.biblegateway.com/passage/?search=1+Samuel+8&version=KJV',
+      },
+      {
+        name: '1 Kings 10–11 (King James Version)',
+        url: 'https://www.biblegateway.com/passage/?search=1+Kings+10-11&version=KJV',
+      },
+      {
+        name: 'Thomas Paine, Common Sense, 1776',
+        url: 'https://www.ushistory.org/paine/commonsense/sense3.htm',
+      },
+    ],
+  },
+  solon: {
+    kind: 'torch',
+    title: 'Spark: Solon, 594 BC',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          'An Athenian who could not pay could be "haled into slavery, and their children with them."',
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          'Solon cancelled the debts, freed the debt slaves and banned any loan secured on a person.',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          "Aristotle names three of his laws as the most democratic: that ban, the right of anyone to seek justice for someone wronged, and appeal to the people's courts.",
+        ],
+      },
+      {
+        label: 'Who tried to put it out',
+        text: [
+          'Peisistratus, tyrant from 561 BC. Aristotle says he kept the people busy on their farms so they had neither the wish nor the time for public affairs, and took a tenth of all they grew.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'Aristotle, The Athenian Constitution (Kenyon translation)',
+        url: 'http://classics.mit.edu/Aristotle/athenian_const.1.1.html',
+      },
+    ],
+  },
+  'twelve-tables': {
+    kind: 'torch',
+    title: 'Spark: the Twelve Tables, 451–450 BC',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          'A tribune called the consuls\' power "almost more harsh and oppressive than that of the kings had been."',
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          'The plebeians forced the law into writing. Engraved in bronze, it was set up in public for anyone to read.',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          'Law that is written, public and the same for all. Livy called the Tables "the source of all public and private jurisprudence," and Cicero learned them by heart as a boy. The Roman law that grew from them runs through Justinian\'s Code into the law of most of Europe.',
+        ],
+      },
+      {
+        label: 'Not yet',
+        text: [
+          'The same Tables banned marriage between patricians and plebeians. The plebeians had the ban repealed in 445 BC.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'Livy, History of Rome, book 3 (Roberts translation)',
+        url: 'https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0026:book=3:chapter=34',
+      },
+      {
+        name: 'The Twelve Tables (Avalon Project, Yale)',
+        url: 'https://avalon.law.yale.edu/ancient/twelve_tables.asp',
+      },
+      {
+        name: 'Cicero, On the Laws 3.44 (Latin)',
+        url: 'https://www.thelatinlibrary.com/cicero/leg3.shtml',
+      },
+    ],
+  },
   'leon-cortes': {
     kind: 'torch',
     title: 'Spark: the Cortes of León, 1188',
@@ -559,6 +795,12 @@ export const marks: Record<string, Mark> = {
         ],
       },
       {
+        label: 'The seal they proposed',
+        text: [
+          'That August, Franklin, Adams and Jefferson proposed a Great Seal on which the Red Sea closes over Pharaoh as Moses stretches his hand over it, with the motto "Rebellion to Tyrants is Obedience to God." Congress chose another design, but Jefferson put the motto on his own seal.',
+        ],
+      },
+      {
         label: 'Who tried to put it out',
         text: [
           'Britain, by war until 1783. At home, slavery defied it until 1865.',
@@ -569,6 +811,14 @@ export const marks: Record<string, Mark> = {
       {
         name: 'The Declaration, National Archives',
         url: 'https://www.archives.gov/founding-docs/declaration-transcript',
+      },
+      {
+        name: 'The first Great Seal committee, 1776',
+        url: 'https://greatseal.com/committees/firstcomm/reverse.html',
+      },
+      {
+        name: "Franklin's proposal for the Great Seal (Founders Online)",
+        url: 'https://founders.archives.gov/documents/Franklin/01-22-02-0330',
       },
     ],
   },

@@ -112,7 +112,7 @@
     gap: 0.2rem 1rem;
     margin: 1.1rem 0 0;
     padding-top: 0.8rem;
-    border-top: 1px solid rgba(232, 217, 168, 0.22);
+    border-top: 1px solid rgba(212, 161, 58, 0.22);
   }
   figcaption {
     display: flex;
@@ -127,7 +127,7 @@
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #bfb7a5;
+    color: #b9b7b0;
   }
   .stat-num {
     margin: 0.1rem 0;
@@ -137,7 +137,7 @@
     line-height: 1;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    color: #ece5d3;
+    color: var(--cream);
   }
   .stat-chart {
     max-width: 15rem;

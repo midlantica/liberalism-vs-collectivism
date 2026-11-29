@@ -149,7 +149,7 @@
     border: 2px solid var(--ring);
     border-radius: 12px;
     background: #17130f;
-    color: #ece5d3;
+    color: var(--cream);
     text-align: left;
     box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.7);
   }
@@ -181,7 +181,7 @@
     font-size: 1.55rem;
     font-weight: 700;
     line-height: 1.1;
-    color: #ece5d3;
+    color: var(--cream);
   }
   dl {
     margin: 0;
@@ -203,7 +203,7 @@
     font-family: var(--font-body);
     font-size: 0.95rem;
     line-height: 1.5;
-    color: #ece5d3;
+    color: var(--cream);
     text-wrap: pretty;
   }
   .mark-sources {
@@ -213,10 +213,10 @@
     margin: 0.2rem 0 0;
     font-family: var(--font-ui);
     font-size: 0.8rem;
-    color: #a9a294;
+    color: #a4a29b;
   }
   .mark-sources a {
-    color: #d0c9b8;
+    color: #cbc9c2;
   }
   .mark-close {
     position: absolute;
@@ -230,7 +230,7 @@
     border: 0;
     border-radius: 50%;
     background: #17130f;
-    color: rgba(239, 230, 210, 0.6);
+    color: rgba(243, 239, 228, 0.6);
     cursor: pointer;
   }
   .mark-close svg {
@@ -243,7 +243,7 @@
   }
   .mark-close:hover,
   .mark-close:focus-visible {
-    color: #fff;
+    color: var(--cream);
     outline: 1px solid var(--accent);
   }
 

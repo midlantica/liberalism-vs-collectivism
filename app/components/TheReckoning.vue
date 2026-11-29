@@ -178,7 +178,7 @@
         transparent 70%
       ),
       linear-gradient(180deg, #100f0e 0%, #150d0d 100%);
-    color: #ece6d9;
+    color: var(--cream-text);
   }
 
   /* ── the head: set like an era's masthead ── */
@@ -204,7 +204,7 @@
     font-size: clamp(1.9rem, 3.2vw, 2.6rem);
     line-height: 1.1;
     letter-spacing: 0.03em;
-    color: #ece5d3;
+    color: var(--cream);
   }
   .rk-sub {
     margin: 0.3rem 0 0;
@@ -260,7 +260,7 @@
     font-size: clamp(0.9rem, 1.95vh, 1.2rem);
     font-weight: 700;
     line-height: 1.1;
-    color: #ece5d3;
+    color: var(--cream);
   }
   /* which collectivism: a small tag after the name */
   .rk-camp {
@@ -292,7 +292,7 @@
     font-size: clamp(0.75rem, 1.7vh, 1rem);
     font-weight: 600;
     letter-spacing: 0.14em;
-    color: #bfb7a5;
+    color: #b9b7b0;
   }
   .rk-bar {
     position: relative;
@@ -314,7 +314,7 @@
     font-style: italic;
     font-size: clamp(0.72rem, 1.55vh, 0.9rem);
     line-height: 1.15;
-    color: #d0c9b8;
+    color: #cbc9c2;
   }
   .rk-said {
     flex: none;
@@ -355,7 +355,7 @@
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #bfb7a5;
+    color: #b9b7b0;
   }
   .rk-total dd {
     margin: 0.15em 0 0;
@@ -419,7 +419,7 @@
     overflow: visible;
     border: 0;
     background: transparent;
-    color: #fff;
+    color: var(--cream);
   }
   .poster-modal::backdrop {
     background: rgba(3, 3, 3, 0.88);
@@ -448,7 +448,7 @@
     border: 1px solid rgba(255, 255, 255, 0.36);
     border-radius: 50%;
     background: #171514;
-    color: #f6efe3;
+    color: var(--cream);
     font-family: Arial, sans-serif;
     font-size: 2rem;
     font-weight: 300;
@@ -471,7 +471,7 @@
     font-size: clamp(0.85rem, 2.1vh, 1.05rem);
     line-height: 1.32;
     text-align: left;
-    color: #ece5d3;
+    color: var(--cream);
   }
   .rk-wry {
     margin: clamp(0.3rem, 1.4vh, 0.8rem) 0 0;
@@ -479,7 +479,7 @@
     font-size: clamp(0.78rem, 1.8vh, 0.92rem);
     line-height: 1.35;
     text-align: left;
-    color: #e4ddcb;
+    color: #dfddd6;
   }
 
   /* ── the notes ── */
@@ -490,10 +490,10 @@
     font-size: clamp(0.68rem, 1.75vh, 0.8rem);
     line-height: 1.4;
     letter-spacing: 0.02em;
-    color: #aca594;
+    color: #a7a59e;
   }
   .rk-notes a {
-    color: #d0c9b8;
+    color: #cbc9c2;
   }
 
   @media (max-width: 900px) {

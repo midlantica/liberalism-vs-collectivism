@@ -7,9 +7,13 @@
    * THE INTRODUCTION — the whole of recorded history in one band.
    *
    * Red where someone else ruled, a flicker of blue at Athens and Rome, and
-   * liberty itself a sliver at the very end, already turning purple. Under
-   * it, the two answers to "who rules?", with the people who gave them: click
-   * a face for their words.
+   * liberty itself a sliver at the very end, already turning purple. The whole
+   * introduction is a blueprint ruled in years, brightest round the band and
+   * melting away to the edges. The eight ages hang below the band, each
+   * tied to its true span: point at one to light it here and on the era rail,
+   * click to choose it, click again to go there. Under that, the two answers
+   * to "who rules?", with the people who gave them: click a face for their
+   * words.
    *
    * The motion is CSS, so it starts with the first paint and needs no script;
    * the two counts read the band's own animation clock, so they always keep
@@ -55,25 +59,61 @@
       animationDelay: ms(reach(s.from)),
     },
   }))
-  const ticks = [
-    { label: '3500 BC', pos: 0, edge: 'start' },
-    { label: 'Athens · Rome', pos: (at(-509) + at(-27)) / 2 },
-    { label: '1215', pos: at(1215), wide: true },
-    {
-      label: `${FOUNDING} → today`,
-      short: String(FOUNDING),
-      pos: 100,
-      edge: 'end',
-    },
-  ].map((t) => ({
-    ...t,
-    style: {
-      left: t.edge === 'end' ? undefined : `${t.pos}%`,
-      animationDelay: ms(
-        reach(Math.min(TODAY, START + ((TODAY - START) * t.pos) / 100))
-      ),
-    },
+  /* Athens and Rome, named on the band itself */
+  const ATHENS_ROME = -268
+  const noteStyle = {
+    left: `${at(ATHENS_ROME)}%`,
+    animationDelay: ms(reach(ATHENS_ROME)),
+  }
+
+  /* ── the blueprint: a line each century, a heavier one every five. It is
+        three bands wide, centred on the band, so it covers the whole
+        introduction and its lines still fall on their years. The ruler's years
+        run along the top of the band (a phone has room for three) ── */
+  const grid = Array.from({ length: 166 }, (_, i) => -9000 + i * 100).map(
+    (y) => ({ y, x: `${(100 + at(y)) / 3}%`, major: y % 500 === 0 })
+  )
+  const ruler = [
+    -3500, -3000, -2500, -2000, -1500, -1000, -500, 0, 500, 1000, 1500, 2000,
+  ].map((y) => ({
+    y,
+    label: y < 0 ? `${-y} BC` : `${y || 1} AD`,
+    left: `${at(y)}%`,
+    // which marks give way as the screen narrows
+    between: !(y === 0 || Math.abs(y % 1000) === 0),
+    phone: [-3000, -1000, 1000].includes(y),
   }))
+
+  /* ── the ages: where each truly lies on the band, and its key below ── */
+  const KEY = 100 / eras.length
+  const ages = eras.map((era, i) => {
+    const from = at(era.start)
+    const to = at(i === eras.length - 1 ? TODAY : era.end)
+    return {
+      id: era.id,
+      label: era.short,
+      dates: era.dates.replace(' – ', '–'),
+      colour: era.theme.chromeAccent ?? era.theme.accent,
+      span: { left: `${from}%`, width: `${to - from}%` },
+      // the fan from the span on the band down to the key
+      points: `${from},0 ${to},0 ${(i + 1) * KEY - 0.25},10 ${i * KEY + 0.25},10`,
+    }
+  })
+
+  const { hovered, picked, picks, point, unpoint, choose, flash } = useEraPick()
+  const keysEl = ref<HTMLElement | null>(null)
+  watch(picks, async () => {
+    await nextTick()
+    const key = keysEl.value?.querySelector<HTMLElement>(
+      `[data-key="${picked.value}"]`
+    )
+    flash(key, key?.style.getPropertyValue('--c') ?? '')
+  })
+  const marks = (id: string) => ({
+    lit: hovered.value === id,
+    picked: picked.value === id,
+  })
+
   /** the clock's moments, for the CSS: set on the whole intro, since the
       counts and labels outside the band keep time with it too */
   const clock = {
@@ -83,37 +123,33 @@
     '--ours-left': `${at(FOUNDING)}%`,
   }
 
-  /* ── the faces: tyrants under the red count, liberty's people under the
-        blue. A phone shows five of each. ── */
+  /* ── the faces: the state's people under the red count, liberty's under
+        the blue, each side in order of birth (see data/axisPeople.ts). Seven
+        to a row; a phone shows ten of each. ── */
   const ON_PHONE = new Set([
     'p-louis',
+    'p-rousseau',
     'p-marx',
     'p-lenin',
     'p-stalin',
     'p-hitler',
+    'p-gramsci',
+    'p-mao',
+    'p-marcuse',
+    'p-polpot',
     'p-locke',
     'p-washington',
     'p-jefferson',
+    'p-bastiat',
     'p-lincoln',
     'p-douglass',
+    'p-hayek',
+    'p-reagan',
+    'p-friedman',
+    'p-sowell',
   ])
-  const TYRANT_ORDER = [
-    'p-louis',
-    'p-robespierre',
-    'p-napoleon',
-    'p-marx',
-    'p-lenin',
-    'p-stalin',
-    'p-mussolini',
-    'p-hitler',
-    'p-mao',
-    'p-polpot',
-  ]
-  function faces(list: typeof tyrants, order?: string[]) {
-    const people = order
-      ? order.map((k) => list.find((p) => p.key === k)!).filter(Boolean)
-      : list
-    return people
+  function faces(list: typeof tyrants) {
+    return list
       .filter((p) => images[p.key])
       .map((p) => ({
         ...p,
@@ -121,7 +157,7 @@
         phone: ON_PHONE.has(p.key),
       }))
   }
-  const stateFaces = faces(tyrants, TYRANT_ORDER)
+  const stateFaces = faces(tyrants)
   const libertyFaces = faces(heroes)
   const popIn = (i: number) => ({ animationDelay: ms(FACES_AT + i * 45) })
 
@@ -178,46 +214,121 @@
 
       <!-- ═════════ the band ═════════ -->
       <div class="band-block">
-        <div class="band-heads" aria-hidden="true">
-          <p class="who who-else">
-            Someone else<span class="wide"> rules</span>
-            <span class="who-sub">pharaohs, emperors, kings, the state</span>
+        <div class="band-heads">
+          <p class="who who-else" aria-hidden="true">
+            <span>Someone</span> <span>else rules</span>
           </p>
-          <p class="who who-you">You<span class="wide"> rule yourself</span></p>
+          <p class="who-sub" aria-hidden="true">
+            pharaohs, emperors,<br />kings, the state
+          </p>
+          <p class="who who-you" aria-hidden="true">
+            <span>You rule</span> <span>yourself</span>
+          </p>
         </div>
-        <div
-          class="band"
-          role="img"
-          :aria-label="`Recorded history from 3500 BC to today. For ${fmt(someoneElse)} years someone else ruled, with brief flickers of liberty at Athens and Rome. Liberty itself begins in ${FOUNDING}: ${ours} years.`"
-        >
-          <span class="band-leader" aria-hidden="true" />
-          <div ref="wipeEl" class="band-wipe">
-            <span
-              v-for="s in flickers"
-              :key="s.name"
-              class="seg"
-              :class="`seg-${s.kind}`"
-              :title="s.name"
-              :style="s.style"
-            />
-            <span class="seg seg-ours" title="1776 to today" />
+        <div class="plot">
+          <div class="blueprint" aria-hidden="true">
+            <svg>
+              <line
+                v-for="g in grid"
+                :key="g.y"
+                :class="{ major: g.major }"
+                :x1="g.x"
+                :x2="g.x"
+                y1="0"
+                y2="100%"
+              />
+            </svg>
           </div>
-          <span class="band-flare" aria-hidden="true" />
-        </div>
-        <div class="ticks" aria-hidden="true">
-          <span
-            v-for="t in ticks"
-            :key="t.label"
-            class="tick"
-            :class="[t.edge && `tick-${t.edge}`, { wide: t.wide }]"
-            :style="t.style"
-          >
-            <template v-if="t.short"
-              ><span class="wide">{{ t.label }}</span
-              ><span class="narrow">{{ t.short }}</span></template
+          <div class="ruler" aria-hidden="true">
+            <span
+              v-for="r in ruler"
+              :key="r.y"
+              :class="{ wide: !r.phone, between: r.between }"
+              :style="{ left: r.left }"
+              >{{ r.label }}</span
             >
-            <template v-else>{{ t.label }}</template>
-          </span>
+          </div>
+
+          <div class="band">
+            <div
+              class="band-art"
+              role="img"
+              :aria-label="`Recorded history from 3500 BC to today. For ${fmt(someoneElse)} years someone else ruled, with brief flickers of liberty at Athens and Rome. Liberty itself begins in ${FOUNDING}: ${ours} years.`"
+            >
+              <div ref="wipeEl" class="band-wipe">
+                <span
+                  v-for="s in flickers"
+                  :key="s.name"
+                  class="seg"
+                  :class="`seg-${s.kind}`"
+                  :style="s.style"
+                />
+                <span class="seg seg-ours" />
+              </div>
+              <span class="band-flare" />
+            </div>
+            <!-- each age's true span, for a pointer; the keys below are the
+                   controls -->
+            <span
+              v-for="a in ages"
+              :key="a.id"
+              class="span"
+              :class="marks(a.id)"
+              :style="{ ...a.span, '--c': a.colour }"
+              :title="`${a.label}, ${a.dates}`"
+              aria-hidden="true"
+              @pointerenter="point(a.id, $event)"
+              @pointerleave="unpoint"
+              @click="choose(a.id)"
+            />
+            <span class="note" :style="noteStyle" aria-hidden="true"
+              >Athens · Rome</span
+            >
+          </div>
+
+          <svg
+            class="fan"
+            viewBox="0 0 100 10"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <polygon
+              v-for="a in ages"
+              :key="a.id"
+              :class="marks(a.id)"
+              :style="{ '--c': a.colour }"
+              :points="a.points"
+              @pointerenter="point(a.id, $event)"
+              @pointerleave="unpoint"
+              @click="choose(a.id)"
+            />
+          </svg>
+
+          <div
+            ref="keysEl"
+            class="keys"
+            role="group"
+            aria-label="The ages: choose one, then choose it again to go there"
+          >
+            <button
+              v-for="a in ages"
+              :key="a.id"
+              type="button"
+              class="key"
+              :class="marks(a.id)"
+              :data-key="a.id"
+              :style="{ '--c': a.colour }"
+              :aria-pressed="picked === a.id"
+              @click="choose(a.id)"
+              @pointerenter="point(a.id, $event)"
+              @pointerleave="unpoint"
+              @focus="point(a.id, $event)"
+              @blur="unpoint"
+            >
+              <b>{{ a.label }}</b>
+              <small>{{ picked === a.id ? 'Go there ↓' : a.dates }}</small>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -290,18 +401,23 @@
 
 <style scoped>
   .intro {
+    /* the blueprint is drawn behind everything here, and stops at the edges */
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
     --else: #e98080;
     --you: #8fb4f0;
-    --muted: #bfb7a5;
-    --face: clamp(1.9rem, min(2.9vw, 5vh), 2.7rem);
-    --face-gap: 0.4rem;
+    --muted: #b9b7b0;
+    /* seven faces to a row, three rows a side */
+    --face: clamp(1.6rem, min(2.75vw, 4.7vh), 2.8rem);
+    --face-gap: clamp(0.3rem, 0.5vw, 0.5rem);
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 100vh;
     min-height: 100svh;
-    padding: clamp(1.4rem, 5vh, 3.4rem) clamp(1.4rem, 5vw, 4.4rem)
-      clamp(1rem, 3vh, 2rem);
+    padding: clamp(1.2rem, 3.4vh, 3rem) clamp(1.4rem, 5vw, 4.4rem)
+      clamp(0.5rem, 1.6vh, 1.6rem);
     background:
       radial-gradient(
         ellipse 55% 50% at 10% 92%,
@@ -334,7 +450,7 @@
     font-weight: 600;
     letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: #c9aa68;
+    color: var(--gold);
     animation: rise 0.7s ease-out 0.1s both;
   }
   .title {
@@ -342,10 +458,10 @@
     font-family: var(--font-headline);
     font-weight: 600;
     line-height: 0.95;
-    color: #ece5d3;
+    color: var(--cream);
   }
   .title {
-    --t1: clamp(2.4rem, min(5.6vw, 8.8vh), 4.4rem);
+    --t1: clamp(2.4rem, min(5.3vw, 7.9vh), 4.4rem);
   }
   .t1,
   .t2 {
@@ -372,51 +488,140 @@
 
   /* ═════════ the band ═════════ */
   .band-block {
-    margin-top: clamp(1.4rem, 6vh, 3.4rem);
+    margin-top: clamp(0.7rem, 2.2vh, 2.2rem);
   }
+  /* the two answers, stacked, at either end of the band; the note on who
+     "someone else" was stands beside its own */
   .band-heads {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    font-family: var(--font-ui);
-    text-transform: uppercase;
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: end;
+    gap: 0 clamp(0.8rem, 1.6vw, 1.4rem);
+  }
+  .who-else {
+    grid-area: 1 / 1;
+  }
+  .who-sub {
+    grid-area: 1 / 2;
+  }
+  .who-you {
+    grid-area: 1 / 4;
   }
   .who {
+    font-family: var(--font-ui);
     font-size: clamp(1rem, 2.8vh, 1.3rem);
     font-weight: 700;
+    line-height: 1.12;
     letter-spacing: 0.14em;
+    text-transform: uppercase;
     text-align: left;
+  }
+  .who > span {
+    display: block;
   }
   .who-else {
     color: var(--else);
     animation: fade 0.6s ease-out var(--wipe-delay) both;
   }
   .who-sub {
-    margin-left: 0.5em;
-    font-size: 0.85em;
+    margin-bottom: 0.2em;
+    font-family: var(--font-ui);
+    font-size: clamp(0.66rem, 1.85vh, 0.86rem);
     font-weight: 500;
-    color: #a9a191;
+    line-height: 1.3;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-align: left;
+    color: #a4a29b;
+    animation: fade 0.6s ease-out var(--wipe-delay) both;
   }
   .who-you {
     color: var(--you);
     text-align: right;
     animation: fade 0.6s ease-out var(--ours-at) both;
   }
+
+  /* ── the blueprint: no panel of its own, just ruled lines on the
+        introduction's red-to-blue ground, bright round the band ── */
+  .plot {
+    position: relative;
+    margin-top: 0.5rem;
+  }
+  .blueprint {
+    position: absolute;
+    z-index: -1;
+    left: -100%;
+    top: 50%;
+    width: 300%;
+    height: 300vh;
+    translate: 0 -50%;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse 44rem 17rem at 50% 50%,
+        rgba(140, 150, 235, 0.09),
+        transparent 100%
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(190, 200, 255, 0.12) 0 1px,
+        transparent 1px 5rem
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(190, 200, 255, 0.05) 0 1px,
+        transparent 1px 1rem
+      );
+    -webkit-mask-image: radial-gradient(
+      ellipse 54vw 56vh at 50% 50%,
+      #000 25%,
+      rgba(0, 0, 0, 0.55) 55%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 54vw 56vh at 50% 50%,
+      #000 25%,
+      rgba(0, 0, 0, 0.55) 55%,
+      transparent 100%
+    );
+  }
+  .blueprint svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .blueprint line {
+    stroke: rgba(190, 200, 255, 0.06);
+    shape-rendering: crispEdges;
+  }
+  .blueprint line.major {
+    stroke: rgba(190, 200, 255, 0.16);
+  }
+  .ruler {
+    position: relative;
+    height: 1.25rem;
+    font-family: var(--font-ui);
+    font-size: clamp(0.62rem, 1.6vh, 0.76rem);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #9fbcf0;
+  }
+  /* each year is written just to the right of its line, so no line crosses
+     the figures */
+  .ruler span {
+    position: absolute;
+    top: 0;
+    padding-left: 0.3rem;
+    white-space: nowrap;
+  }
   .band {
     position: relative;
-    height: clamp(2.4rem, 7.8vh, 3.65rem);
-    margin-top: 0.55rem;
+    height: clamp(2.2rem, 6.2vh, 3.1rem);
   }
-  /* the line from "you rule yourself" down to where it starts */
-  .band-leader {
+  .band-art {
     position: absolute;
-    left: var(--ours-left);
-    bottom: 100%;
-    width: 2px;
-    height: 0.6rem;
-    background: var(--you);
-    animation: fade 0.6s ease-out var(--ours-at) both;
+    inset: 0;
   }
   .band-wipe {
     position: absolute;
@@ -478,42 +683,125 @@
     animation: glow 2.6s ease-out var(--ours-at) both;
     pointer-events: none;
   }
-  .ticks {
-    position: relative;
-    height: 1.7em;
-    margin-top: 0.5rem;
-    font-family: var(--font-ui);
-    font-size: clamp(0.82rem, 2.3vh, 1.1rem);
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .tick {
+  /* an age's true span on the band: clear until pointed at or chosen, and
+     standing a little proud of it so the slivers can be seen */
+  .span {
     position: absolute;
     top: 0;
-    translate: -50% 0;
+    bottom: 0;
+    cursor: pointer;
+  }
+  .span.lit,
+  .span.picked {
+    top: -4px;
+    bottom: -4px;
+    background: color-mix(in srgb, var(--c) 32%, transparent);
+    box-shadow:
+      inset 0 0 0 2px var(--c),
+      0 0 12px color-mix(in srgb, var(--c) 60%, transparent);
+  }
+  .note {
+    position: absolute;
+    top: 50%;
+    translate: -50% -50%;
+    font-family: var(--font-ui);
+    font-size: clamp(0.66rem, 1.7vh, 0.84rem);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     white-space: nowrap;
+    color: var(--cream);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
     animation: fade 0.5s ease-out both;
   }
-  .tick-start {
-    translate: none;
+
+  /* from each span down to its key: time to scale above, equal ages below */
+  .fan {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: clamp(1.1rem, 3.4vh, 1.9rem);
   }
-  .tick-end {
-    right: 0;
-    translate: none;
+  .fan polygon {
+    fill: color-mix(in srgb, var(--c) 7%, transparent);
+    stroke: rgba(150, 185, 255, 0.45);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    cursor: pointer;
+    transition: fill 0.2s ease;
+  }
+  .fan polygon.picked {
+    fill: color-mix(in srgb, var(--c) 28%, transparent);
+    stroke: var(--c);
+  }
+  .fan polygon.lit {
+    fill: color-mix(in srgb, var(--c) 42%, transparent);
+    stroke: var(--c);
+  }
+  .keys {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .key {
+    min-width: 0;
+    margin: 0 2px;
+    padding: 0.3rem 0 0.26rem;
+    border: 1px solid rgba(150, 185, 255, 0.35);
+    border-top: 3px solid var(--c);
+    border-radius: 0 0 6px 6px;
+    background: rgba(14, 14, 30, 0.66);
+    font-family: var(--font-ui);
+    line-height: 1.15;
+    color: #e9eefb;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .key b {
+    display: block;
+    font-size: clamp(0.66rem, min(1.9vh, 1.05vw), 0.92rem);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .key small {
+    display: block;
+    font-size: clamp(0.58rem, min(1.45vh, 0.82vw), 0.7rem);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    opacity: 0.72;
+  }
+  /* chosen, not yet gone to: half-selected (as on the rail) */
+  .key.picked {
+    background: color-mix(in srgb, var(--c) 22%, #14121c);
+    box-shadow: inset 0 0 0 2px var(--c);
+  }
+  .key.picked small {
+    font-weight: 700;
+    opacity: 1;
+  }
+  .key.lit {
+    background: color-mix(in srgb, var(--c) 36%, #14121c);
+    color: var(--cream);
+  }
+  .key:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 1px;
   }
 
   /* ═════════ the two answers ═════════ */
   .answers {
     display: grid;
     grid-template-columns:
-      minmax(calc(5 * var(--face) + 4 * var(--face-gap)), 1fr)
+      minmax(calc(7 * var(--face) + 6 * var(--face-gap)), 1fr)
       minmax(0, 30rem)
-      minmax(calc(5 * var(--face) + 4 * var(--face-gap)), 1fr);
+      minmax(calc(7 * var(--face) + 6 * var(--face-gap)), 1fr);
     gap: clamp(1.2rem, 3vw, 2.6rem);
     align-items: start;
-    margin-top: clamp(1.1rem, 4.5vh, 2.6rem);
+    margin-top: clamp(0.8rem, 2vh, 1.8rem);
   }
   .side-state {
     --ring: #b23a3a;
@@ -558,9 +846,9 @@
   }
   .faces {
     display: grid;
-    grid-template-columns: repeat(5, var(--face));
+    grid-template-columns: repeat(7, var(--face));
     gap: var(--face-gap);
-    margin-top: clamp(0.6rem, 2vh, 1rem);
+    margin-top: clamp(0.5rem, 1.6vh, 1rem);
   }
   .side-liberty .faces {
     justify-content: end;
@@ -572,40 +860,97 @@
   .lede {
     font-family: var(--font-body);
     font-size: clamp(0.92rem, 2.35vh, 1.1rem);
-    line-height: 1.58;
-    color: #e6dfcf;
+    line-height: 1.5;
+    color: var(--cream-text);
     text-wrap: pretty;
   }
+  /* a cast brass plaque: matte metal with a little grain, a raised rim,
+     a screw at each end, and the lettering cut into it */
   .begin {
+    position: relative;
     margin-top: clamp(0.9rem, 2.6vh, 1.3rem);
-    padding: 0.62em 1.25em 0.55em;
-    border: 0;
-    border-radius: 999px;
-    background: #e8d9a8;
-    color: #14120f;
+    padding: 0.8em 2.4em 0.72em;
+    border: 1px solid #4a340d;
+    border-radius: 3px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .14 0 0 0 0 .03 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 236, 190, 0.05) 0 1px,
+        transparent 1px 3px
+      ),
+      linear-gradient(180deg, #c29848 0%, #ad8337 55%, #977030 100%);
+    box-shadow:
+      inset 0 0 0 4px rgba(212, 176, 102, 0.5),
+      inset 0 0 0 5px rgba(66, 44, 9, 0.55),
+      inset 0 1px 0 rgba(255, 236, 190, 0.45),
+      0 1px 0 #3a290a,
+      0 5px 12px rgba(0, 0, 0, 0.5);
+    color: #36250a;
+    text-shadow:
+      0 1px 0 rgba(236, 206, 140, 0.55),
+      0 -1px 0 rgba(38, 24, 4, 0.3);
     font-family: var(--font-ui);
     font-size: clamp(0.8rem, 2.1vh, 0.94rem);
-    font-weight: 600;
-    letter-spacing: 0.16em;
+    font-weight: 700;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     cursor: pointer;
     transition:
-      background 0.2s ease,
-      box-shadow 0.2s ease;
+      filter 0.2s ease,
+      box-shadow 0.2s ease,
+      translate 0.1s ease;
+  }
+  /* the screws, slotted */
+  .begin::before,
+  .begin::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 0.5em;
+    height: 0.5em;
+    margin-top: -0.25em;
+    border-radius: 50%;
+    background:
+      linear-gradient(
+        45deg,
+        transparent 42%,
+        rgba(58, 38, 8, 0.75) 43% 57%,
+        transparent 58%
+      ),
+      radial-gradient(circle at 35% 30%, #e6cc8c 0 15%, #a98340 60%, #6a4b17);
+    box-shadow:
+      0 1px 0 rgba(255, 236, 190, 0.35),
+      inset 0 0 0 1px rgba(58, 38, 8, 0.5);
+  }
+  .begin::before {
+    left: 0.9em;
+  }
+  .begin::after {
+    right: 0.9em;
   }
   .begin:hover,
   .begin:focus-visible {
-    background: #f3e6bd;
-    box-shadow: 0 0 22px rgba(232, 217, 168, 0.45);
+    filter: brightness(1.08);
+    box-shadow:
+      inset 0 0 0 4px rgba(212, 176, 102, 0.5),
+      inset 0 0 0 5px rgba(66, 44, 9, 0.55),
+      inset 0 1px 0 rgba(255, 236, 190, 0.45),
+      0 1px 0 #3a290a,
+      0 5px 12px rgba(0, 0, 0, 0.5),
+      0 0 18px rgba(212, 161, 58, 0.28);
     outline: none;
   }
+  .begin:active {
+    translate: 0 1px;
+  }
   .aside {
-    max-width: 50rem;
-    margin: clamp(0.9rem, 4vh, 2.4rem) auto 0;
+    max-width: 60rem;
+    margin: clamp(0.6rem, 2.4vh, 1.8rem) auto 0;
     font-family: var(--font-body);
     font-size: clamp(0.82rem, 2.2vh, 1.04rem);
     line-height: 1.5;
-    color: #c2bbad;
+    color: #bdbbb4;
     text-wrap: balance;
     animation: fade 0.8s ease-out 1s both;
   }
@@ -686,7 +1031,7 @@
     line-height: 1.4;
     text-transform: uppercase;
     white-space: nowrap;
-    color: #efe6d2;
+    color: var(--cream);
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.1s ease;
@@ -696,11 +1041,11 @@
     opacity: 1;
   }
   /* the outer columns keep their labels inside the page */
-  .side-state .face:nth-child(5n + 1) .name {
+  .side-state .face:nth-child(7n + 1) .name {
     left: 0;
     translate: none;
   }
-  .side-liberty .face:nth-child(5n) .name {
+  .side-liberty .face:nth-child(7n) .name {
     left: auto;
     right: 0;
     translate: none;
@@ -766,6 +1111,14 @@
     }
   }
 
+  /* a narrower window: the ruler counts in thousands, and the heads stay on
+     one line */
+  @media (max-width: 1180px) {
+    .ruler .between,
+    .who-sub {
+      display: none;
+    }
+  }
   /* ═════════ a phone ═════════ */
   @media (max-width: 900px) {
     .intro {
@@ -777,7 +1130,6 @@
       padding: 2.2rem 1.1rem 1.6rem;
     }
     .wide,
-    .who-sub,
     .face.extra {
       display: none;
     }
@@ -794,17 +1146,61 @@
       line-height: 1;
     }
     .band-block {
-      margin-top: 2.4rem;
+      margin-top: 1.8rem;
     }
     .who {
       font-size: 1.05rem;
     }
+    .band-heads {
+      row-gap: 1.3rem;
+    }
+    /* a narrow band: a line every five centuries is plenty */
+    .blueprint {
+      -webkit-mask-image: radial-gradient(
+        ellipse 90vw 52vh at 50% 50%,
+        #000 25%,
+        rgba(0, 0, 0, 0.55) 55%,
+        transparent 100%
+      );
+      mask-image: radial-gradient(
+        ellipse 90vw 52vh at 50% 50%,
+        #000 25%,
+        rgba(0, 0, 0, 0.55) 55%,
+        transparent 100%
+      );
+    }
+    .blueprint line:not(.major) {
+      display: none;
+    }
+    .ruler {
+      font-size: 0.66rem;
+    }
     .band {
       height: 2.9rem;
     }
-    .ticks {
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
+    .note {
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+    }
+    /* no room to fan out: the keys sit in two rows of four */
+    .fan {
+      display: none;
+    }
+    .keys {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px 0;
+      margin-top: 0.6rem;
+    }
+    .key {
+      border-radius: 6px;
+      padding: 0.42rem 0 0.36rem;
+    }
+    .key b {
+      font-size: 0.66rem;
+      letter-spacing: 0;
+    }
+    .key small {
+      font-size: 0.6rem;
     }
     .answers {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -822,7 +1218,7 @@
     }
     .words {
       grid-area: words;
-      padding-top: 0.4rem;
+      padding-top: 0.2rem;
     }
     .count b {
       font-size: 2.2rem;
@@ -832,6 +1228,7 @@
       letter-spacing: 0.12em;
     }
     .faces {
+      grid-template-columns: repeat(5, var(--face));
       margin-top: 0.7rem;
     }
     .lede {
@@ -854,6 +1251,13 @@
       left: auto;
       right: 0;
       translate: none;
+    }
+  }
+
+  /* the smallest phones: two keys to a row, so the long names fit */
+  @media (max-width: 360px) {
+    .keys {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

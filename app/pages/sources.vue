@@ -224,21 +224,21 @@
     font-size: 0.85rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #aca594;
+    color: #a7a59e;
     text-decoration: none;
   }
   .back:hover {
-    color: #e8d9a8;
+    color: var(--gold);
   }
   h1 {
     margin: 1.5rem 0 0.5rem;
     font-size: clamp(2.6rem, 9vw, 4rem);
     line-height: 1;
-    color: #e8d9a8;
+    color: var(--cream);
   }
   .lede {
     margin: 0 0 1.5rem;
-    color: #d6cfbf;
+    color: #d1cfc8;
   }
   nav {
     display: flex;
@@ -250,7 +250,7 @@
     font-size: 0.95rem;
   }
   nav a {
-    color: #d0c9b8;
+    color: #cbc9c2;
   }
   section {
     padding-top: 2.5rem;
@@ -260,20 +260,20 @@
     margin: 0 0 0.6rem;
     font-size: 2rem;
     line-height: 1.1;
-    color: #e8d9a8;
+    color: var(--cream);
   }
   h3 {
     margin: 2.2rem 0 0.6rem;
     font-size: 1.35rem;
     line-height: 1.2;
-    color: #ece6d9;
+    color: var(--cream-text);
     scroll-margin-top: 1rem;
   }
   .years {
     display: block;
     font-size: 0.85rem;
     letter-spacing: 0.12em;
-    color: #aca594;
+    color: #a7a59e;
   }
   .legend {
     display: flex;
@@ -283,18 +283,18 @@
     padding: 0;
     list-style: none;
     font-size: 0.9rem;
-    color: #aca594;
+    color: #a7a59e;
   }
   .not-sourced {
     margin: 0 0 1rem;
     font-size: 0.92rem;
-    color: #aca594;
+    color: #a7a59e;
   }
   .not-sourced summary {
     cursor: pointer;
     font-family: var(--font-ui);
     font-weight: 600;
-    color: #d0c9b8;
+    color: #cbc9c2;
   }
   .not-sourced ul {
     margin: 0.5rem 0 0;
@@ -310,12 +310,12 @@
   .keys dt {
     font-family: var(--font-ui);
     font-weight: 700;
-    color: #e8d9a8;
+    color: var(--gold);
     scroll-margin-top: 1rem;
   }
   .keys dd {
     margin: 0;
-    color: #d6cfbf;
+    color: #d1cfc8;
   }
   .entries {
     margin: 0;
@@ -326,7 +326,7 @@
     position: relative;
     margin: 0 0 0.75rem;
     padding-left: 1.6rem;
-    color: #ece6d9;
+    color: var(--cream-text);
   }
   .entries .mark {
     position: absolute;
@@ -348,10 +348,10 @@
   .note {
     display: block;
     font-size: 0.88rem;
-    color: #aca594;
+    color: #a7a59e;
   }
   .note a {
-    color: #d0c9b8;
+    color: #cbc9c2;
   }
   .sr-only {
     position: absolute;

@@ -96,7 +96,7 @@ export const eras: Era[] = [
       // eased in from the dark introduction above, and out to the next era below
       bg: 'linear-gradient(180deg, #171412 0, #b08a52 13rem, #c8a568 32rem, #c29d60 60%, #b28c54 calc(100% - 16rem), #d9d5cc 100%)',
       accent: '#1c4a86',
-      chromeAccent: '#d9b968',
+      chromeAccent: '#d4a13a',
       text: '#1c1105',
       muted: '#49340f',
       surface: 'linear-gradient(175deg, #e6cf9e 0%, #d9bd85 100%)',
@@ -143,7 +143,7 @@ export const eras: Era[] = [
     id: 'medieval',
     name: 'The Middle Ages',
     short: 'Medieval',
-    dates: '476 – 1400',
+    dates: '476 AD – 1400 AD',
     start: 476,
     end: 1400,
     tagline:
@@ -174,7 +174,7 @@ export const eras: Era[] = [
     id: 'earlymodern',
     name: 'Renaissance & Early Modern',
     short: 'Renaissance',
-    dates: '1400 – 1650',
+    dates: '1400 AD – 1650 AD',
     start: 1400,
     end: 1650,
     tagline:
@@ -191,6 +191,7 @@ export const eras: Era[] = [
     theme: {
       bg: 'linear-gradient(180deg, #5a1420 0, #6d1a29 26%, #5e1522 68%, #4d101b calc(100% - 16rem), #e9dfc6 100%)',
       accent: '#e6c675',
+      chromeAccent: '#d4a13a',
       text: '#f6e9d2',
       muted: '#e6cab6',
       surface:
@@ -206,7 +207,7 @@ export const eras: Era[] = [
     id: 'enlightenment',
     name: 'The Enlightenment',
     short: 'Enlightenment',
-    dates: '1650 – 1789',
+    dates: '1650 AD – 1789 AD',
     start: 1650,
     end: 1789,
     tagline:
@@ -223,7 +224,7 @@ export const eras: Era[] = [
     theme: {
       bg: 'linear-gradient(180deg, #e9dfc6 0, #f0e7d0 28%, #eadfc4 70%, #dfd2b4 calc(100% - 16rem), #2a2622 100%)',
       accent: '#1f3a6b',
-      chromeAccent: '#e8d9a8',
+      chromeAccent: '#d4a13a',
       text: '#1c160b',
       muted: '#50442b',
       surface: 'linear-gradient(172deg, #f9f3e2 0%, #f0e6cd 100%)',
@@ -238,7 +239,7 @@ export const eras: Era[] = [
     id: 'industrial',
     name: 'The Industrial Age',
     short: 'Industrial',
-    dates: '1789 – 1914',
+    dates: '1789 AD – 1914 AD',
     start: 1789,
     end: 1914,
     tagline:
@@ -277,7 +278,7 @@ export const eras: Era[] = [
     id: 'modern',
     name: 'The Modern Age',
     short: 'Modern',
-    dates: '1914 – 1991',
+    dates: '1914 AD – 1991 AD',
     start: 1914,
     end: 1991,
     tagline:
@@ -317,7 +318,7 @@ export const eras: Era[] = [
     id: 'now',
     name: 'The Contested Present',
     short: 'Now',
-    dates: '1991 – Today',
+    dates: '1991 AD – Today',
     start: 1991,
     end: 2026,
     tagline:
