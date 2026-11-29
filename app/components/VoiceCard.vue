@@ -5,7 +5,8 @@
    * THE QUOTE CARD — a face, a name, and the person's own words, in a small
    * modal: dark red for the collectivists, dark blue for liberty. Close with
    * the X, Escape, or a click anywhere off the card. The people and their
-   * quotes live in data/axisPeople.ts.
+   * quotes live in data/axisPeople.ts. Mounted once, in the page; open it
+   * with useVoice().openVoice.
    */
 
   const card = ref<HTMLDialogElement | null>(null)
@@ -26,7 +27,8 @@
     if (event.target === card.value) close()
   }
 
-  defineExpose({ open })
+  const { request } = useVoice()
+  watch(request, (r) => r && open(r.face, r.side))
 </script>
 
 <template>

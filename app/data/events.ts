@@ -40,6 +40,9 @@ export interface TimelineEvent {
   source?: string
   /** Optional pull quote, set large on the card: for the moments that earn it */
   quote?: { text: string; who: string }
+  /** When the picture is a portrait of one of the faces in data/axisPeople.ts:
+   *  its `p-…` key. Clicking the picture then opens their own words. */
+  person?: string
 }
 
 export const events: TimelineEvent[] = [
@@ -702,6 +705,7 @@ export const events: TimelineEvent[] = [
     freedom: 58,
     magnitude: 3,
     icon: '🗝️',
+    person: 'p-locke',
   },
   {
     id: 'montesquieu',
@@ -716,6 +720,7 @@ export const events: TimelineEvent[] = [
     freedom: 55,
     magnitude: 2,
     icon: '⚖️',
+    person: 'p-montesquieu',
   },
   {
     id: 'rousseau',
@@ -730,6 +735,7 @@ export const events: TimelineEvent[] = [
     freedom: 35,
     magnitude: 2,
     icon: '🌿',
+    person: 'p-rousseau',
   },
   {
     id: 'wealth-of-nations',
@@ -830,6 +836,7 @@ export const events: TimelineEvent[] = [
     freedom: 60,
     magnitude: 3,
     icon: '🔓',
+    person: 'p-wilberforce',
     source:
       'Slave Trade Act 1807; Slavery Abolition Act 1833; Brazil, Lei Áurea, 1888; Qing edict of 1910; Saudi Arabia, royal decree of 1962; Mauritania, ordinance of 1981 (made a crime only in 2007).',
   },
@@ -846,6 +853,7 @@ export const events: TimelineEvent[] = [
     freedom: 80,
     magnitude: 2,
     icon: '🖋️',
+    person: 'p-tocqueville',
   },
   {
     id: 'communist-manifesto',
@@ -860,6 +868,7 @@ export const events: TimelineEvent[] = [
     freedom: 20,
     magnitude: 3,
     icon: '📕',
+    person: 'p-marx',
   },
   {
     id: 'civil-war',
@@ -990,6 +999,7 @@ export const events: TimelineEvent[] = [
     freedom: 3,
     magnitude: 3,
     icon: '☭',
+    person: 'p-lenin',
   },
   {
     id: 'mussolini',
@@ -1004,6 +1014,7 @@ export const events: TimelineEvent[] = [
     freedom: 8,
     magnitude: 2,
     icon: '🪓',
+    person: 'p-mussolini',
   },
   {
     id: 'new-deal',
@@ -1046,6 +1057,7 @@ export const events: TimelineEvent[] = [
     freedom: 2,
     magnitude: 3,
     icon: '⚠️',
+    person: 'p-hitler',
   },
   {
     id: 'great-terror',
@@ -1060,6 +1072,7 @@ export const events: TimelineEvent[] = [
     freedom: 1,
     magnitude: 2,
     icon: '🚪',
+    person: 'p-stalin',
   },
   {
     id: 'ww2',
@@ -1088,6 +1101,7 @@ export const events: TimelineEvent[] = [
     freedom: 60,
     magnitude: 2,
     icon: '📘',
+    person: 'p-hayek',
   },
   {
     id: 'mao',
@@ -1102,6 +1116,7 @@ export const events: TimelineEvent[] = [
     freedom: 2,
     magnitude: 3,
     icon: '🇨🇳',
+    person: 'p-mao',
   },
   {
     id: 'great-leap',
@@ -1130,6 +1145,7 @@ export const events: TimelineEvent[] = [
     freedom: 65,
     magnitude: 3,
     icon: '🎓',
+    person: 'p-marcuse',
   },
   {
     id: 'civil-rights-act',

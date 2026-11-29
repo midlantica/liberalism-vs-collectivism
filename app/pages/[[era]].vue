@@ -195,6 +195,9 @@
       <YearOdometer />
     </EraRail>
 
+    <!-- the one quote card: the intro's faces and the timeline's portraits open it -->
+    <VoiceCard />
+
     <!-- ═══════════════ INTRODUCTION — 5,500 years in one band ═══════════════ -->
     <IntroBand id="intro" data-era="intro" :moments="eventCount" />
 

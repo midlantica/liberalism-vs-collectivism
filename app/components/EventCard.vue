@@ -36,6 +36,21 @@
   // the ratchet or torch, on the cards that carry one
   const mark = computed(() => marks[props.event.id])
 
+  /**
+   * When the picture is a portrait of one of the intro's faces, it opens that
+   * person's own words: the frame becomes a button, tagged in their side's
+   * colour.
+   */
+  const voice = computed(() => findVoice(props.event.person))
+  const voiceLabel = computed(() => {
+    const name = voice.value?.face.name
+    return name ? `In ${name.split(' ').pop()}'s words` : ''
+  })
+  const { openVoice } = useVoice()
+  function hear() {
+    if (voice.value) openVoice(voice.value.face, voice.value.side)
+  }
+
   const dotColor = computed(() => freedomColor(props.event.freedom))
 
   const categoryLabel: Record<string, string> = {
@@ -106,14 +121,30 @@
     />
     <!-- the picture, across the road from the card -->
     <figure v-if="picture && !lane" class="plate">
-      <img
-        :src="picture.src"
-        :width="picture.w"
-        :height="picture.h"
-        :alt="event.title"
-        :title="picture.credit"
-        loading="lazy"
-      />
+      <component
+        :is="voice ? 'button' : 'div'"
+        class="frame"
+        :class="voice && `voice-${voice.side}`"
+        :type="voice ? 'button' : undefined"
+        :aria-label="voice ? `${voiceLabel}: ${voice.face.name}` : undefined"
+        @click="hear"
+      >
+        <img
+          :src="picture.src"
+          :width="picture.w"
+          :height="picture.h"
+          :alt="voice ? '' : event.title"
+          :title="picture.credit"
+          loading="lazy"
+        />
+        <span v-if="voice" class="voice-tag" aria-hidden="true"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 19v-5.5C3 9 5.7 6.2 10 5.5V8.4c-2.2.6-3.3 2-3.3 4.1H10V19zm11 0v-5.5c0-4.5 2.7-7.3 7-8V8.4c-2.2.6-3.3 2-3.3 4.1H21V19z"
+            /></svg
+          >{{ voiceLabel }}</span
+        >
+      </component>
     </figure>
     <!-- card -->
     <article class="card">
@@ -134,16 +165,32 @@
           <h3 class="title">{{ typo(event.title) }}</h3>
         </div>
       </header>
-      <img
+      <component
+        :is="voice ? 'button' : 'div'"
         v-if="picture"
-        class="card-img"
-        :src="picture.src"
-        :width="picture.w"
-        :height="picture.h"
-        :alt="event.title"
-        :title="picture.credit"
-        loading="lazy"
-      />
+        class="card-pic"
+        :class="voice && `voice-${voice.side}`"
+        :type="voice ? 'button' : undefined"
+        :aria-label="voice ? `${voiceLabel}: ${voice.face.name}` : undefined"
+        @click="hear"
+      >
+        <img
+          class="card-img"
+          :src="picture.src"
+          :width="picture.w"
+          :height="picture.h"
+          :alt="voice ? '' : event.title"
+          :title="picture.credit"
+          loading="lazy"
+        />
+        <span v-if="voice" class="voice-tag" aria-hidden="true"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 19v-5.5C3 9 5.7 6.2 10 5.5V8.4c-2.2.6-3.3 2-3.3 4.1H10V19zm11 0v-5.5c0-4.5 2.7-7.3 7-8V8.4c-2.2.6-3.3 2-3.3 4.1H21V19z"
+            /></svg
+          >{{ voiceLabel }}</span
+        >
+      </component>
       <blockquote v-if="event.quote" class="pull">
         <p>"{{ event.quote.text }}"</p>
         <cite>{{ event.quote.who }}</cite>
@@ -340,6 +387,17 @@
     line-height: 1.25;
     color: var(--era-text);
   }
+  .card-pic {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin-top: 0.7rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+  }
   .card-img {
     display: block;
     width: 100%;
@@ -347,7 +405,6 @@
     max-height: 15rem;
     object-fit: cover;
     object-position: center 25%;
-    margin-top: 0.7rem;
     border-radius: 4px;
     border: 1px solid color-mix(in srgb, var(--era-accent) 30%, transparent);
     /* a common tone, so pictures from forty centuries sit together */
@@ -371,6 +428,17 @@
     left: calc(var(--spine-x) + var(--connector-w, 3.2rem));
     justify-content: flex-start;
   }
+  .frame {
+    position: relative;
+    display: block;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    transition: transform 0.25s ease;
+  }
   .plate img {
     display: block;
     width: auto;
@@ -383,13 +451,86 @@
     border-radius: 3px;
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
     filter: sepia(0.08);
+    transition: box-shadow 0.25s ease;
   }
   /* hung by hand: never quite square */
-  .side-right .plate img {
+  .side-right .frame {
     transform: rotate(-1.2deg);
   }
-  .side-left .plate img {
+  .side-left .frame {
     transform: rotate(1deg);
+  }
+
+  /* ── a portrait that speaks: tagged, and lifted under the pointer ── */
+  .voice-state {
+    --voice: #b23a3a;
+  }
+  .voice-liberty {
+    --voice: #3f78d4;
+  }
+  button.frame,
+  button.card-pic {
+    cursor: pointer;
+  }
+  .voice-tag {
+    position: absolute;
+    left: 0.75rem;
+    bottom: -0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.22rem 0.75rem 0.2rem 0.24rem;
+    border: 1.5px solid var(--voice);
+    border-radius: 999px;
+    background: rgba(14, 12, 11, 0.94);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--cream);
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+  }
+  .voice-tag svg {
+    flex: none;
+    width: 1.45rem;
+    height: 1.45rem;
+    padding: 0.28rem;
+    border-radius: 50%;
+    background: var(--voice);
+    fill: #fff;
+  }
+  button.frame:hover,
+  button.frame:focus-visible {
+    transform: rotate(0deg) translateY(-4px);
+    outline: none;
+  }
+  button.frame:hover img,
+  button.frame:focus-visible img {
+    box-shadow:
+      0 16px 34px rgba(0, 0, 0, 0.45),
+      0 0 0 2px var(--voice);
+  }
+  button.frame:hover .voice-tag,
+  button.frame:focus-visible .voice-tag,
+  button.card-pic:hover .voice-tag,
+  button.card-pic:focus-visible .voice-tag {
+    background: var(--voice);
+    transform: scale(1.05);
+  }
+  button.card-pic:focus-visible {
+    outline: 2px solid var(--voice);
+    outline-offset: 2px;
+  }
+  /* inside the card, the tag sits on the picture's own corner */
+  .card-pic .voice-tag {
+    bottom: 0.55rem;
+    left: 0.55rem;
   }
   /* a row with a plate is at least as tall as the plate */
   .has-plate {
@@ -397,7 +538,7 @@
   }
   /* where the plate hangs, the card does not repeat the picture */
   @media (min-width: 761px) {
-    .has-plate .card-img {
+    .has-plate .card-pic {
       display: none;
     }
   }

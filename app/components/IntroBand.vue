@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { images } from '~/data/images'
-  import { tyrants, heroes, type Face, type Side } from '~/data/axisPeople'
+  import { tyrants, heroes } from '~/data/axisPeople'
   import { eras } from '~/data/eras'
 
   /**
@@ -161,7 +161,7 @@
   const libertyFaces = faces(heroes)
   const popIn = (i: number) => ({ animationDelay: ms(FACES_AT + i * 45) })
 
-  const card = ref<{ open: (face: Face, side: Side) => void } | null>(null)
+  const { openVoice } = useVoice()
 
   /* ── the counts ── */
   const wipeEl = ref<HTMLElement | null>(null)
@@ -347,7 +347,7 @@
               class="face"
               :class="{ extra: !f.phone }"
               :style="popIn(i)"
-              @click="card?.open(f, 'state')"
+              @click="openVoice(f, 'state')"
             >
               <span class="disc"><img :src="f.src" alt="" /></span>
               <span class="name">{{ f.name }}</span>
@@ -380,7 +380,7 @@
               class="face"
               :class="{ extra: !f.phone }"
               :style="popIn(i + 3)"
-              @click="card?.open(f, 'liberty')"
+              @click="openVoice(f, 'liberty')"
             >
               <span class="disc"><img :src="f.src" alt="" /></span>
               <span class="name">{{ f.name }}</span>
@@ -394,8 +394,6 @@
         Philadelphia. Other civilizations have their own roads.
       </p>
     </div>
-
-    <VoiceCard ref="card" />
   </header>
 </template>
 
