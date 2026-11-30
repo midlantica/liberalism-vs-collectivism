@@ -31,5 +31,8 @@ yarn.lock
 # scratch downloads (not part of the site)
 public/images/raw/
 
-# the booklet PDF is printed from /booklet (node scripts/booklet-pdf.mjs)
+# the booklet's PDF and Affinity file stay on this computer only: the PDF is
+# printed from /booklet (node scripts/booklet-pdf.mjs), the .af is that PDF
+# opened in Affinity. Neither goes to GitHub or Netlify.
 booklet/*.pdf
+booklet/*.af
