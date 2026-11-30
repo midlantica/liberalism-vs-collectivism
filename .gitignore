@@ -30,3 +30,6 @@ yarn.lock
 
 # scratch downloads (not part of the site)
 public/images/raw/
+
+# the booklet PDF is printed from /booklet (node scripts/booklet-pdf.mjs)
+booklet/*.pdf

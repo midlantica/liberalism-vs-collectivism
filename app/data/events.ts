@@ -573,6 +573,25 @@ export const events: TimelineEvent[] = [
     icon: '🌷',
   },
   {
+    id: 'semayne',
+    year: 1604,
+    yearLabel: '1604',
+    era: 'earlymodern',
+    track: 'world',
+    title: "A Man's House Is His Castle",
+    blurb:
+      "A quarrel over a dead man's goods, locked in a London house, brings the King's Bench to a question older than the case: when may the sheriff break down your door? Edward Coke reports the answer. The king's officers may still come in on the king's business, but only after knocking, saying why they have come, and being refused. The front door becomes a line the Crown must answer for.",
+    category: 'liberty',
+    freedom: 52,
+    magnitude: 2,
+    icon: '🏰',
+    quote: {
+      text: 'The house of everyone is to him as his castle and fortress, as well for his defence against injury and violence, as for his repose.',
+      who: "Semayne's Case, reported by Edward Coke",
+    },
+    source: "Semayne's Case (King's Bench, 1604), 5 Co. Rep. 91a, 77 ER 194.",
+  },
+  {
     id: 'scientific-revolution',
     year: 1610,
     yearLabel: '1610',

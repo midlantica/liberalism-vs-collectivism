@@ -117,7 +117,10 @@
     <!-- connector -->
     <div
       class="connector"
-      :style="{ background: freedomColor(event.freedom, 0.45) }"
+      :style="{
+        background: dotColor,
+        boxShadow: `0 0 6px ${freedomColor(event.freedom, 0.5)}`,
+      }"
     />
     <!-- the picture, across the road from the card -->
     <figure v-if="picture && !lane" class="plate">
@@ -284,10 +287,14 @@
   }
 
   /* connector from spine to card */
+  /* full colour and 3px, so it holds up on the dark grounds; centred on the
+     dot (its top + half its 15px) */
   .connector {
     position: absolute;
-    top: calc(clamp(1.4rem, 3vh, 2.6rem) + 1.5rem);
-    height: 1px;
+    top: calc(clamp(1.4rem, 3vh, 2.6rem) + 1.1rem + 7.5px);
+    translate: 0 -50%;
+    height: 3px;
+    border-radius: 2px;
     width: var(--connector-w, 3.2rem);
     z-index: 1;
   }

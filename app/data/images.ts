@@ -1215,6 +1215,15 @@ export const images: Record<string, SiteImage> = {
     license: 'Public domain',
     page: 'https://commons.wikimedia.org/wiki/File:Retrato_de_Julio_C%C3%A9sar_(26724093101)_(cropped).jpg',
   },
+  semayne: {
+    src: '/images/history/semayne.webp',
+    w: 556,
+    h: 900,
+    title: 'Edward Coke, Lord Chief Justice',
+    artist: 'Marcus Gheeraerts the Younger',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Marcus_the_Younger_Gheeraerts_-_Edward_Coke_Lord_Chief_Justice.jpg',
+  },
   'scientific-revolution': {
     src: '/images/history/scientific-revolution.webp',
     w: 708,

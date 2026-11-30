@@ -378,7 +378,10 @@
       font-size: 0.66rem;
       letter-spacing: 0.1em;
     }
+    /* no left padding: the spine is placed from the body's edge and the dots
+       from the rows' edge, so the two must be the same edge */
     .era-body {
+      padding-left: 0;
       padding-bottom: 3rem;
     }
     .spine-lane {

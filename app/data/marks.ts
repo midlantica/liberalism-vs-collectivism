@@ -361,6 +361,55 @@ export const marks: Record<string, Mark> = {
       },
     ],
   },
+  semayne: {
+    kind: 'torch',
+    title: "Spark: Semayne's Case, 1604",
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          "The old law already let a man defend his house against thieves. What it had never pinned down was how far the king's own officers could go.",
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          'Coke\'s report: "That the house of everyone is to him as his castle and fortress, as well for his defence against injury and violence, as for his repose."',
+        ],
+      },
+      {
+        label: 'The other side',
+        text: [
+          'The castle had a gate. "In all cases when the King is party, the sheriff (if the doors be not open) may break [into] the party\'s house", once he has said why he has come and asked for the doors to be opened. Coke drew a line the Crown had to answer for, not a wall it could never cross.',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          'Boston, 1761: James Otis against general search warrants. "A man\'s house is his castle; and whilst he is quiet, he is as well guarded as a prince in his castle." Thirty years later the Fourth Amendment wrote it into American law.',
+          'London, 1763: William Pitt against a cider tax that let excise men search the homes where farmers kept their cider. "The poorest man may in his cottage bid defiance to all the forces of the Crown... the rain may enter; but the King of England cannot enter!" (as Lord Brougham reported it in 1839).',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: "Semayne's Case, 5 Co. Rep. 91a (text)",
+        url: 'https://groups.csail.mit.edu/mac/classes/6.805/admin/admin-fall-2005/weeks/semayne.html',
+      },
+      {
+        name: 'Otis, Against Writs of Assistance (1761)',
+        url: 'https://en.wikiquote.org/wiki/James_Otis_Jr.',
+      },
+      {
+        name: 'Pitt, as reported by Brougham (1839)',
+        url: 'https://en.wikiquote.org/wiki/William_Pitt,_1st_Earl_of_Chatham',
+      },
+      {
+        name: 'The Cider Bill of 1763',
+        url: 'https://en.wikipedia.org/wiki/Cider_Bill_of_1763',
+      },
+    ],
+  },
   putney: {
     kind: 'torch',
     title: 'Spark: the Putney Debates, 1647',
