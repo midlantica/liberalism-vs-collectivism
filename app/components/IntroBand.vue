@@ -124,8 +124,10 @@
   }
 
   /* ── the faces: the state's people under the red count, liberty's under
-        the blue, each side in order of birth (see data/axisPeople.ts). Seven
-        to a row; a phone shows ten of each. ── */
+        the blue. Each side sets those who governed first, then the thinkers
+        (a thinner ring), each in order of birth (see data/axisPeople.ts), so
+        no thinker sits among the dictators. Seven to a row; a phone shows ten
+        of each. ── */
   const ON_PHONE = new Set([
     'p-louis',
     'p-rousseau',
@@ -149,7 +151,10 @@
     'p-sowell',
   ])
   function faces(list: typeof tyrants) {
-    return list
+    return [
+      ...list.filter((p) => p.governed),
+      ...list.filter((p) => !p.governed),
+    ]
       .filter((p) => images[p.key])
       .map((p) => ({
         ...p,
@@ -345,7 +350,7 @@
               :key="f.key"
               type="button"
               class="face"
-              :class="{ extra: !f.phone }"
+              :class="{ extra: !f.phone, thinker: !f.governed }"
               :style="popIn(i)"
               @click="openVoice(f, 'state')"
             >
@@ -353,6 +358,7 @@
               <span class="name">{{ f.name }}</span>
             </button>
           </div>
+          <p class="kind"><b>The rulers</b>, then <span>the thinkers</span></p>
         </div>
 
         <div class="words">
@@ -378,7 +384,7 @@
               :key="f.key"
               type="button"
               class="face"
-              :class="{ extra: !f.phone }"
+              :class="{ extra: !f.phone, thinker: !f.governed }"
               :style="popIn(i + 3)"
               @click="openVoice(f, 'liberty')"
             >
@@ -386,6 +392,7 @@
               <span class="name">{{ f.name }}</span>
             </button>
           </div>
+          <p class="kind"><b>The leaders</b>, then <span>the thinkers</span></p>
         </div>
       </div>
 
@@ -851,6 +858,29 @@
   .side-liberty .faces {
     justify-content: end;
   }
+  /* what the two kinds of ring mean */
+  .kind {
+    margin-top: clamp(0.45rem, 1.3vh, 0.75rem);
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    animation: fade 0.6s ease-out var(--ours-at) both;
+  }
+  .side-liberty .kind {
+    text-align: right;
+  }
+  /* set like the rings: the governed bold in the side's colour, the thinkers
+     lighter, in its quieter tint */
+  .kind b {
+    font-weight: 700;
+    color: var(--ring);
+  }
+  .kind span {
+    color: color-mix(in srgb, var(--ring) 70%, var(--cream));
+  }
   .words {
     padding-top: 0.2rem;
     animation: fade 0.8s ease-out 0.5s both;
@@ -983,6 +1013,11 @@
     transition:
       transform 0.25s ease,
       box-shadow 0.25s ease;
+  }
+  /* a thinker: a thinner ring, in the side's colour but quieter */
+  .thinker .disc {
+    border-width: 1px;
+    border-color: color-mix(in srgb, var(--ring) 70%, var(--cream));
   }
   .disc img {
     display: block;
@@ -1228,6 +1263,11 @@
     .faces {
       grid-template-columns: repeat(5, var(--face));
       margin-top: 0.7rem;
+    }
+    .kind {
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      line-height: 1.5;
     }
     .lede {
       font-size: 1.02rem;

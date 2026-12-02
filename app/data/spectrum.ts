@@ -120,7 +120,7 @@ export const steps: Step[] = [
     act: 1,
     kicker: 'But not all were free',
     title: 'The promise outran the practice.',
-    text: "Slavery had been a constant of every civilization on Earth, and the new Republic did not end it. Winning independence from the British Empire had taken everything the colonies had. The Constitution promised more than the country yet delivered. Collecting on that promise would take eighty years and some 750,000 lives — and it was the Founders' own words that were used to demand it.",
+    text: "The new Republic did not end slavery. Winning independence from the British Empire had taken everything the colonies had. The Constitution promised more than the country yet delivered. Collecting on that promise would take eighty years and some 750,000 lives — and it was the Founders' own words that were used to demand it.",
     cam: { x: 270, y: 190, w: 660, h: 340 },
   },
 
@@ -148,7 +148,7 @@ export const steps: Step[] = [
     act: 3,
     kicker: 'The actual US political spectrum',
     title: 'It runs up the other axis.',
-    text: 'American politics is an argument about altitude. The Founders, the original liberals, near the top with the libertarians. Republicans below them. The uniparty in the mixed middle. Democrats and progressives down where government is big and the individual is small.',
+    text: 'American politics is an argument about altitude: how much should government do? Measure each side by that, and the Founders, the original liberals, stand near the top with the libertarians. Republicans and conservatives, when they mean it, come next. In the mixed middle sits the uniparty: the career politicians of both parties, who quarrel on camera and vote together to grow the state. Democrats and progressives stand lower, where government is big and the individual is small. They call themselves liberal; the original liberals stood at the other end.',
     cam: { x: 170, y: 165, w: 770, h: 795 },
   },
   {
@@ -210,7 +210,7 @@ export const steps: Step[] = [
     act: 5,
     kicker: '1870–1913 · The Gilded Age',
     title: 'Gilded? It was golden.',
-    text: 'In forty years the American economy grows about fivefold and passes Britain to become the largest on Earth. Railroads span the continent. Steel, oil, electric light, the telephone, the automobile and the airplane all arrive. More than twenty million immigrants cross an ocean to get in. Through all of it Washington spends about three cents of every dollar the country earns, and takes no tax on income.',
+    text: 'In forty years the American economy grows about fivefold and passes Britain to become the largest on Earth. Railroads span the continent. Steel, oil, electric light, the telephone, the automobile and the airplane all arrive. More than twenty million immigrants cross an ocean to get in. Through all of it Washington spends about three cents of every dollar the country earns, and takes no tax on income. Its critics name the children in the mills and Jim Crow. But children had worked on every farm on Earth; what sent them to school was the wealth this age made. And Jim Crow had to be written into law, because the market kept undoing it: a bigot who turns away good workers or paying customers hands them to his rival.',
     cam: { x: 270, y: 215, w: 680, h: 420 },
     spend: 1900,
   },
@@ -363,10 +363,10 @@ export const layers: Layer[] = [
     src: '/spectrum-art/libertarians.svg',
   }),
   L('uniparty', 'svg', 289.2, 585.5, 183, 103, 'parties', {
-    alt: 'Uniparty RINOs',
+    alt: 'The Uniparty',
   }),
   L('democrats', 'svg', 289.2, 765.46, 183, 168, 'parties', {
-    alt: 'Democrats, Progressives — not liberal!',
+    alt: 'Democrats, Progressives — not liberal',
   }),
   L('republicans', 'svg', 289.2, 390.39, 183, 113, 'parties', {
     alt: 'Republicans, Conservatives',

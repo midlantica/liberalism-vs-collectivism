@@ -18,6 +18,11 @@
   const copy = useDebtCopy()
   const title = computed(() => copy(props.event.title))
   const blurb = computed(() => copy(props.event.blurb))
+  /** the source line, with any web address in it made a link: odd parts are
+   *  the addresses */
+  const sourceParts = computed(() =>
+    (props.event.source ?? '').split(/(https?:\/\/[^\s]*[^\s.,;)])/)
+  )
 
   /**
    * The event's picture. Before the fork there is open ground on the far side
@@ -204,7 +209,13 @@
         <cite>{{ event.quote.who }}</cite>
       </blockquote>
       <p class="blurb">{{ typo(blurb) }}</p>
-      <p v-if="event.source" class="source">{{ typo(event.source) }}</p>
+      <p v-if="event.source" class="source">
+        <template v-for="(part, i) in sourceParts" :key="i">
+          <a v-if="i % 2" :href="part" target="_blank" rel="noopener">{{
+            part.replace(/^https?:\/\//, '')
+          }}</a><template v-else>{{ typo(part) }}</template>
+        </template>
+      </p>
     </article>
   </div>
 </template>
@@ -592,6 +603,11 @@
     color: var(--era-muted);
   }
 
+  .source a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
   .source {
     margin: 0.6rem 0 0;
     padding-top: 0.5rem;

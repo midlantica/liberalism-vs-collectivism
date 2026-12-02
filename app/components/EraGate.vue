@@ -74,12 +74,32 @@
     margin-inline: auto;
   }
   .gate-tagline {
+    position: relative;
+    isolation: isolate;
     margin: 0;
     font-size: clamp(1rem, 1.5vw, 1.25rem);
     line-height: 1.75;
     color: var(--era-text);
     letter-spacing: -0.02em;
     font-weight: 500;
+  }
+  /* a soft pad of the era's own card colour behind the words, fading out at
+     its edges, so a bright patch of the photo (the Sphinx) cannot wash them
+     out */
+  .gate-tagline::before {
+    content: '';
+    position: absolute;
+    inset: -1.4rem -3rem;
+    z-index: -1;
+    background: var(--era-surface, transparent);
+    opacity: 0.62;
+    -webkit-mask-image: radial-gradient(
+      closest-side,
+      #000 55%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+    pointer-events: none;
   }
 
   .reveal {

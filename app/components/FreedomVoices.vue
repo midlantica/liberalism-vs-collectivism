@@ -18,9 +18,12 @@
       id: 'henry-liberty',
       speaker: 'Patrick Henry',
       occasion: 'Second Virginia Convention',
-      // no one took the speech down; William Wirt rebuilt it from listeners' memories
-      date: 'March 23, 1775 · as reconstructed by William Wirt, 1817',
-      videoId: 'qmrH_wfhrx0',
+      // no one took the speech down; William Wirt rebuilt it from listeners' memories.
+      // The film: Jacob Lief as Henry in the St. John's Church Foundation's
+      // reenactment, inside the church itself, 3 July 2022 (Richmond
+      // Times-Dispatch, video by Alexa Welch Edlund)
+      date: 'March 23, 1775 · as reconstructed by William Wirt, 1817 · re-enacted in St. John’s Church',
+      videoId: 'fZDk-dz-M14',
       cues: [
         {
           text: 'Is life so dear, or peace so sweet, as to be purchased at the price of chains and slavery? Forbid it, Almighty God! I know not what course others may take; but as for me, give me liberty or give me death!',
@@ -389,16 +392,20 @@
   .voice-stage {
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.85fr);
+    /* the gutter between the film and its words */
+    column-gap: clamp(1.25rem, 2.5vw, 2.5rem);
     aspect-ratio: 2.82 / 1;
     align-items: stretch;
     margin: 0 var(--voice-inset);
     overflow: hidden;
     border: 1px solid rgba(201, 170, 104, 0.16);
   }
+  /* the film fills its column's width, never more, so it cannot spill into
+     the gutter */
   .voice-film {
     align-self: center;
     aspect-ratio: 16 / 9;
-    height: 100%;
+    width: 100%;
     background: #000;
     box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.42);
   }
@@ -415,7 +422,8 @@
     flex-direction: column;
     justify-content: center;
     overflow: hidden;
-    padding: clamp(0.8rem, 2vw, 1.6rem) clamp(1.2rem, 2.5vw, 2.5rem);
+    padding: clamp(0.8rem, 2vw, 1.6rem) clamp(1.2rem, 2.5vw, 2.5rem)
+      clamp(0.8rem, 2vw, 1.6rem) 0;
   }
   .voice-text header {
     margin-bottom: 1.25rem;

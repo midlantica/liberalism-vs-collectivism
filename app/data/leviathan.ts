@@ -59,7 +59,7 @@ export const steps: LeviathanStep[] = [
     id: 'help',
     kicker: 'It always begins kindly',
     title: 'They came to help.',
-    text: 'A pension for the widow. Insurance against a bad harvest. A safety net, a helping hand, a war on poverty. Every program on the wall was sold as compassion, and plenty of the people who built them meant it. Maybe. But a government big enough to give you everything has to be big enough to take it first.',
+    text: 'A pension for the widow. Insurance against a bad harvest. A safety net, a helping hand, a war on poverty. Every program on the wall was sold as compassion, and plenty of the people who built them meant it. But a government big enough to give you everything has to be big enough to take it first.',
     scene: { giant: 0.34, absorbed: 8, taken: 0 },
     stat: {
       label: 'All government spending',
@@ -141,7 +141,7 @@ export const steps: LeviathanStep[] = [
     id: 'dependent',
     kicker: 'The hand that feeds',
     title: 'It makes us dependent.',
-    text: 'Each check makes a constituent, and each constituent is a vote for more checks. In 1929 about one dollar in a hundred of Americans’ personal income came from a government transfer. Today it is nearly one in five. About 66 million people are on Medicaid. Once that many people depend on a program, no politician dares touch it, and the strings run both ways: the voter is tied to the state, and the party that grows the state is tied to the voter it has bought.',
+    text: 'Each check makes a constituent, and each constituent is a vote for more checks. In 1929 about one dollar in a hundred of Americans’ personal income came from a government transfer. Today it is nearly one in five. About 66 million people are on Medicaid. Once that many people depend on a program, no politician dares touch it, and the strings run both ways: the voter is tied to the state, and the politicians who grow the state are tied to the voters who depend on it.',
     scene: { giant: 1, absorbed: 78, taken: 0 },
     stat: {
       label: 'Government transfers',
@@ -370,8 +370,8 @@ export const steps: LeviathanStep[] = [
   {
     id: 'extinction',
     kicker: 'Like locusts',
-    title: 'And then a people is gone.',
-    text: 'The newcomers have the children we stopped having, for a while. Within a generation or two their families shrink to match, and the machine moves on to the next people, and the next. A culture is thousands of years of songs, prayers and stories handed down from parent to child. Stop handing it down and it is gone in a few generations, and the land passes to whoever is still having children. Look at what the planners left behind. China, after the one-child policy, is down to one child per woman and shrinking. North Korea traded an ancient culture for the worship of one family. No culture on earth deserves to be erased, ours or any other.',
+    title: 'And then a culture is gone.',
+    text: 'Like locusts, the machine strips one field and moves on to the next. Imported workers fill the gap for a while, but within a generation or two their families shrink to match, and the machine needs the next people, and the next. A culture is thousands of years of songs, prayers and stories handed down from parent to child. If we stop handing it down, it can be gone in a few generations. Look at what the planners left behind: China, after the one-child policy, is down to one child per woman and shrinking, and North Korea traded an ancient culture for the worship of one family. No culture on earth deserves to be erased, ours or any other.',
     scene: { giant: 1, absorbed: 110, taken: 16 },
     stat: {
       label: 'Children per woman, China',

@@ -40,7 +40,9 @@ const page = await browser.newPage({
   viewport: { width: 1700, height: 1450 },
   deviceScaleFactor: 2,
 })
-await page.goto(`${base}/spectrum`, { waitUntil: 'networkidle' })
+// not 'networkidle': the dev server's live-reload connection never goes quiet
+await page.goto(`${base}/spectrum`, { waitUntil: 'load', timeout: 90000 })
+await page.waitForTimeout(4000) // the art layers and fonts arrive
 await page.evaluate(() => {
   const steps = document.querySelectorAll('#spectrum .step')
   steps[steps.length - 1].scrollIntoView({ block: 'center' })
@@ -66,7 +68,16 @@ if (col.top < 0) {
   await page.evaluate((d) => window.scrollBy(0, d), Math.floor(col.top))
   await page.waitForTimeout(500)
 }
-const { x, y } = await box('#spectrum .board')
+// the left nav is 8.4rem (134.4px) wide, which leaves the board between
+// pixels; nudge the column right by the leftover fraction
+let { x, y } = await box('#spectrum .board')
+if (x % 1) {
+  await page.addStyleTag({
+    content: `#spectrum .stage-col { margin-left: ${Math.ceil(x) - x}px !important }`,
+  })
+  await page.waitForTimeout(300)
+  ;({ x, y } = await box('#spectrum .board'))
+}
 if (x % 1 || y % 1)
   throw new Error(`the board is off the pixel grid: ${x}, ${y}`)
 await page.mouse.move(0, 0)

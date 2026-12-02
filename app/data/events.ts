@@ -634,11 +634,13 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Slavery Comes to the English Colonies',
     blurb:
-      'The first Africans are sold in Virginia. Slavery is at this date universal — practiced on every inhabited continent, as it had been for all recorded history. The English colonies join a very old crime; their descendants will be among the first to end it.',
+      'Some twenty Africans are sold in Virginia, brought by an English privateer that had taken them from a Portuguese slave ship. The English colonies join a very old crime; their descendants will be among the first to end it.',
     category: 'tyranny',
     freedom: 15,
     magnitude: 2,
     icon: '⛓️',
+    source:
+      'John Rolfe to Sir Edwin Sandys, January 1620: "20. and odd Negroes", bought for food. The ship was the White Lion, which had taken them from the São João Bautista.',
   },
   {
     id: 'mayflower',
@@ -739,6 +741,26 @@ export const events: TimelineEvent[] = [
     icon: '📰',
   },
   {
+    id: 'germantown-1688',
+    year: 1687.95,
+    yearLabel: '1688',
+    era: 'enlightenment',
+    track: 'world',
+    title: 'The First Protest Against Slavery in English America',
+    blurb:
+      'Four Quakers in Germantown, Pennsylvania, put the question to their meeting and answer it with the Golden Rule: do to all men as you would be done by, whatever their "generation, descent or Colour." The meeting passes it up; the Yearly Meeting declines to judge. Philadelphia\'s Quakers will not forbid their members to own slaves until 1776. Eleven years later, nine of the twelve men who found Britain\'s campaign against the slave trade are Quakers. The campaign that ended slavery began as a question of Christian conscience.',
+    category: 'liberty',
+    freedom: 55,
+    magnitude: 2,
+    icon: '🕊️',
+    quote: {
+      text: 'Is there any that would be done or handled at this manner? viz., to be sold or made a slave for all the time of his life?',
+      who: 'The Germantown Quakers, 1688',
+    },
+    source:
+      'The Germantown Friends\' protest, 18 April 1688: the manuscript is at Haverford College, and a transcription is on Wikisource ("Memorial Against Slaveholding"). Philadelphia Yearly Meeting, 1776. The Society for Effecting the Abolition of the Slave Trade, London, 1787.',
+  },
+  {
     id: 'glorious-revolution',
     year: 1688,
     yearLabel: '1688',
@@ -781,6 +803,22 @@ export const events: TimelineEvent[] = [
     magnitude: 2,
     icon: '⚖️',
     person: 'p-montesquieu',
+  },
+  {
+    id: 'comanche-empire',
+    year: 1750,
+    yearLabel: 'c. 1750–1850',
+    era: 'enlightenment',
+    track: 'world',
+    title: 'The Comanche Empire',
+    blurb:
+      'Long before the U.S. Army reached the southern Plains, they belonged to an empire. Mounted on Spanish horses, the Comanche drove the Apache off the grasslands and for a century ruled from Texas to Kansas, raiding deep into Mexico, almost to Mexico City, for horses and captives, whom they kept, sold or adopted. Smallpox and cholera broke their power in the late 1840s; the U.S. Army ended it in 1875. Conquest on these plains did not begin with the settlers.',
+    category: 'war',
+    freedom: 25,
+    magnitude: 2,
+    icon: '🐎',
+    source:
+      'Pekka Hämäläinen, The Comanche Empire (Yale, 2008), which dates their dominance to roughly 1750–1850; Brian DeLay, War of a Thousand Deserts (Yale, 2008), on the raids into Mexico. The end: the Red River War, 1874–75.',
   },
   {
     id: 'rousseau',
@@ -958,6 +996,26 @@ export const events: TimelineEvent[] = [
     icon: '🩸',
   },
   {
+    id: 'great-enrichment',
+    year: 1800,
+    yearLabel: '1800 → today',
+    era: 'industrial',
+    track: 'world',
+    title: 'The Great Enrichment',
+    blurb:
+      'For five thousand years the way to great wealth was to take it. Then, starting in Holland and Britain, it became possible to get rich by making what other people wanted to buy. Real income per head in the free countries has risen some thirtyfold since 1800, and the share of humanity in extreme poverty has fallen from about three in four to about one in ten. The makers keep a sliver: innovators capture about two cents of every dollar of value they create. The rest goes to everyone else.',
+    category: 'idea',
+    freedom: 70,
+    magnitude: 3,
+    icon: '📈',
+    quote: {
+      text: "Before the rise of capitalism, the way people amassed great wealth was by looting, plundering, and enslaving their fellow man. Capitalism made it possible to become wealthy by serving one's fellow man.",
+      who: 'Walter E. Williams, "Capitalism and the Common Man"',
+    },
+    source:
+      'The name and the thirtyfold: Deirdre McCloskey, Bourgeois Equality (2016). Extreme poverty, 1820 and today: Our World in Data, from Moatsos (2021) and the World Bank. Two cents on the dollar: William Nordhaus, "Schumpeterian Profits in the American Economy," NBER, 2004, about 2.2% for 1948–2001. Williams: Foundation for Economic Education.',
+  },
+  {
     id: 'napoleon',
     year: 1804,
     yearLabel: '1804',
@@ -979,7 +1037,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Britain Abolishes the Slave Trade, Then Slavery',
     blurb:
-      "The world's strongest navy turns from protecting the slave trade to hunting it, at ruinous cost and no profit. An institution as old as civilization is dismantled by the very liberal ideas its critics call hypocrisy. Brazil, the last in the Americas, follows in 1888; China in 1910; Saudi Arabia in 1962; Mauritania in 1981.",
+      "The world's strongest navy turns from protecting the slave trade to hunting it, at ruinous cost and no profit. An institution as old as civilization is dismantled by liberal ideas. Brazil, the last in the Americas, follows in 1888; China in 1910; Saudi Arabia in 1962; Mauritania in 1981.",
     category: 'liberty',
     freedom: 60,
     magnitude: 3,
@@ -1139,11 +1197,13 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'The Progressive Era',
     blurb:
-      'American intellectuals return from German universities convinced the Constitution is obsolete and society should be managed by scientific experts. Wilson calls checks and balances "Newtonian" relics. The administrative state is conceived here — with impeccable manners.',
+      'American intellectuals return from German universities convinced the Constitution is obsolete and society should be managed by scientific experts. Wilson calls checks and balances "Newtonian" relics. The administrative state is conceived here: rule by experts, set apart from politics and out of the voters\' reach.',
     category: 'collectivist',
     freedom: 65,
     magnitude: 2,
     icon: '🎩',
+    source:
+      'Woodrow Wilson, The Study of Administration, 1887: "administration lies outside the proper sphere of politics." The Newtonian theory: Wilson, Constitutional Government in the United States, 1908.',
   },
   {
     id: '1913',
@@ -1310,6 +1370,38 @@ export const events: TimelineEvent[] = [
     person: 'p-mao',
   },
   {
+    id: 'india-quotas',
+    year: 1950.1,
+    yearLabel: '1950 → 2030',
+    era: 'modern',
+    track: 'world',
+    title: "India's Ten-Year Quotas",
+    blurb:
+      'India\'s new constitution reserves seats in Parliament for its lowest castes and tribes, victims of real and ancient discrimination, and sets an end date: ten years. Ten years later the date is pushed back ten more. Click. And again, to 1980, 1990, 2000, 2010, 2020 and now 2030. Quotas in jobs and colleges, which never had an end date, spread from the first groups to the "Other Backward Classes" in 1990 and the poorer families of everyone else in 2019. Thomas Sowell found the same in country after country: preferences sold as temporary become permanent, and grow.',
+    category: 'collectivist',
+    freedom: 50,
+    magnitude: 2,
+    icon: '🗳️',
+    source:
+      'Constitution of India, Article 334, extended by the 8th, 23rd, 45th, 62nd, 79th, 95th and 104th Amendments. Thomas Sowell, Affirmative Action Around the World (Yale, 2004).',
+  },
+  {
+    id: 'tibet',
+    year: 1950.8,
+    yearLabel: '1950 →',
+    era: 'modern',
+    track: 'world',
+    title: 'China Takes Tibet',
+    blurb:
+      "In October 1950 the People's Liberation Army crosses into Tibet. The next spring Tibet's envoys in Beijing sign an agreement for the \"peaceful liberation\" of their country, without their government's leave. In 1959 Lhasa rises; the rising is crushed, and the Dalai Lama flees to India. By the end of the Cultural Revolution most of Tibet's monasteries lie in ruins. Today, UN experts say, about a million Tibetan children live in state boarding schools, taught in Chinese, far from their families. No court in Beijing has put this conquest on trial.",
+    category: 'collectivist',
+    freedom: 5,
+    magnitude: 2,
+    icon: '🏔️',
+    source:
+      'Tsering Shakya, The Dragon in the Land of Snows (1999). The schools: three UN special rapporteurs, 6 February 2023.',
+  },
+  {
     id: 'korea',
     year: 1953,
     yearLabel: '1953',
@@ -1347,12 +1439,14 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'The Frankfurt School Comes to America',
     blurb:
-      'Marxist theorists fleeing Hitler set up at Columbia and update the doctrine: if the workers won\'t revolt, run the revolution through culture. Click. A generation later Marcuse is the New Left\'s philosopher, the campuses erupt, and many students stay on as professors. Click. Rudi Dutschke calls it "the long march through the institutions." Marcuse agrees, in print. That is the ratchet.',
+      'Marxist theorists fleeing Hitler set up at Columbia and, since the workers will not revolt, turn to culture. Click. A generation later Marcuse is the New Left\'s philosopher, calling for "intolerance against movements from the Right." The campuses erupt, and many students stay on as professors. Click. Rudi Dutschke calls it "the long march through the institutions." Marcuse agrees, in print. That is the ratchet.',
     category: 'collectivist',
     freedom: 65,
     magnitude: 3,
     icon: '🎓',
     person: 'p-marcuse',
+    source:
+      'The turn to culture: Perry Anderson, Considerations on Western Marxism, 1976. Herbert Marcuse, Repressive Tolerance, 1965; and on the long march, Counterrevolution and Revolt, 1972.',
   },
   {
     id: 'civil-rights-act',
@@ -1376,7 +1470,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: "LBJ's Great Society",
     blurb:
-      'Medicare, Medicaid, food stamps, HUD: the largest expansion of the state since the New Deal. Johnson promised not merely to relieve poverty but "to cure it and, above all, to prevent it." It was already being cured. Between 1940 and 1960, with almost no federal programs, the share of Black families in poverty fell from 87% to 47%: work and growth were doing it. After 1964 the fall went on, but no faster, and some $22 trillion later the checks relieve want without ending it. Aid that is taken back as earnings rise makes work and marriage barely pay. When the 1996 reform tied welfare to work, employment among never-married mothers rose from 44% to 66% in seven years. The programs, of course, are eternal.',
+      'Medicare, Medicaid, food stamps, HUD: the largest expansion of the state since the New Deal. Johnson promised not merely to relieve poverty but "to cure it and, above all, to prevent it." It was already being cured. Between 1940 and 1960, with almost no federal programs, the share of Black families in poverty fell from 87% to 47%: work and growth were doing it. After 1964 the fall went on, but no faster, and some $22 trillion later the checks relieve want without ending it. Aid that is taken back as earnings rise makes work and marriage barely pay. When the 1996 reform tied welfare to work, employment among never-married mothers rose from 44% to 66% in seven years. Sixty years on, all four are still here.',
     category: 'collectivist',
     freedom: 55,
     magnitude: 3,
@@ -1439,6 +1533,22 @@ export const events: TimelineEvent[] = [
     freedom: 0,
     magnitude: 3,
     icon: '💀',
+  },
+  {
+    id: 'black-hills',
+    year: 1980.5,
+    yearLabel: '1980',
+    era: 'modern',
+    track: 'america',
+    title: 'America Puts Its Own Conquest on Trial',
+    blurb:
+      'In 1868 a treaty promised the Lakota the Black Hills, which they had themselves won from other nations in the late 1700s. Gold was found, and in 1877 Congress took the hills. In 1980 the Supreme Court ruled the taking unlawful and ordered it paid for, with a century of interest, quoting a lower court: "A more ripe and rank case of dishonorable dealings will never, in all probability, be found in our history, which is not, taken as a whole, the disgrace it now pleases some persons to believe." The Sioux refused the money; they want the hills, and the fund now tops a billion dollars. Every people on the Plains had taken land by force. Only one ever judged itself for it.',
+    category: 'liberty',
+    freedom: 80,
+    magnitude: 2,
+    icon: '⚖️',
+    source:
+      "United States v. Sioux Nation of Indians, 448 U.S. 371 (1980): $17.1 million, the hills' value in 1877, with 5% interest from that year; the quotation is from the Court of Claims, 1975. The Lakota in the Black Hills: Jeffrey Ostler, The Lakotas and the Black Hills (2010). The fund: about $1.3 billion by 2011 (PBS NewsHour).",
   },
   {
     id: 'berlin-wall',
@@ -1534,11 +1644,27 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'Equality Becomes "Equity"',
     blurb:
-      'Two letters dropped, and a continent of meaning. Equality meant the same rules for all; equity means engineered outcomes by group — which requires an engineer, with power, forever. DEI bureaucracies and ESG scores spread through institutions that answer to no voter. The long march arrives at its destination.',
+      'Two letters dropped, and a continent of meaning. Equality meant the same rules for all; equity means engineered outcomes by group — which requires an engineer, with power, forever. DEI bureaucracies and ESG scores spread through institutions that answer to no voter. By the 2020s the long march through the institutions had an office, a budget and a training day in many of them.',
     category: 'collectivist',
     freedom: 50,
     magnitude: 3,
     icon: '🧮',
+  },
+  {
+    id: 'denmark',
+    year: 2015.83,
+    yearLabel: '2015',
+    era: 'now',
+    track: 'world',
+    title: 'What About Denmark, Indeed?',
+    blurb:
+      'Asked about American praise for Nordic "socialism," Denmark\'s prime minister answers at Harvard: "Denmark is far from a socialist planned economy. Denmark is a market economy." True: Danes are free to speak, vote and trade. But the state takes some 45% of everything they produce and decides how to spend it, a market economy with someone else holding the wallet. Even counting free public services as income, Americans keep $51,147 a year each after tax; Danes keep $33,774. Sweden went further. By 1976 taxes took 102% of Astrid Lindgren\'s last kronor, and Sweden, fourth-richest in the OECD in the 1970s, fell to eleventh by 1993, then cut taxes and spending. "We have been socialists and we\'ve been successful," says the Swedish historian Johan Norberg, "but never at the same time."',
+    category: 'idea',
+    freedom: 70,
+    magnitude: 2,
+    icon: '🇩🇰',
+    source:
+      'Lars Løkke Rasmussen, Harvard Kennedy School, October 2015. Tax take: OECD, 2024. After-tax income per person, counting free public services: OECD Better Life Index. Lindgren\'s 102%: her satire "Pomperipossa in Monismania," Expressen, 1976. Sweden\'s OECD rank, adjusted for prices: Ekonomifakta. Norberg: Cato Institute, 2023. The fuller case: https://dsa-positions-debunked.com/#denmark',
   },
   {
     id: 'covid',
@@ -1548,13 +1674,13 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'COVID: The Emergency State',
     blurb:
-      'Businesses ordered shut, churches closed, dissent moderated off the platforms — and $5 trillion in spending conjured in two years, about the inflation-adjusted cost of World War II. A live demonstration of exactly how much liberty is negotiable in a crisis. Answer: most of it.',
+      'Businesses ordered shut, churches closed, dissent moderated off the platforms — and $5 trillion in spending conjured in two years, about the inflation-adjusted cost of World War II. It showed how much liberty can be set aside by order in a crisis: most of it. Much of it came back only when the Supreme Court said so, on church services, on evictions, and on a vaccine mandate for 84 million workers.',
     category: 'collectivist',
     freedom: 45,
     magnitude: 3,
     icon: '🦠',
     source:
-      'Relief: about $5 trillion in 2020 and 2021, by Congressional Budget Office estimates. The Second World War: $4.1 trillion in 2011 dollars (Congressional Research Service, 2010).',
+      'Relief: about $5 trillion in 2020 and 2021, by Congressional Budget Office estimates. The Second World War: $4.1 trillion in 2011 dollars (Congressional Research Service, 2010). The Supreme Court: Roman Catholic Diocese of Brooklyn v. Cuomo (2020), Alabama Association of Realtors v. HHS (2021), NFIB v. OSHA (2022).',
   },
   {
     id: 'debt-2026',

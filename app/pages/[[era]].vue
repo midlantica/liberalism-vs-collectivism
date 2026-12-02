@@ -191,6 +191,9 @@
      zero, so 3500 BC to AD 1776 is 5,275 years */
   const theirYears = 1776 + 3500 - 1
   const ourYears = new Date().getFullYear() - 1776
+
+  /* the essay names the debt with the same figure as every other line */
+  const debt = useDebt()
 </script>
 
 <template>
@@ -275,11 +278,16 @@
           </p>
           <p>
             It worked. It worked better than anything in the history of the
-            species. The freest people on Earth became the richest, the most
-            inventive and the most generous. They hunted the slave trade off the
-            seas. With an awkward ally in Stalin, they broke the Nazis. They
-            beat the Soviets, and hundreds of millions walked out of the prison
-            states and into the light.
+            species. For the first time a man could grow rich by serving his
+            neighbor instead of robbing him, and the poor of the whole world
+            climbed out behind him. The freest people on Earth became the
+            richest, the most inventive and the most generous. They were no
+            better than other peoples: every people had conquered, and every
+            people had kept slaves. What was new was a civilization that came to
+            call it wrong, and then stopped it, at its own cost. They hunted the
+            slave trade off the seas. With an awkward ally in Stalin, they broke
+            the Nazis. They beat the Soviets, and hundreds of millions walked
+            out of the prison states and into the light.
           </p>
           <p>
             It was no fluke. Freedom beats Collectivism every time. A free
@@ -289,7 +297,7 @@
             answer them. It misallocates on a massive scale, and in the end
             there is no hiding it. It can win for a while. But every intrusion
             on freedom handicaps it, and pushed far enough it brings mass
-            poverty, or even "accidental" genocide.
+            poverty, and then famines that kill by the million.
           </p>
           <p class="fight-turn turn-warn">
             Nobody could beat freedom in the open. So they stopped trying.
@@ -326,17 +334,59 @@
             And they taught us to be ashamed of what worked. Thrift became
             greed. The family became a patriarchy. Love of country became
             bigotry. Merit became privilege. The Founders became nothing but
-            slaveholders, as if every civilization on Earth had not kept slaves,
-            and as if theirs were not the very words used to end it.
+            slaveholders, as if theirs were not the very words used to end
+            slavery.
           </p>
           <p class="fight-turn turn-warn">
             We were not conquered. We were talked out of it.
+          </p>
+          <p>
+            Every one of their revolutions begins by cutting the thread. The
+            Jacobins started the calendar again at Year One. The Bolsheviks
+            dynamited Moscow's great cathedral. Mao sent the Red Guards to smash
+            the Four Olds, old customs, old culture, old habits, old ideas, and
+            they dug up the graves at Confucius's birthplace. In Cambodia the
+            clock was set back to what the world came to call Year Zero. A
+            people who remember can compare. A people cut off from their past
+            can be told anything.
+          </p>
+          <p class="fight-turn turn-warn">
+            It is not only our past they burn. It is everyone's.
+          </p>
+          <p>
+            China's, Russia's, Cambodia's, Tibet's: every culture Collectivism
+            has reached, it has tried to wipe clean and begin again. Ours is
+            only the latest, the richest, and the one with the most to lose.
+          </p>
+          <p>
+            Civilizations rarely fall in a day. They burn slowly, and the people
+            inside are the last to smell the smoke. Look around. The cradles are
+            emptying: Americans now have about 1.6 children per woman, below the
+            2.1 it takes to carry on, and much of Europe and East Asia has far
+            fewer. The debt passes {{ trillions(debt.dollars) }}, a bill left
+            for children we are not having. In 2022 only 13 percent of American
+            eighth graders were proficient in their own country's history. A
+            people that does not know its story cannot defend it. It cannot even
+            tell when it is gone.
+          </p>
+          <p class="fight-turn turn-warn">
+            This is not history. It is happening now, in front of us.
           </p>
           <p>
             We know where that road ends, because we have counted the graves: as
             many as a hundred million in a single century, from Ukraine to
             Cambodia, killed by an idea worked out in the reading room of the
             British Museum. Every one of them was promised paradise.
+          </p>
+          <p>
+            Collectivism has one answer for everything: one party, one truth,
+            one history that begins today. Freedom has room for many. Under it a
+            Lutheran church, a synagogue, a Hindu temple and a Chinese grocer
+            can share one street, and each keep its own songs, its own prayers
+            and its own memory. That is not weakness. It is the best arrangement
+            anyone has found for the peoples of the world to live side by side
+            as equals, and keep what is theirs, without one of them being
+            slaughtered for the sake of the rest.
           </p>
           <p class="fight-turn">
             But a betrayal is not a defeat. What was taught can be taught again.
@@ -372,6 +422,10 @@
           <li>
             <b>Teach your children how rare this is.</b> Nobody misses what they
             were never told they had.
+          </li>
+          <li>
+            <b>Keep the thread.</b> Read the old books, all of them, ours and
+            everyone else's. Continuity is the one thing they cannot abide.
           </li>
         </ol>
 

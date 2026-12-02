@@ -1,9 +1,10 @@
 /**
  * The faces of the two answers to "who rules?", each with one line in their
- * own words. `key` is the `p-…` portrait in data/images.ts. The intro
- * (IntroBand.vue) sets both sides in order of birth, as listed here; a click
- * opens VoiceCard.vue. The state's side holds rulers and the thinkers who made
- * the case for them; the two sides are kept about the same size.
+ * own words. `key` is the `p-…` portrait in data/images.ts. Each side holds
+ * those who governed and the thinkers who made the case, and the intro
+ * (IntroBand.vue) keeps them apart: the governed first, then the thinkers, each
+ * in order of birth as listed here, so no thinker sits among the dictators. A
+ * click opens VoiceCard.vue. The two sides are kept about the same size.
  *
  * Quotes are from the speech, book or letter named in `source`, checked
  * against the text (November 29, 2026). Translations are the standard English
@@ -24,6 +25,9 @@ export interface AxisPerson {
   life: string
   quote: string
   source: string
+  /** held power: a ruler on the state's side, a leader on liberty's. The rest
+   *  are the thinkers. */
+  governed?: true
 }
 
 /** which answer a face gave: the total state, or liberty */
@@ -36,6 +40,7 @@ export const tyrants: AxisPerson[] = [
     key: 'p-louis',
     name: 'Louis XIV',
     life: '1638–1715',
+    governed: true,
     quote: 'I am the State.',
     source: 'Attributed · “L’État, c’est moi,” 1655',
   },
@@ -51,6 +56,7 @@ export const tyrants: AxisPerson[] = [
     key: 'p-robespierre',
     name: 'Robespierre',
     life: '1758–1794',
+    governed: true,
     quote: 'Terror is nothing other than justice, prompt, severe, inflexible.',
     source: 'On the Principles of Political Morality, 1794',
   },
@@ -74,6 +80,7 @@ export const tyrants: AxisPerson[] = [
     key: 'p-lenin',
     name: 'Lenin',
     life: '1870–1924',
+    governed: true,
     quote:
       "The scientific term 'dictatorship' means nothing more nor less than authority untrammelled by any laws, absolutely unrestricted by any rules whatever, and based directly on force.",
     source: 'On the Question of the Dictatorship, 1920',
@@ -82,6 +89,7 @@ export const tyrants: AxisPerson[] = [
     key: 'p-stalin',
     name: 'Stalin',
     life: '1878–1953',
+    governed: true,
     quote:
       'We have passed from the policy of restricting the exploiting tendencies of the kulaks to the policy of eliminating the kulaks as a class.',
     source: 'Speech on agrarian policy, 1929',
@@ -90,6 +98,7 @@ export const tyrants: AxisPerson[] = [
     key: 'p-mussolini',
     name: 'Mussolini',
     life: '1883–1945',
+    governed: true,
     quote:
       'Everything within the State, nothing outside the State, nothing against the State.',
     source: 'Speech at La Scala, Milan, 1925',
@@ -106,6 +115,7 @@ export const tyrants: AxisPerson[] = [
     key: 'p-hitler',
     name: 'Hitler',
     life: '1889–1945',
+    governed: true,
     quote: 'The common good before the individual good.',
     source: 'Nazi Party Programme, point 24, 1920',
   },
@@ -121,6 +131,7 @@ export const tyrants: AxisPerson[] = [
     key: 'p-mao',
     name: 'Mao',
     life: '1893–1976',
+    governed: true,
     quote: 'Political power grows out of the barrel of a gun.',
     source: 'Problems of War and Strategy, 1938',
   },
@@ -151,6 +162,7 @@ export const tyrants: AxisPerson[] = [
     key: 'p-polpot',
     name: 'Pol Pot',
     life: '1925–1998',
+    governed: true,
     quote:
       'I came to carry out the struggle, not to kill people. Even now, and you can look at me, am I a savage person? My conscience is clear.',
     source: 'Interview with Nate Thayer, 1997',
@@ -167,6 +179,7 @@ export const tyrants: AxisPerson[] = [
     key: 'p-castro',
     name: 'Fidel Castro',
     life: '1926–2016',
+    governed: true,
     quote:
       'Within the Revolution, everything; against the Revolution, nothing.',
     source: 'Words to the Intellectuals, Havana, 1961',
@@ -175,6 +188,7 @@ export const tyrants: AxisPerson[] = [
     key: 'p-che',
     name: 'Che Guevara',
     life: '1928–1967',
+    governed: true,
     quote:
       'Executions? Yes, we have executed people; we are executing people and shall continue to execute people as long as it is necessary.',
     source: 'Reply at the United Nations General Assembly, 1964',
@@ -225,6 +239,7 @@ export const heroes: AxisPerson[] = [
     key: 'p-washington',
     name: 'George Washington',
     life: '1732–1799',
+    governed: true,
     quote:
       'The preservation of the sacred fire of liberty, and the destiny of the republican model of government, are justly considered as deeply, perhaps as finally staked, on the experiment entrusted to the hands of the American people.',
     source: 'First Inaugural Address, 1789',
@@ -233,6 +248,7 @@ export const heroes: AxisPerson[] = [
     key: 'p-jefferson',
     name: 'Thomas Jefferson',
     life: '1743–1826',
+    governed: true,
     quote:
       'I have sworn upon the altar of God eternal hostility against every form of tyranny over the mind of man.',
     source: 'Letter to Benjamin Rush, 1800',
@@ -241,6 +257,7 @@ export const heroes: AxisPerson[] = [
     key: 'p-madison',
     name: 'James Madison',
     life: '1751–1836',
+    governed: true,
     quote:
       'If men were angels, no government would be necessary. If angels were to govern men, neither external nor internal controls on government would be necessary.',
     source: 'Federalist No. 51, 1788',
@@ -249,6 +266,7 @@ export const heroes: AxisPerson[] = [
     key: 'p-wilberforce',
     name: 'William Wilberforce',
     life: '1759–1833',
+    governed: true,
     quote:
       'Let the consequences be what they would, I from this time determined that I would never rest till I had effected its abolition.',
     source: 'Speech to the Commons on the slave trade, 1789',
@@ -273,6 +291,7 @@ export const heroes: AxisPerson[] = [
     key: 'p-lincoln',
     name: 'Abraham Lincoln',
     life: '1809–1865',
+    governed: true,
     quote:
       '…that government of the people, by the people, for the people, shall not perish from the earth.',
     source: 'Gettysburg Address, 1863',
@@ -289,6 +308,7 @@ export const heroes: AxisPerson[] = [
     key: 'p-churchill',
     name: 'Winston Churchill',
     life: '1874–1965',
+    governed: true,
     quote:
       'The inherent vice of capitalism is the unequal sharing of blessings; the inherent virtue of socialism is the equal sharing of miseries.',
     source: 'House of Commons, 1945',
@@ -313,6 +333,7 @@ export const heroes: AxisPerson[] = [
     key: 'p-reagan',
     name: 'Ronald Reagan',
     life: '1911–2004',
+    governed: true,
     quote:
       'Freedom is a fragile thing and is never more than one generation away from extinction.',
     source: 'Inaugural Address as Governor of California, 1967',
@@ -329,6 +350,7 @@ export const heroes: AxisPerson[] = [
     key: 'p-thatcher',
     name: 'Margaret Thatcher',
     life: '1925–2013',
+    governed: true,
     quote:
       "Socialist governments traditionally do make a financial mess. They always run out of other people's money.",
     source: 'Thames TV interview, 1976',
