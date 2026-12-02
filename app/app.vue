@@ -4,7 +4,7 @@
 
   const title = 'The Long Road to Freedom — Liberalism vs Collectivism'
   const description =
-    "A scroll-through timeline of humanity's long road from tyranny to liberty — and the slow slide back toward the collective."
+    "A scroll-through timeline of the West's long road from tyranny to liberty — and the slow slide back toward the collective."
 
   // The torch of freedom. The SVG is the master; favicon.ico and
   // apple-touch-icon.png in public/ are rendered from it.

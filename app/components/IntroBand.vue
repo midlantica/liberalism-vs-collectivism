@@ -253,7 +253,7 @@
             <div
               class="band-art"
               role="img"
-              :aria-label="`Recorded history from 3500 BC to today. For ${fmt(someoneElse)} years someone else ruled, with brief flickers of liberty at Athens and Rome. Liberty itself begins in ${FOUNDING}: ${ours} years.`"
+              :aria-label="`Recorded history from 3500 BC to today. For ${fmt(someoneElse)} years someone else ruled, with brief flickers of liberty at Athens and Rome. A nation founded on liberty begins in ${FOUNDING}: ${ours} years.`"
             >
               <div ref="wipeEl" class="band-wipe">
                 <span

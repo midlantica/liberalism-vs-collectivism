@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import {
     CITIZENS,
-    DEBT,
     NEWCOMERS,
     QUOTE,
     stepIndex,
@@ -363,9 +362,9 @@
     }
   })
 
-  /* ── the debt, running: from Treasury's latest daily figure (/api/debt),
-        at the past year's pace; the built-in figure if that can't be had ── */
-  const debtBase = ref({ ...DEBT, live: false })
+  /* ── the debt, running: from the page's one Treasury figure (useDebt, the
+        same one the words read), at the past year's pace ── */
+  const debtBase = useDebt()
   const debtNow = ref<number | null>(null)
   let timer: ReturnType<typeof setInterval> | undefined
   onMounted(() => {
@@ -375,17 +374,11 @@
         ((Date.now() - debtBase.value.at) / 1000) * debtBase.value.perSecond)
     tick()
     timer = setInterval(tick, 120)
-    $fetch<typeof DEBT>('/api/debt')
-      .then((d) => {
-        if (d && d.dollars > 1e13 && d.at > 0 && d.perSecond > 0)
-          debtBase.value = { ...d, live: true }
-      })
-      .catch(() => {})
   })
   onUnmounted(() => clearInterval(timer))
   const debtText = computed(() =>
     debtNow.value === null
-      ? '$40 TRILLION+'
+      ? `${trillions(debtBase.value.dollars).toUpperCase()}+`
       : `$${Math.round(debtNow.value).toLocaleString('en-US')}`
   )
   const perSecond = computed(

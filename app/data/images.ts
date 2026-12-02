@@ -22,6 +22,29 @@ export interface SiteImage {
 }
 
 export const images: Record<string, SiteImage> = {
+  // made here: Gary Todd's photograph of the cone (its case number covered),
+  // beside the sign drawn from File:Ama-gi.svg, set on a clay-coloured panel
+  amagi: {
+    src: '/images/history/amagi.webp',
+    w: 900,
+    h: 600,
+    title:
+      "A clay cone of Urukagina's reforms (Louvre), beside the word ama-gi drawn in cuneiform",
+    artist: 'Photo Gary Todd; sign after jgaray',
+    license: 'CC0 and public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Sumerian_Cuneiform_Stone_Cone_of_Urukagina.jpg',
+  },
+  // NASA's picture with the labels added here (North Korea, South Korea,
+  // Pyongyang, Seoul, China), in the site's red and blue
+  korea: {
+    src: '/images/history/korea.webp',
+    w: 820,
+    h: 898,
+    title: 'The Korean Peninsula at night, 2016 (labels added)',
+    artist: 'NASA Earth Observatory, Joshua Stevens',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Korean_Peninsula_at_night_from_space.jpg',
+  },
   ambrose: {
     src: '/images/history/ambrose.webp',
     w: 725,
@@ -1223,6 +1246,70 @@ export const images: Record<string, SiteImage> = {
     artist: 'Marcus Gheeraerts the Younger',
     license: 'Public domain',
     page: 'https://commons.wikimedia.org/wiki/File:Marcus_the_Younger_Gheeraerts_-_Edward_Coke_Lord_Chief_Justice.jpg',
+  },
+  mayflower: {
+    src: '/images/history/mayflower.webp',
+    w: 900,
+    h: 634,
+    title: 'The Mayflower Compact, 1620',
+    artist: 'Jean Leon Gerome Ferris',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:The_Mayflower_Compact_1620_cph.3g07155.jpg',
+  },
+  'lexington-concord': {
+    src: '/images/history/lexington-concord.webp',
+    w: 900,
+    h: 608,
+    title: 'The Battle of Lexington',
+    artist: 'William Barnes Wollen',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:The_Battle_of_Lexington.jpg',
+  },
+  'common-sense': {
+    src: '/images/history/common-sense.webp',
+    w: 510,
+    h: 800,
+    title: 'Common Sense, title page of the first edition (Philadelphia, 1776)',
+    artist: 'Thomas Paine; printed by Robert Bell',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Commonsense.jpg',
+  },
+  'washington-resigns': {
+    src: '/images/history/washington-resigns.webp',
+    w: 900,
+    h: 589,
+    title: 'General George Washington Resigning His Commission',
+    artist: 'John Trumbull',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:General_George_Washington_Resigning_his_Commission.jpg',
+  },
+  'bill-of-rights': {
+    src: '/images/history/bill-of-rights.webp',
+    w: 900,
+    h: 605,
+    title:
+      'The Bill of Rights as Congress sent it to the states, 1789 (top of the page)',
+    artist: 'National Archives and Records Administration',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Bill_of_Rights_-_DPLA_-_a65f6d0b6210c18d17c596908ebcf270_(page_1).jpg',
+  },
+  'gettysburg-address': {
+    src: '/images/history/gettysburg-address.webp',
+    w: 700,
+    h: 900,
+    title: 'The Gettysburg Address, Bliss copy (first page), 1864',
+    artist: 'Abraham Lincoln',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Gettysburg_Address_Bliss_copy.jpg',
+  },
+  'statue-of-liberty': {
+    src: '/images/history/statue-of-liberty.webp',
+    w: 709,
+    h: 900,
+    title: 'Unveiling the Statue of Liberty Enlightening the World',
+    artist: 'Edward Moran',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:EdwardMoran-UnveilingTheStatueofLiberty1886Large.jpg',
   },
   'scientific-revolution': {
     src: '/images/history/scientific-revolution.webp',

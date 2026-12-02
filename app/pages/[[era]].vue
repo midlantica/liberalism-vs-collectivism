@@ -6,6 +6,10 @@
   /** for the footer's link to the picture credits on the Sources page */
   const pictureCount = Object.keys(images).length
 
+  /* the national debt, asked of Treasury once for the whole page: the
+     Leviathan's counter and every line that names the debt share it */
+  await loadDebt()
+
   /**
    * One continuous page, but every era is a real route:
    *   /            → the Introduction (top of the climb)
@@ -273,8 +277,9 @@
             It worked. It worked better than anything in the history of the
             species. The freest people on Earth became the richest, the most
             inventive and the most generous. They hunted the slave trade off the
-            seas. They broke the Nazis. They beat the Soviets, and hundreds of
-            millions walked out of the prison states and into the light.
+            seas. With an awkward ally in Stalin, they broke the Nazis. They
+            beat the Soviets, and hundreds of millions walked out of the prison
+            states and into the light.
           </p>
           <p>
             It was no fluke. Freedom beats Collectivism every time. A free
@@ -291,7 +296,8 @@
           </p>
           <p>
             The collectivists lost the argument, again and again, so they went
-            around it. A German student radical gave the plan its name in 1967:
+            around it. They began in the 1920s and 1930s, and in 1967 a German
+            student radical gave the plan its name:
             <strong>the Long March Through the Institutions</strong>. The
             schools, the universities, the newsrooms, the bureaucracies, the
             churches. One appointment, one syllabus, one style guide at a time.
@@ -305,8 +311,7 @@
             <cite>
               O’Sullivan’s First Law
               <span
-                >(also often called or mixed up with Conquest’s Second
-                Law)</span
+                >(often confused with Robert Conquest’s laws of politics)</span
               >
             </cite>
           </blockquote>
@@ -322,16 +327,16 @@
             greed. The family became a patriarchy. Love of country became
             bigotry. Merit became privilege. The Founders became nothing but
             slaveholders, as if every civilization on Earth had not kept slaves,
-            and as if theirs were not the very words that ended it.
+            and as if theirs were not the very words used to end it.
           </p>
           <p class="fight-turn turn-warn">
             We were not conquered. We were talked out of it.
           </p>
           <p>
-            We know where that road ends, because we have counted the graves: a
-            hundred million in a single century, from Ukraine to Cambodia,
-            killed by an idea worked out in the reading room of the British
-            Museum. Every one of them was promised paradise.
+            We know where that road ends, because we have counted the graves: as
+            many as a hundred million in a single century, from Ukraine to
+            Cambodia, killed by an idea worked out in the reading room of the
+            British Museum. Every one of them was promised paradise.
           </p>
           <p class="fight-turn">
             But a betrayal is not a defeat. What was taught can be taught again.

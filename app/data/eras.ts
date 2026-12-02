@@ -81,12 +81,12 @@ export const eras: Era[] = [
     start: -3500,
     end: -800,
     tagline:
-      'The first cities rise from the river mud. With them rise the first kings, the first taxes — and the first slaves. Freedom is not yet an idea. It is not even a word.',
+      'The first cities rise from the river mud. With them rise the first kings, the first taxes — and the first slaves. Freedom is not yet a way of life. But here, in Sumer, it becomes a word.',
     commonMan: [
       {
-        status: 'Slave',
+        status: 'Drafted labourer',
         figure: 'slave',
-        who: "A field hand or a hauler of stone. He works the land of a god-king he will never see, and is drafted to build that king's tomb.",
+        who: "A farmer, not owned but not free. He works land that belongs in the end to a god-king he will never see, pays him in grain, and is drafted to haul stone for that king's tomb.",
         ruler: 'Pharaoh and the temple',
       },
     ],
@@ -118,10 +118,10 @@ export const eras: Era[] = [
       'Bronze gives way to iron. In a few small city-states on the Aegean, men begin to ask a dangerous question: by what right does one man rule another?',
     commonMan: [
       {
-        status: 'Slave',
+        status: 'Peasant or slave',
         figure: 'slave',
-        who: 'Captured in war or born in the household. In Athens he mines the silver; in Rome he rows, farms, and fights in the arena. The citizens debating liberty are a small minority above him.',
-        ruler: 'His master',
+        who: 'Most men work a small farm and owe rent, tax and service in war to someone above them. Beneath them are the slaves, captured in war or born in the household: in Athens they mine the silver, in Rome they work the great estates and fight in the arena. The citizens debating liberty are a small minority above them all.',
+        ruler: 'A landlord, a king — or a master',
       },
     ],
     // WHITE MARBLE, with bronze fittings — light ground, veined.
@@ -282,7 +282,7 @@ export const eras: Era[] = [
     start: 1914,
     end: 1991,
     tagline:
-      'The century of the total state. Collectivism — national and international — kills over one hundred million people in peacetime. Meanwhile, in the free world, the state grows quietly, program by program.',
+      'The century of the total state. Collectivism — national and international — kills tens of millions of civilians and prisoners. Meanwhile, in the free world, the state grows quietly, program by program.',
     commonMan: [
       {
         lane: 'world',
@@ -337,7 +337,7 @@ export const eras: Era[] = [
         status: 'Citizen?',
         figure: 'citizen',
         doubt: true,
-        who: 'The most prosperous ordinary person who has ever lived, by a distance. Also the most taxed, regulated, licensed and monitored free man there has been.',
+        who: 'The most prosperous ordinary person who has ever lived, by a distance. Also the most regulated, licensed and monitored free man there has been.',
         ruler: 'The open question',
       },
     ],

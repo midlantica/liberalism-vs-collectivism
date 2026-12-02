@@ -5,7 +5,8 @@
 //   year      negative = BC, positive = AD (used for ordering)
 //   yearLabel what the reader actually sees (e.g. "c. 3500 BC")
 //   era       must match an era id in eras.ts
-//   track     'world' | 'america'  (america track begins 1776; Phase 2 forks it)
+//   track     'world' | 'america'  (america track begins with the Revolution,
+//             1775; the road forks in two at 1789)
 //   category  drives colour/iconography:
 //               tyranny      – concentrated power, monarchy, despotism
 //               liberty      – a milestone toward freedom
@@ -76,6 +77,26 @@ export const events: TimelineEvent[] = [
     icon: '𓂀',
   },
   {
+    id: 'amagi',
+    year: -2370,
+    yearLabel: 'c. 2400–2350 BC',
+    era: 'ancient',
+    track: 'world',
+    title: 'Ama-gi: The First Word for Freedom',
+    blurb:
+      'In the Sumerian city of Lagash, King Enmetena cancels his people\'s grain debts and proclaims their freedom, returning "the child to his mother and the mother to her child." The word he uses is ama-gi, literally "return to the mother": the oldest known written word for freedom. Some decades later King Urukagina frees the citizens of Lagash held for debt, swears to the city\'s god that the orphan and the widow will not be handed over to the powerful, and records that he has "established their freedom." It is a king\'s gift, and within a decade a rival king sacks Lagash. But the word has been written down.',
+    category: 'liberty',
+    freedom: 12,
+    magnitude: 3,
+    icon: '𒂼',
+    quote: {
+      text: 'He established their freedom.',
+      who: 'Urukagina of Lagash, on his reform cones, c. 2350 BC',
+    },
+    source:
+      'Urukagina\'s reform cones (Louvre AO 3149 and AO 3278), as edited and translated by Manuel Molina, "Las «Reformas» de UruKAgina" (Murcia, 1995); Enmetena\'s decrees, Ent. 35 and 79. Samuel Noah Kramer called ama-gi the first written reference to freedom (The Sumerians, 1963).',
+  },
+  {
     id: 'hammurabi',
     year: -1754,
     yearLabel: 'c. 1754 BC',
@@ -83,7 +104,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Code of Hammurabi',
     blurb:
-      'Law is written in stone for all to see — a genuine first. But note the fine print: penalties differ by class, and the king sits above the code, not under it. Rule by law is not yet rule of law.',
+      "Not the first written law (Ur-Nammu's is three centuries older), but the fullest to survive: 282 laws carved on a basalt stele and set up for all to see. But note the fine print: penalties differ by class, and the king sits above the code, not under it. Rule by law is not yet rule of law.",
     category: 'idea',
     freedom: 10,
     magnitude: 3,
@@ -212,7 +233,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Athenian Democracy',
     blurb:
-      'Cleisthenes gives Athens rule by the demos — citizens vote directly on law and war. Radical, dazzling, and narrow: no women, no slaves, no foreigners. Roughly one resident in five gets a voice.',
+      'Cleisthenes gives Athens rule by the demos — citizens vote directly on law and war. Radical, dazzling, and narrow: no women, no slaves, no foreigners. Roughly one resident in eight gets a voice.',
     category: 'liberty',
     freedom: 42,
     magnitude: 3,
@@ -496,7 +517,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Pico and the Dignity of Man',
     blurb:
-      'A young Italian scholar writes a speech to open a debate on nine hundred theses. Its claim: every other creature has a fixed nature, but man is left free to make of himself what he chooses. The Renaissance in a sentence. The pope condemns theses, the debate never happens, and the speech is printed only after its author is dead.',
+      'A young Italian scholar writes a speech to open a debate on nine hundred theses. Its claim: every other creature has a fixed nature, but man is left free to make of himself what he chooses. The Renaissance in a sentence. The pope condemns the theses, the debate never happens, and the speech is printed only after its author is dead.',
     category: 'idea',
     freedom: 40,
     magnitude: 2,
@@ -620,6 +641,26 @@ export const events: TimelineEvent[] = [
     icon: '⛓️',
   },
   {
+    id: 'mayflower',
+    year: 1620.86,
+    yearLabel: 'November 1620',
+    era: 'earlymodern',
+    track: 'world',
+    title: 'The Mayflower Compact',
+    blurb:
+      'The Mayflower reaches Cape Cod, far north of the Virginia lands its patent covers, and some aboard say that once ashore no one will have the power to command them. So before anyone lands, forty-one men sign a promise to one another to make "just and equal laws" and to obey them. They still call themselves King James\'s loyal subjects. But the government they found that day is one they made themselves, by consent, before they had built a single house.',
+    category: 'liberty',
+    freedom: 50,
+    magnitude: 2,
+    icon: '⛵',
+    quote: {
+      text: 'We whose names are under-written... covenant and combine our selves together into a civil body politic.',
+      who: 'The Mayflower Compact',
+    },
+    source:
+      "The Mayflower Compact, signed at Cape Cod on 11 November 1620 (Old Style) by 41 men aboard, as copied into William Bradford's Of Plymouth Plantation.",
+  },
+  {
     id: 'english-civil-war',
     year: 1642,
     yearLabel: '1642–1651',
@@ -641,7 +682,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Louis XIV, the Sun King',
     blurb:
-      '"L\'État, c\'est moi." He meant it. Seventy-two years of absolute rule; the state and the man were one, and the man was not you. France centralizes everything — a habit it has never fully broken.',
+      '"L\'État, c\'est moi." He probably never said it, but he ruled as if he had. King at four, he governed alone from 1661 until his death in 1715: fifty-four years in which the state and the man were one, and the man was not you. France centralizes everything — a habit it has never fully broken.',
     category: 'tyranny',
     freedom: 5,
     magnitude: 3,
@@ -734,7 +775,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Montesquieu — The Spirit of the Laws',
     blurb:
-      'Power must check power: legislative, executive, and judicial functions separated so no one holds them all. The single most-cited author at the American Constitutional Convention.',
+      'Power must check power: legislative, executive, and judicial functions separated so no one holds them all. The most-cited author in the political writing of the American founding era.',
     category: 'idea',
     freedom: 55,
     magnitude: 2,
@@ -749,7 +790,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: "Rousseau's Social Contract",
     blurb:
-      'Man is born free, yet everywhere in chains — stirring stuff. But note the machinery: individuals dissolved into a "general will" that may "force men to be free." The Jacobins will take this literally. So will others.',
+      'Man is born free, yet everywhere in chains — stirring stuff. But note the machinery: individuals dissolved into a "general will," and whoever refuses it "will be forced to be free." The Jacobins will take this literally. So will others.',
     category: 'idea',
     freedom: 35,
     magnitude: 2,
@@ -757,8 +798,48 @@ export const events: TimelineEvent[] = [
     person: 'p-rousseau',
   },
   {
+    id: 'lexington-concord',
+    year: 1775.3,
+    yearLabel: 'April 19, 1775',
+    era: 'enlightenment',
+    track: 'america',
+    title: 'Lexington and Concord',
+    blurb:
+      "By night, some 700 British regulars march out of Boston under orders to seize and destroy the colony's guns and powder at Concord. Paul Revere, William Dawes and Samuel Prescott ride ahead to raise the alarm. At dawn 77 militiamen stand on Lexington Green; a shot rings out, no one knows from whom, and eight of them die. At Concord's North Bridge the farmers fire back, and all the long road back to Boston the countryside turns out against the king's army.",
+    category: 'liberty',
+    freedom: 72,
+    magnitude: 3,
+    icon: '🥁',
+    quote: {
+      text: 'Here once the embattled farmers stood / And fired the shot heard round the world.',
+      who: 'Ralph Waldo Emerson, Concord Hymn, 1837',
+    },
+    source:
+      "Numbers from the National Park Service, Minute Man National Historical Park. Emerson's hymn was sung at the Concord battle monument on July 4, 1837.",
+  },
+  {
+    id: 'common-sense',
+    year: 1776.03,
+    yearLabel: 'January 1776',
+    era: 'enlightenment',
+    track: 'america',
+    title: 'Thomas Paine — Common Sense',
+    blurb:
+      'Barely a year off the boat from England, a twice-sacked excise man publishes, anonymously, the most dangerous pamphlet of the age. In words a farmer can read aloud in a tavern, it says that kings are a fraud, that an island has no business ruling a continent, and that the time to break away is now. Paine claimed 120,000 copies sold in three months. Historians quarrel with the figure; six months later, Congress declares independence.',
+    category: 'idea',
+    freedom: 80,
+    magnitude: 3,
+    icon: '📣',
+    quote: {
+      text: 'For as in absolute governments the King is law, so in free countries the law ought to be King; and there ought to be no other.',
+      who: 'Thomas Paine, Common Sense',
+    },
+    source:
+      "Common Sense, published anonymously in Philadelphia, 10 January 1776. The sales figure is Paine's own; some historians put the upper limit nearer 75,000.",
+  },
+  {
     id: 'wealth-of-nations',
-    year: 1776,
+    year: 1776.2,
     yearLabel: '1776',
     era: 'enlightenment',
     track: 'world',
@@ -785,18 +866,46 @@ export const events: TimelineEvent[] = [
     icon: '🗽',
   },
   {
-    id: 'constitution',
-    year: 1787,
-    yearLabel: '1787–1791',
+    id: 'washington-resigns',
+    year: 1783.97,
+    yearLabel: 'December 23, 1783',
     era: 'enlightenment',
     track: 'america',
-    title: 'The Constitution & Bill of Rights',
+    title: 'Washington Goes Home',
     blurb:
-      'Not a grant of rights to the people but a grant of limited, enumerated powers to a government — with separated branches, federalism, and a Bill of Rights as a fence around the individual. The high-water mark of applied classical Liberalism. The unfinished business — slavery — is written in evasions, and everyone knows it.',
+      "The war is won, the army is devoted to him, and some of its officers have talked of turning on Congress. Instead Washington rides to Annapolis, hands his commission back to the people's elected Congress, and goes home to farm. Caesar crossed the Rubicon; Cromwell sent his Parliament packing; Napoleon will crown himself. Washington goes home. Thirteen years later, after two terms as President, he does it again.",
     category: 'liberty',
-    freedom: 95,
+    freedom: 88,
+    magnitude: 3,
+    icon: '🎖️',
+    person: 'p-washington',
+    quote: {
+      text: 'Having now finished the work assigned me, I retire from the great theatre of Action... I here offer my Commission, and take my leave of all the employments of public life.',
+      who: 'George Washington, to Congress at Annapolis',
+    },
+    source:
+      "Washington's address to Congress in the Maryland State House, Annapolis, 23 December 1783 (Founders Online, National Archives).",
+  },
+  {
+    id: 'constitution',
+    year: 1787.7,
+    yearLabel: '1787',
+    era: 'enlightenment',
+    track: 'america',
+    title: 'The Constitution',
+    blurb:
+      'Not a grant of rights to the people but a grant of limited, enumerated powers to a government, split between three branches and between the nation and the states, so that no one holds them all. "We the People" ordain it: power runs up from the governed, not down from a throne. The high-water mark of applied classical Liberalism. The unfinished business, slavery, is written in evasions, and everyone knows it.',
+    category: 'liberty',
+    freedom: 92,
     magnitude: 3,
     icon: '🦅',
+    person: 'p-madison',
+    quote: {
+      text: 'In framing a government which is to be administered by men over men, the great difficulty lies in this: you must first enable the government to control the governed; and in the next place oblige it to control itself.',
+      who: 'James Madison, The Federalist No. 51, 1788',
+    },
+    source:
+      'The Constitution, signed at Philadelphia, 17 September 1787; The Federalist No. 51, New York Packet, 8 February 1788.',
   },
 
   // ═════════════════════════════ THE INDUSTRIAL AGE ════════════════════════
@@ -813,6 +922,26 @@ export const events: TimelineEvent[] = [
     freedom: 45,
     magnitude: 3,
     icon: '🇫🇷',
+  },
+  {
+    id: 'bill-of-rights',
+    year: 1791.95,
+    yearLabel: 'December 15, 1791',
+    era: 'industrial',
+    track: 'america',
+    title: 'The Bill of Rights',
+    blurb:
+      'The Constitution said what the new government may do. Several states ratified it only on the promise of a list of what it may never do, so Madison, who had called such lists "parchment barriers", wrote one. Ten amendments become law: free speech, a free press and free worship; the right to keep and bear arms; no search without a warrant; trial by jury; and every right not listed still the people\'s. Coke\'s castle, with the lock written down.',
+    category: 'liberty',
+    freedom: 95,
+    magnitude: 3,
+    icon: '🛡️',
+    quote: {
+      text: 'Congress shall make no law respecting an establishment of religion, or prohibiting the free exercise thereof; or abridging the freedom of speech, or of the press; or the right of the people peaceably to assemble, and to petition the Government for a redress of grievances.',
+      who: 'The First Amendment',
+    },
+    source:
+      'The Bill of Rights, ratified 15 December 1791 (National Archives transcript); Madison to Jefferson, 17 October 1788.',
   },
   {
     id: 'terror',
@@ -867,7 +996,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'Tocqueville — Democracy in America',
     blurb:
-      'A French aristocrat tours the young Republic and marvels at its self-governing citizens. He also leaves a warning: Democracies can breed a "soft despotism" — an immense tutelary power that keeps men in perpetual childhood. He gave it two centuries.',
+      'A French aristocrat tours the young Republic and marvels at its self-governing citizens. He also leaves a warning: Democracies can breed a "soft despotism" — an immense tutelary power that keeps men in perpetual childhood. His warning has had two centuries to come true.',
     category: 'idea',
     freedom: 80,
     magnitude: 2,
@@ -897,11 +1026,34 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'The Civil War & the 13th Amendment',
     blurb:
-      "Six hundred thousand dead to resolve the Founding's great contradiction. The 13th Amendment abolishes slavery; the 14th and 15th promise citizenship and the vote. The promissory note of 1776 is finally — partially — honoured.",
+      "Some 750,000 dead to resolve the Founding's great contradiction. The 13th Amendment abolishes slavery; the 14th and 15th promise citizenship and the vote. The promissory note of 1776 is finally — partially — honoured.",
     category: 'liberty',
     freedom: 75,
     magnitude: 3,
     icon: '🎗️',
+    source:
+      "Deaths: J. David Hacker, 'A Census-Based Count of the Civil War Dead,' Civil War History, December 2011; the older count was 620,000.",
+  },
+  {
+    id: 'gettysburg-address',
+    year: 1863.88,
+    yearLabel: 'November 19, 1863',
+    era: 'industrial',
+    track: 'america',
+    title: 'The Gettysburg Address',
+    blurb:
+      'Four months after the battle, the main speaker at the new soldiers\' cemetery talks for two hours. Then the President stands and speaks for about two minutes: ten sentences. He never says slavery, or the South, or I. He says the war is a test of whether any nation "conceived in Liberty" can last, and that the dead will not have died in vain if the nation has a new birth of freedom.',
+    category: 'liberty',
+    freedom: 78,
+    magnitude: 3,
+    icon: '🎩',
+    person: 'p-lincoln',
+    quote: {
+      text: 'Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.',
+      who: 'Abraham Lincoln, at Gettysburg',
+    },
+    source:
+      "The Bliss copy, written out and signed by Lincoln in 1864; Edward Everett's letter to Lincoln the day after.",
   },
   {
     id: 'jim-crow',
@@ -960,6 +1112,26 @@ export const events: TimelineEvent[] = [
     icon: '🏛️',
   },
   {
+    id: 'statue-of-liberty',
+    year: 1886.82,
+    yearLabel: '1886 & 1892',
+    era: 'industrial',
+    track: 'america',
+    title: 'Liberty Enlightening the World',
+    blurb:
+      "France gives America a copper giantess with a torch, and a broken chain at her feet. Six years later the immigration station on Ellis Island opens beside her, and through it come more than 12 million people, many with little more than a bag. For most of history the ordinary man's question was whether he could leave. Here, for millions, it was whether he could come in, and the answer was yes.",
+    category: 'liberty',
+    freedom: 82,
+    magnitude: 3,
+    icon: '⛴️',
+    quote: {
+      text: 'Give me your tired, your poor, / Your huddled masses yearning to breathe free',
+      who: 'Emma Lazarus, The New Colossus, 1883',
+    },
+    source:
+      'National Park Service, Statue of Liberty and Ellis Island: over 12 million immigrants processed, 1892-1924. The poem has been on the pedestal since 1903.',
+  },
+  {
     id: 'progressive-era',
     year: 1900,
     yearLabel: '1890s–1910s',
@@ -981,9 +1153,9 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'The 16th Amendment & the Federal Reserve',
     blurb:
-      'In a single year: a permanent federal income tax (top rate 7%) and a central bank. The two engines of unlimited government — the power to take and the power to print — are installed. Critics saw it coming. Justice Stephen Field, against an earlier income tax in 1895: "The present assault upon capital is but the beginning." By 1918 the top rate was 77%. Federal spending will grow a hundredfold.',
+      'In a single year: a permanent federal income tax (top rate 7%) and a central bank. The two engines of unlimited government — the power to take and the power to print — are installed. Critics saw it coming. Justice Stephen Field, against an earlier income tax in 1895: "The present assault upon capital is but the beginning." By 1918 the top rate was 77%. Federal spending per person, after inflation, will grow more than eightyfold.',
     source:
-      "Field, concurring in Pollock v. Farmers' Loan & Trust Co., 1895, quoted in Ekirch, Cato Journal, 1981. Top rates: Tax Policy Center.",
+      "Field, concurring in Pollock v. Farmers' Loan & Trust Co., 1895, quoted in Ekirch, Cato Journal, 1981. Top rates: Tax Policy Center. Spending: OMB Historical Tables and CBO, 1913 and 2025, per person after inflation.",
     category: 'collectivist',
     freedom: 60,
     magnitude: 3,
@@ -1043,7 +1215,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'The New Deal',
     blurb:
-      "FDR answers the Depression with alphabet agencies, Social Security, the NLRB, and a Supreme Court bullied into blessing it all. Much of it is popular; all of it is permanent. The federal government's share of American life roughly doubles and never returns.",
+      "FDR answers the Depression with alphabet agencies, Social Security and the NLRB. The Supreme Court strikes down the first wave; after he threatens to pack it, the Court upholds the rest. Much of it is popular, and much of it is still here. The federal government's share of American life roughly doubles and never returns.",
     category: 'collectivist',
     freedom: 55,
     magnitude: 3,
@@ -1101,7 +1273,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Second World War & the Holocaust',
     blurb:
-      'The collectivist powers plunge the world into a war that kills 70–85 million people. In its heart, the Holocaust: six million Jews murdered with industrial method. This is where "the individual exists for the collective" arrives, when driven to its terminus.',
+      'Germany, Italy and Japan plunge the world into a war that kills 70–85 million people. In its heart, the Holocaust: six million Jews murdered with industrial method. This is where "the individual exists for the collective" arrives, when driven to its terminus.',
     category: 'war',
     freedom: 5,
     magnitude: 3,
@@ -1136,6 +1308,22 @@ export const events: TimelineEvent[] = [
     magnitude: 3,
     icon: '🇨🇳',
     person: 'p-mao',
+  },
+  {
+    id: 'korea',
+    year: 1953,
+    yearLabel: '1953',
+    era: 'modern',
+    track: 'world',
+    title: 'Korea: One People, Two Roads',
+    blurb:
+      'The Korean War ends where it began, near the 38th parallel. One people, one language, one peninsula, cut in two. The North gets Communism, and one family rules it to this day. The South gets dictators first, then markets, then, from 1987, the vote. Today the average South Korean earns about 28 times what the average North Korean does, and from space at night the difference is plain to see: the South blazes, and the North is dark but for its capital.',
+    category: 'collectivist',
+    freedom: 10,
+    magnitude: 3,
+    icon: '🌃',
+    source:
+      "Armistice signed 27 July 1953. Incomes: the Bank of Korea's estimate for 2025, 1.87 million won a head in the North against 52.57 million in the South. Picture: NASA Earth Observatory, from Suomi NPP VIIRS night-light data, 2016.",
   },
   {
     id: 'great-leap',
@@ -1188,11 +1376,13 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: "LBJ's Great Society",
     blurb:
-      "Medicare, Medicaid, the War on Poverty, HUD, federal education programs — the largest expansion of the state since the New Deal, sold as poverty's cure. Sixty years and over $25 trillion later, the poverty rate is roughly where it started; the programs, of course, are eternal.",
+      'Medicare, Medicaid, food stamps, HUD: the largest expansion of the state since the New Deal. Johnson promised not merely to relieve poverty but "to cure it and, above all, to prevent it." It was already being cured. Between 1940 and 1960, with almost no federal programs, the share of Black families in poverty fell from 87% to 47%: work and growth were doing it. After 1964 the fall went on, but no faster, and some $22 trillion later the checks relieve want without ending it. Aid that is taken back as earnings rise makes work and marriage barely pay. When the 1996 reform tied welfare to work, employment among never-married mothers rose from 44% to 66% in seven years. The programs, of course, are eternal.',
     category: 'collectivist',
     freedom: 55,
     magnitude: 3,
     icon: '🏥',
+    source:
+      'Johnson, State of the Union, 8 January 1964. Black families in poverty, 1940–1960: Thomas Sowell, from the census (consistent with Smith, 1988). The pace after 1964: Burkhauser and Corinth, AEI, 2026. Spending: Robert Rector, Heritage Foundation, 2014, in 2012 dollars. Mothers at work: Ron Haskins, Brookings.',
   },
   {
     id: 'cultural-revolution',
@@ -1230,7 +1420,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'Nixon Closes the Gold Window',
     blurb:
-      'The dollar\'s last link to gold is severed — "temporarily," Nixon says. The final restraint on government spending is gone; deficits become a permanent lifestyle. Every debt figure that follows on this timeline traces back to this quiet Sunday announcement.',
+      'The dollar\'s last link to gold is severed — "temporarily," Nixon says. One more restraint on government spending is gone; deficits become a permanent lifestyle. From this quiet Sunday announcement on, every debt figure on this timeline is counted in dollars tied to nothing at all.',
     category: 'collectivist',
     freedom: 58,
     magnitude: 2,
@@ -1272,7 +1462,7 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Soviet Union Dissolves',
     blurb:
-      "The red flag comes down over the Kremlin. Total tally of Communism's peacetime dead across the century: an estimated 100 million. The ideology, however, is not buried with them — it has already changed clothes.",
+      "The red flag comes down over the Kremlin. Communism's dead across the century: tens of millions, near 100 million by the count in The Black Book of Communism. The ideology, however, is not buried with them — it has already changed clothes.",
     category: 'liberty',
     freedom: 75,
     magnitude: 3,
@@ -1302,7 +1492,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: '9/11 & the Surveillance State',
     blurb:
-      'Nineteen hijackers murder 3,000 Americans; the response builds a permanent security apparatus — the Patriot Act, DHS, and mass surveillance later confirmed by Snowden. Emergency powers, as ever, outlive the emergency.',
+      'Nineteen hijackers murder nearly 3,000 people; the response builds a permanent security apparatus — the Patriot Act, DHS, and mass surveillance later confirmed by Snowden. Emergency powers, as ever, outlive the emergency.',
     category: 'tyranny',
     freedom: 60,
     magnitude: 2,
@@ -1330,7 +1520,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'The Affordable Care Act',
     blurb:
-      'The federal government takes command of one-sixth of the economy, complete with an individual mandate to purchase a product. Upheld as a "tax" it was sworn not to be. Another ratchet-click: programs go in; they do not come out.',
+      'The federal government takes charge of the rules for one-sixth of the economy, complete with an individual mandate to purchase a product. Upheld as a "tax" it was sworn not to be. Another ratchet-click: programs go in; they do not come out.',
     category: 'collectivist',
     freedom: 55,
     magnitude: 2,
@@ -1344,7 +1534,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'Equality Becomes "Equity"',
     blurb:
-      'A one-letter edit with a continent of meaning. Equality meant the same rules for all; equity means engineered outcomes by group — which requires an engineer, with power, forever. DEI bureaucracies and ESG scores spread through institutions that answer to no voter. The long march arrives at its destination.',
+      'Two letters dropped, and a continent of meaning. Equality meant the same rules for all; equity means engineered outcomes by group — which requires an engineer, with power, forever. DEI bureaucracies and ESG scores spread through institutions that answer to no voter. The long march arrives at its destination.',
     category: 'collectivist',
     freedom: 50,
     magnitude: 3,
@@ -1358,11 +1548,13 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'COVID: The Emergency State',
     blurb:
-      'Businesses ordered shut, churches closed, dissent moderated off the platforms — and $5 trillion in spending conjured in two years, more than the inflation-adjusted cost of World War II. A live demonstration of exactly how much liberty is negotiable in a crisis. Answer: most of it.',
+      'Businesses ordered shut, churches closed, dissent moderated off the platforms — and $5 trillion in spending conjured in two years, about the inflation-adjusted cost of World War II. A live demonstration of exactly how much liberty is negotiable in a crisis. Answer: most of it.',
     category: 'collectivist',
     freedom: 45,
     magnitude: 3,
     icon: '🦠',
+    source:
+      'Relief: about $5 trillion in 2020 and 2021, by Congressional Budget Office estimates. The Second World War: $4.1 trillion in 2011 dollars (Congressional Research Service, 2010).',
   },
   {
     id: 'debt-2026',
@@ -1370,9 +1562,9 @@ export const events: TimelineEvent[] = [
     yearLabel: 'Today',
     era: 'now',
     track: 'america',
-    title: 'The Present: $38 Trillion and Counting',
+    title: 'The Present: {Debt} and Counting',
     blurb:
-      'Federal debt passed $38 trillion in October 2025, and interest on it now costs more than the military. Even in a year of cutting, the Federal Register ran past 60,000 pages. The word "liberal" now denotes the ideology of state expansion — a perfect inversion of its meaning. The spine of this timeline was red for 5,000 years and blue for a moment. Which way it turns next is not written anywhere. It is chosen.',
+      'The federal debt is now more than {debt}, and interest on it costs more than the military. Even in a year of cutting, the Federal Register ran past 60,000 pages. The word "liberal" now denotes the ideology of state expansion — a perfect inversion of its meaning. The spine of this timeline was red for 5,000 years and blue for a moment. Which way it turns next is not written anywhere. It is chosen.',
     category: 'collectivist',
     freedom: 48,
     magnitude: 3,
@@ -1387,7 +1579,7 @@ export const events: TimelineEvent[] = [
     yearLabel: 'c. 2100 BC',
     era: 'ancient',
     track: 'world',
-    title: 'The Oldest Law Code Already Has Slaves In It',
+    title: 'The Oldest Law Code Already Has Slaves in It',
     blurb:
       "The Code of Ur-Nammu is the earliest set of laws to survive anywhere. It does not introduce slavery. It assumes it — setting the reward for returning a runaway and the fine for injuring another man's slave. Before history can be read, people are already property.",
     category: 'tyranny',
@@ -1598,7 +1790,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'Manifest Destiny',
     blurb:
-      "A New York editor gives a name to what Americans are already doing: spreading across a continent, not as an emperor's army but family by family, wagon by wagon. No king grants the land and no lord waits at the end of the trail. For the common man of Europe it is something new under the sun — a place to go where nobody owns you.",
+      "A New York editor gives a name to what Americans are already doing: spreading across a continent, not as an emperor's army but family by family, wagon by wagon. No king grants the land and no lord waits at the end of the trail. For the common man of Europe it is something new under the sun — a place to go where nobody owns you. Not yet for everyone: that same year Texas joins the Union as a slave state.",
     category: 'civilization',
     freedom: 72,
     magnitude: 3,
@@ -1644,7 +1836,7 @@ export const events: TimelineEvent[] = [
     track: 'america',
     title: 'The Price of the Frontier',
     blurb:
-      'The land was not empty. From the Indian Removal Act and the Trail of Tears to the last free bands on the plains, the tribes are pushed off it — by treaty, by fraud, and by the army. In 1877 Chief Joseph leads the Nez Perce on a fighting retreat of more than a thousand miles and is stopped forty miles short of Canada. "From where the sun now stands, I will fight no more forever." The Republic\'s promise did not yet reach everyone inside its borders.',
+      'The land was not empty. From the Indian Removal Act and the Trail of Tears to the last free bands on the plains, the tribes are pushed off it — by treaty, by fraud, and by the army. In 1877 Chief Joseph leads the Nez Perce on a fighting retreat of more than a thousand miles and is stopped forty miles short of Canada. "From where the sun now stands, I will fight no more forever," he is recorded as saying. The Republic\'s promise did not yet reach everyone inside its borders.',
     category: 'war',
     freedom: 40,
     magnitude: 2,

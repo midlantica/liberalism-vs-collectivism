@@ -123,8 +123,13 @@
         <p class="rk-wry">
           A record like this should have left Collectivism on the ash heap of
           history. It survives on one pitch, made to decent people again and
-          again: we only want to help. Whoopsie, another million poor. Whoopsie,
-          another million dead.
+          again: we only want to help. The ledger counts the dead. It cannot
+          count the living it kept poor. At its height a third of humanity lived
+          under Communism, and when China alone let markets back in after 1978,
+          some 800 million people climbed out of extreme poverty. The poverty
+          comes first. Most of the dead starved in famines the planners made, or
+          were shot as the kulaks, wreckers and class enemies blamed for the
+          shortages.
         </p>
       </div>
     </div>

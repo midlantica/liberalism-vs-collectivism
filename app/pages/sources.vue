@@ -55,71 +55,14 @@
         Labor Statistics.
       </p>
       <nav aria-label="On this page">
-        <a href="#us-eras">United States eras</a>
         <a href="#leviathan">The Leviathan</a>
         <a href="#spectrum">The Spectrum</a>
         <a href="#reckoning">The Reckoning</a>
         <a href="#timeline">The timeline</a>
+        <a href="#us-eras">United States eras</a>
         <a href="#pictures">Pictures</a>
       </nav>
     </header>
-
-    <!-- ═════════ UNITED STATES ERAS ═════════ -->
-    <section id="us-eras">
-      <h2>United States eras</h2>
-      <p>
-        The figures in the twelve-era history of American government, from the
-        founding to today, checked against primary data on {{ us.checked }}.
-      </p>
-
-      <ul class="legend">
-        <li v-for="l in us.legend" :key="l.mark">
-          <span class="mark" :data-mark="l.mark" aria-hidden="true">{{
-            l.mark
-          }}</span>
-          {{ l.text }}
-        </li>
-      </ul>
-
-      <details class="not-sourced">
-        <summary>What is not sourced here</summary>
-        <ul>
-          <li v-for="(n, i) in us.notSourced" :key="i">{{ typo(n) }}</li>
-        </ul>
-      </details>
-
-      <h3 id="us-eras-main-sources">Main sources</h3>
-      <dl class="keys">
-        <template v-for="k in us.keys" :key="k.key">
-          <dt :id="'src-' + k.key.toLowerCase()">{{ k.key }}</dt>
-          <dd><SourceText :text="k.text" :keys="keys" /></dd>
-        </template>
-      </dl>
-
-      <template v-for="sec in [...us.eras, ...us.scoreboard]" :key="sec.id">
-        <h3 :id="sec.id">
-          <span v-if="sec.years" class="years">{{ sec.years }}</span>
-          {{ sec.heading }}
-        </h3>
-        <ul class="entries">
-          <li v-for="(e, i) in sec.entries" :key="i">
-            <span
-              v-if="e.mark"
-              class="mark"
-              :data-mark="e.mark"
-              :title="markName[e.mark]"
-              aria-hidden="true"
-              >{{ e.mark }}</span
-            >
-            <span v-if="e.mark" class="sr-only">{{ markName[e.mark] }}: </span>
-            <SourceText :text="e.text" :keys="keys" />
-            <span v-for="(n, j) in e.notes" :key="j" class="note">{{
-              typo(n)
-            }}</span>
-          </li>
-        </ul>
-      </template>
-    </section>
 
     <!-- ═════════ THE LEVIATHAN ═════════ -->
     <section id="leviathan">
@@ -202,6 +145,64 @@
           </span>
         </li>
       </ul>
+    </section>
+
+    <!-- ═════════ UNITED STATES ERAS ═════════ -->
+    <section id="us-eras">
+      <h2>United States eras</h2>
+      <p>
+        For a history of American government in twelve eras, from the founding
+        to today, which is not yet on this site. Its figures were checked
+        against primary data on {{ us.checked }}.
+      </p>
+
+      <ul class="legend">
+        <li v-for="l in us.legend" :key="l.mark">
+          <span class="mark" :data-mark="l.mark" aria-hidden="true">{{
+            l.mark
+          }}</span>
+          {{ l.text }}
+        </li>
+      </ul>
+
+      <details class="not-sourced">
+        <summary>What is not sourced here</summary>
+        <ul>
+          <li v-for="(n, i) in us.notSourced" :key="i">{{ typo(n) }}</li>
+        </ul>
+      </details>
+
+      <h3 id="us-eras-main-sources">Main sources</h3>
+      <dl class="keys">
+        <template v-for="k in us.keys" :key="k.key">
+          <dt :id="'src-' + k.key.toLowerCase()">{{ k.key }}</dt>
+          <dd><SourceText :text="k.text" :keys="keys" /></dd>
+        </template>
+      </dl>
+
+      <template v-for="sec in [...us.eras, ...us.scoreboard]" :key="sec.id">
+        <h3 :id="sec.id">
+          <span v-if="sec.years" class="years">{{ sec.years }}</span>
+          {{ sec.heading }}
+        </h3>
+        <ul class="entries">
+          <li v-for="(e, i) in sec.entries" :key="i">
+            <span
+              v-if="e.mark"
+              class="mark"
+              :data-mark="e.mark"
+              :title="markName[e.mark]"
+              aria-hidden="true"
+              >{{ e.mark }}</span
+            >
+            <span v-if="e.mark" class="sr-only">{{ markName[e.mark] }}: </span>
+            <SourceText :text="e.text" :keys="keys" />
+            <span v-for="(n, j) in e.notes" :key="j" class="note">{{
+              typo(n)
+            }}</span>
+          </li>
+        </ul>
+      </template>
     </section>
 
     <!-- ═════════ PICTURES ═════════ -->

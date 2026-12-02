@@ -91,7 +91,7 @@ export const tyrants: AxisPerson[] = [
     name: 'Mussolini',
     life: '1883–1945',
     quote:
-      'Everything within the state, nothing outside the state, nothing against the state.',
+      'Everything within the State, nothing outside the State, nothing against the State.',
     source: 'Speech at La Scala, Milan, 1925',
   },
   {

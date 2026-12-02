@@ -9,3 +9,11 @@
 [dev]
   command = "pnpm run dev"
   targetPort = 3000
+
+# The old Netlify address sends everyone on to the real domain, so search
+# engines and shared links see one site, not two copies of it.
+[[redirects]]
+  from = "https://liberalism-vs-collectivism.netlify.app/*"
+  to = "https://liberalism-vs-collectivism.com/:splat"
+  status = 301
+  force = true

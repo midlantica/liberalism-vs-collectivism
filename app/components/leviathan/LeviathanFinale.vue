@@ -2,6 +2,9 @@
   import { steps } from '~/data/leviathan'
   import { typo } from '~/utils/typo'
 
+  /** step copy may name the debt: {debt}, from Treasury's figure */
+  const copy = useDebtCopy()
+
   /**
    * THE LEVIATHAN — after the Spectrum shows how far the flag has slid, this
    * shows what the slide does to the people under it. The stage is pinned;
@@ -81,7 +84,7 @@
         <div class="step-card">
           <p class="step-kicker">{{ typo(s.kicker) }}</p>
           <h3 class="step-title">{{ typo(s.title) }}</h3>
-          <p class="step-text">{{ typo(s.text) }}</p>
+          <p class="step-text">{{ typo(copy(s.text)) }}</p>
           <StatSpark
             v-if="s.stat"
             :label="s.stat.label"

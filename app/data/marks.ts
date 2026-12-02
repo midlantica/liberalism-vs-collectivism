@@ -306,7 +306,7 @@ export const marks: Record<string, Mark> = {
       {
         label: 'Who tried to put it out',
         text: [
-          'Pope Innocent VIII condemned theses the speech was written to open. Pico fled to France and was arrested there.',
+          'Pope Innocent VIII condemned the theses the speech was written to open. Pico fled to France and was arrested there.',
         ],
       },
     ],
@@ -407,6 +407,47 @@ export const marks: Record<string, Mark> = {
       {
         name: 'The Cider Bill of 1763',
         url: 'https://en.wikipedia.org/wiki/Cider_Bill_of_1763',
+      },
+    ],
+  },
+  mayflower: {
+    kind: 'torch',
+    title: 'Spark: the Mayflower Compact, 1620',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          'Their patent was for Virginia, far to the south. Off Cape Cod some aboard said that once ashore "none had power to command them."',
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          'Forty-one men promised, "in the presence of God, and one of another," to make "just and equal laws" and to obey them.',
+        ],
+      },
+      {
+        label: 'Three years later',
+        text: [
+          'Plymouth farmed in common at first, as its London investors required, and went hungry. In 1623 Governor Bradford gave each family its own plot: "The women now went willingly into the field, and took their little ones with them to set corn."',
+          'So much, he wrote, for "that conceit of Plato\'s and other ancients," that taking away property would make men "happy and flourishing; as if they were wiser than God."',
+        ],
+      },
+      {
+        label: 'The other side',
+        text: [
+          'Only men signed, and they signed as "loyal subjects" of King James. It was a covenant among settlers, not a Democracy, and in 1691 Plymouth was swallowed by Massachusetts.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'The Mayflower Compact, Pilgrim Hall Museum',
+        url: 'https://www.pilgrimhall.org/the-mayflower-compact/',
+      },
+      {
+        name: 'Bradford, History of Plymouth Plantation (1856 edition), pp. 89-90 and 134-135, spelling modernised',
+        url: 'https://archive.org/details/historyofplymout00inbrad',
       },
     ],
   },
@@ -821,6 +862,95 @@ export const marks: Record<string, Mark> = {
       },
     ],
   },
+  'lexington-concord': {
+    kind: 'torch',
+    title: 'Spark: Lexington and Concord, 1775',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          'General Gage ordered his regulars to "seize and destroy all artillery, Ammunition, Provisions, Tents, Small Arms, and all Military Stores whatever" at Concord. The colony was to be disarmed.',
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          "Farmers and tradesmen who drilled on the village green, standing up to the king's regulars on their own doorsteps.",
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          'Eight years of war, and a country. In 1791 the Second Amendment: "the right of the people to keep and bear Arms, shall not be infringed."',
+          'Emerson\'s hymn for the Concord monument ends on the reason: "Spirit, that made those heroes dare / To die, and leave their children free."',
+        ],
+      },
+      {
+        label: 'The other side',
+        text: [
+          'No one knows who fired first on Lexington Green. The witnesses could not agree then, and historians cannot now.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'April 19, 1775, National Park Service',
+        url: 'https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm',
+      },
+      {
+        name: 'Emerson, Concord Hymn (Wikisource)',
+        url: 'https://en.wikisource.org/wiki/Concord_Hymn',
+      },
+      {
+        name: 'The Bill of Rights, National Archives',
+        url: 'https://www.archives.gov/founding-docs/bill-of-rights-transcript',
+      },
+    ],
+  },
+  'common-sense': {
+    kind: 'torch',
+    title: 'Spark: Common Sense, 1776',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          'A year into the fighting, Congress still called itself loyal. In July 1775 it sent the king the Olive Branch Petition. He refused to read it and proclaimed the colonies in rebellion.',
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          'Paine proposed a crown for America, laid on its charter so the world would know that here "THE LAW IS KING," and then, at the end of the ceremony, "demolished, and scattered among the people whose right it is."',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          '"The cause of America is in a great measure the cause of all mankind." Six months later, the Declaration.',
+        ],
+      },
+      {
+        label: 'The other side',
+        text: [
+          'Paine carried the fire to France, was elected to its Convention though he spoke no French, and argued against executing the king. In December 1793 the Terror locked him in the Luxembourg prison. The American minister, James Monroe, got him out in November 1794.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'Paine, Common Sense (ushistory.org)',
+        url: 'https://www.ushistory.org/paine/commonsense/sense4.htm',
+      },
+      {
+        name: 'The Olive Branch Petition',
+        url: 'https://en.wikipedia.org/wiki/Olive_Branch_Petition',
+      },
+      {
+        name: 'Thomas Paine',
+        url: 'https://en.wikipedia.org/wiki/Thomas_Paine',
+      },
+    ],
+  },
   declaration: {
     kind: 'torch',
     title: 'Spark: the Declaration, 1776',
@@ -905,26 +1035,125 @@ export const marks: Record<string, Mark> = {
       },
     ],
   },
-  constitution: {
+  'washington-resigns': {
     kind: 'torch',
-    title: 'Spark: the Constitution, 1787-1791',
+    title: 'Spark: Washington goes home, 1783',
     rows: [
       {
         label: 'Before',
         text: [
-          'A loose league under the Articles of Confederation, and no national bill of rights.',
+          'Victorious generals kept their armies and took the state: Caesar, Cromwell. In 1782 a colonel wrote to Washington suggesting a king.',
         ],
       },
       {
-        label: 'The spark',
+        label: 'At Newburgh, 1783',
         text: [
-          'A written constitution with divided powers, and ten amendments ratified in 1791.',
+          'When officers talked of turning on Congress, he talked them down, fumbling for his glasses: "Gentlemen, you will permit me to put on my spectacles, for I have not only grown gray but almost blind in the service of my country."',
         ],
       },
       {
         label: 'What it lit',
         text: [
-          '"Congress shall make no law" establishing a religion, or abridging the freedom of speech or of the press.',
+          'He will go home to his farm, the painter Benjamin West told George III. "The King said if He did He would be the greatest man in the world." So West told the diarist Joseph Farington, in 1799; he told it differently to others.',
+          'In 1796 he declined a third term. No President won one until 1940, and since 1951 the Constitution forbids it.',
+        ],
+      },
+      {
+        label: 'The other side',
+        text: [
+          "Mount Vernon was worked by 317 enslaved people. His will freed the 124 he owned, and Martha freed them in 1801. The 153 from her first husband's estate he could not legally free.",
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'The resignation address (Teaching American History, from Founders Online)',
+        url: 'https://teachingamericanhistory.org/document/resignation-address/',
+      },
+      {
+        name: 'George Washington, "The Greatest Man in the World"? (Library of Congress)',
+        url: 'https://blogs.loc.gov/manuscripts/2022/12/george-washington-the-greatest-man-in-the-world/',
+      },
+      {
+        name: 'The Newburgh Conspiracy',
+        url: 'https://en.wikipedia.org/wiki/Newburgh_Conspiracy',
+      },
+      {
+        name: 'George Washington and slavery',
+        url: 'https://en.wikipedia.org/wiki/George_Washington_and_slavery',
+      },
+      {
+        name: 'The Twenty-second Amendment',
+        url: 'https://en.wikipedia.org/wiki/Twenty-second_Amendment_to_the_United_States_Constitution',
+      },
+    ],
+  },
+  constitution: {
+    kind: 'torch',
+    title: 'Spark: the Constitution, 1787',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          'A loose league under the Articles of Confederation, with a Congress that could not even raise a tax.',
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          '"We the People of the United States... do ordain and establish this Constitution." Not a king\'s charter granted downward, but a people\'s grant of limited power upward.',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          'The oldest written national constitution still in force. France, which began its revolution two years later, has had more than a dozen.',
+        ],
+      },
+      {
+        label: 'The other side',
+        text: [
+          'Slavery is never named, yet it is there: "three fifths of all other Persons," twenty more years of the slave trade, and anyone "held to Service or Labour" who fled to be "delivered up."',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'The Constitution, National Archives',
+        url: 'https://www.archives.gov/founding-docs/constitution-transcript',
+      },
+      {
+        name: 'The Federalist No. 51 (Avalon Project, Yale)',
+        url: 'https://avalon.law.yale.edu/18th_century/fed51.asp',
+      },
+    ],
+  },
+  'bill-of-rights': {
+    kind: 'torch',
+    title: 'Spark: the Bill of Rights, 1791',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          'A constitution with no bill of rights. Madison had doubted that lists would help: "Repeated violations of these parchment barriers have been committed by overbearing majorities in every State."',
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          '"The right of the people to be secure in their persons, houses, papers, and effects, against unreasonable searches and seizures, shall not be violated."',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          "Coke's castle of 1604 and Otis's plea of 1761, made supreme law.",
+        ],
+      },
+      {
+        label: 'The other side',
+        text: [
+          'At first it bound only Congress: in Barron v. Baltimore (1833) the Supreme Court held the states free of it. Since the Fourteenth Amendment of 1868, most of it has been applied to them, case by case.',
         ],
       },
       {
@@ -936,6 +1165,14 @@ export const marks: Record<string, Mark> = {
       {
         name: 'The Bill of Rights, National Archives',
         url: 'https://www.archives.gov/founding-docs/bill-of-rights-transcript',
+      },
+      {
+        name: "Madison to Jefferson, 17 October 1788 (The Founders' Constitution)",
+        url: 'https://press-pubs.uchicago.edu/founders/documents/v1ch14s47.html',
+      },
+      {
+        name: 'Barron v. Baltimore',
+        url: 'https://en.wikipedia.org/wiki/Barron_v._Baltimore',
       },
     ],
   },
@@ -1009,6 +1246,50 @@ export const marks: Record<string, Mark> = {
       },
     ],
   },
+  'gettysburg-address': {
+    kind: 'torch',
+    title: 'Spark: the Gettysburg Address, 1863',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          'In 1857 the Supreme Court ruled in Dred Scott that Black Americans "are not included, and were not intended to be included, under the word \'citizens\' in the Constitution."',
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          '"...that this nation, under God, shall have a new birth of freedom — and that government of the people, by the people, for the people, shall not perish from the earth."',
+        ],
+      },
+      {
+        label: 'Two hours, two minutes',
+        text: [
+          'Edward Everett, who spoke first, wrote to Lincoln the next day: "I should be glad, if I could flatter myself that I came as near to the central idea of the occasion, in two hours, as you did in two minutes."',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          "A war for the Union recast as a war for the Declaration's promise. The words are carved in the Lincoln Memorial, where the March on Washington ended in 1963.",
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'The Gettysburg Address, all five copies (Abraham Lincoln Online)',
+        url: 'https://www.abrahamlincolnonline.org/lincoln/speeches/gettysburg.htm',
+      },
+      {
+        name: 'Dred Scott v. Sandford',
+        url: 'https://en.wikipedia.org/wiki/Dred_Scott_v._Sandford',
+      },
+      {
+        name: 'Lincoln Memorial inscriptions, National Park Service',
+        url: 'https://www.nps.gov/linc/learn/historyculture/inscriptions.htm',
+      },
+    ],
+  },
   'serfs-freed': {
     kind: 'torch',
     title: 'Spark: Russia frees its serfs, 1861',
@@ -1070,6 +1351,62 @@ export const marks: Record<string, Mark> = {
       {
         name: 'State Socialism in Germany',
         url: 'https://en.wikipedia.org/wiki/State_Socialism_(Germany)',
+      },
+    ],
+  },
+  'statue-of-liberty': {
+    kind: 'torch',
+    title: 'Spark: Liberty Enlightening the World, 1886',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          "For most of history the common man did not choose his country. The serf could not even leave his lord's land.",
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          '"Give me your tired, your poor, / Your huddled masses yearning to breathe free." Emma Lazarus, 1883; on the pedestal since 1903.',
+        ],
+      },
+      {
+        label: 'At her feet',
+        text: [
+          '"A broken shackle and chain lie at the Statue\'s right foot." Édouard de Laboulaye, the Frenchman who first proposed the statue, was president of the French Anti-Slavery Society.',
+        ],
+      },
+      {
+        label: 'The other side',
+        text: [
+          'The door was never open to all: the Chinese Exclusion Act of 1882 barred Chinese laborers, and in 1924 quotas shut out Asia and favoured northern Europe.',
+        ],
+      },
+      {
+        label: 'The opposite',
+        text: ['In 1961 East Germany built a wall to keep its own people in.'],
+      },
+    ],
+    sources: [
+      {
+        name: 'The Statue of Liberty and abolition, National Park Service',
+        url: 'https://www.nps.gov/stli/learn/historyculture/abolition.htm',
+      },
+      {
+        name: 'The New Colossus, National Park Service',
+        url: 'https://www.nps.gov/stli/learn/historyculture/colossus.htm',
+      },
+      {
+        name: 'Ellis Island history, National Park Service',
+        url: 'https://www.nps.gov/elis/learn/historyculture/index.htm',
+      },
+      {
+        name: 'The Chinese Exclusion Act',
+        url: 'https://en.wikipedia.org/wiki/Chinese_Exclusion_Act',
+      },
+      {
+        name: 'The Immigration Act of 1924',
+        url: 'https://en.wikipedia.org/wiki/Immigration_Act_of_1924',
       },
     ],
   },
@@ -1291,6 +1628,18 @@ export const marks: Record<string, Mark> = {
           'Neither has been repealed. Medicare now covers about 68 million people and Medicaid about 66 million.',
         ],
       },
+      {
+        label: 'Passed down',
+        text: [
+          'In Norway, when the luck of which judge heard an appeal put a parent on disability benefits, the chance that their grown child went on them too rose by 6 points within five years, and by 12 within ten.',
+        ],
+      },
+      {
+        label: 'The other side',
+        text: [
+          "Counting the aid itself, economists at the American Enterprise Institute find poverty by Johnson's own standard fell from 19.5% in 1963 to 2.3% in 2017. The checks relieve. The question Johnson asked was whether they cure.",
+        ],
+      },
     ],
     sources: [
       {
@@ -1300,6 +1649,14 @@ export const marks: Record<string, Mark> = {
       {
         name: 'CMS Financial Report, 2025',
         url: 'https://www.cms.gov/files/document/cms-financial-report-fiscal-year-2025.pdf',
+      },
+      {
+        name: 'Dahl, Kostøl and Mogstad, Family Welfare Cultures (NBER; QJE 2014)',
+        url: 'https://www.nber.org/papers/w19237',
+      },
+      {
+        name: "Burkhauser and others, Evaluating the Success of President Johnson's War on Poverty (NBER, 2019)",
+        url: 'https://www.nber.org/papers/w26532',
       },
     ],
   },

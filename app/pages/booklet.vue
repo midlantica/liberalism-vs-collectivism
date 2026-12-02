@@ -58,13 +58,6 @@
     return im ? `${im.artist}, ${im.license}` : ''
   }
 
-  /** "No." in the state's red, "Yes." in liberty's blue */
-  function tone(a: string) {
-    if (/^no\b/i.test(a)) return 'no'
-    if (/^yes\b/i.test(a)) return 'yes'
-    return ''
-  }
-
   const pages = computed(() =>
     bookletWords.map((w) => {
       const cfg = PAGES[w.n] ?? { layout: 'story' as const }
@@ -182,16 +175,13 @@
         <!-- THE THREE QUESTIONS -->
         <template v-else-if="p.layout === 'questions'">
           <div class="questions-page">
+            <!-- white, for a pencil or an ordinary pen -->
             <p class="belongs">
-              {{ p.paras[0]?.lines[0]?.replace(/_+$/, '') }}
-              <span class="write-line" />
+              <span>{{ p.paras[0]?.lines[0]?.replace(/_+$/, '').trim() }}</span>
+              <span class="name-line" />
             </p>
             <p class="lead">{{ p.paras[1]?.lines[0] }}</p>
-            <ol class="three">
-              <li v-for="(it, i) in p.qa?.items" :key="i">
-                <span class="num">{{ i + 1 }}</span>{{ it.q }}
-              </li>
-            </ol>
+            <BookletQuestions mode="ask" :items="p.qa?.items ?? []" />
           </div>
         </template>
 
@@ -287,11 +277,7 @@
           <div class="back-words">
             <p class="lead">{{ p.paras[0]?.lines[0] }}</p>
             <p class="lead small">{{ p.paras[0]?.lines[1] }}</p>
-            <ol class="three">
-              <li v-for="(it, i) in p.qa?.items" :key="i">
-                <span class="num">{{ i + 1 }}</span>{{ it.q }}
-              </li>
-            </ol>
+            <BookletQuestions mode="ask" :items="p.qa?.items ?? []" />
             <div class="back-march">
               <ManFigure v-for="s in MARCH" :key="s" :is="s" class="lit" />
             </div>
@@ -345,15 +331,12 @@
                   typo(l)
                 }}</span>
               </p>
-              <dl v-else-if="b.kind === 'qa'" class="qa">
-                <div v-for="(it, k) in b.items" :key="k">
-                  <dt>{{ it.q }}</dt>
-                  <dd :class="tone(it.a)">
-                    <template v-if="it.a">{{ it.a }}</template>
-                    <span v-else class="write-line" />
-                  </dd>
-                </div>
-              </dl>
+              <BookletQuestions
+                v-else-if="b.kind === 'qa'"
+                mode="answer"
+                :items="b.items"
+                class="qa"
+              />
             </template>
           </div>
         </div>
@@ -584,56 +567,33 @@
     align-items: center;
     justify-content: center;
   }
+  /* the bookplate: white, so a pencil or an ordinary pen will write on it */
   .belongs {
     display: flex;
     align-items: baseline;
-    gap: 14px;
+    gap: 16px;
+    width: 600px;
+    margin: 0;
+    padding: 46px 32px 24px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     font-size: 24px;
+    color: #26221c;
+  }
+  .name-line {
+    flex: 1;
+    border-bottom: 2px solid #a19a8e;
+  }
+  /* the lead-in, then the questions: one step down the page to the next */
+  .questions-page .lead {
+    margin-top: 96px;
+    font-size: 34px;
     color: var(--cream-text);
   }
-  .belongs .write-line {
-    width: 300px;
-  }
-  .write-line {
-    display: inline-block;
-    height: 0;
-    border-bottom: 2px solid currentColor;
-    opacity: 0.6;
-  }
-  .lead {
-    margin-top: 110px;
-    font-size: 26px;
-    color: var(--cream-text);
-  }
-  .three {
-    margin: 34px 0 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .three li {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 22px;
-    font-family: var(--font-headline);
-    font-size: 64px;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--cream);
-  }
-  .num {
-    display: grid;
-    place-items: center;
-    width: 50px;
-    height: 50px;
-    border: 2px solid var(--gold);
-    border-radius: 50%;
-    font-size: 28px;
-    color: var(--gold);
-    translate: 0 -2px;
+  .questions-page .three {
+    margin-top: 30px;
+    --q-size: 54px;
   }
 
   .start-words {
@@ -750,8 +710,9 @@
     font-weight: 400;
     color: var(--cream-text);
   }
-  .back-words .three li {
-    font-size: 52px;
+  .back-words .three {
+    margin-top: 34px;
+    --q-size: 46px;
   }
   .back-march {
     display: flex;
@@ -935,8 +896,11 @@
   .card .kicker {
     margin-bottom: 8px;
   }
+  /* every line of the .txt is a line on the page: at 21.5px (about 16pt
+     printed) the longest one in the book still fits the card whole. One
+     that grows too long splits evenly rather than leaving a word alone. */
   .story-text {
-    font-size: 25px;
+    font-size: 21.5px;
     line-height: 1.42;
   }
   .story-text + .story-text {
@@ -947,46 +911,28 @@
   }
   .line {
     display: block;
+    text-wrap: balance;
   }
+  /* the three questions again, as on page 2, now with their answers */
   .qa {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
     margin: 18px 0 0;
-    padding-top: 14px;
+    padding-top: 16px;
     border-top: 1px solid color-mix(in srgb, var(--era-accent) 28%, transparent);
+    --q-size: 23px;
+    --a-size: 27px;
+    --num-size: 30px;
+    --q-text: var(--era-muted);
+    --q-answer: var(--era-text);
   }
-  .qa dt {
-    font-family: var(--font-ui);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--era-muted);
+  .is-light {
+    --q-gold: #a8771c;
+    --no: #a32626;
+    --yes: #2458b8;
   }
-  .qa dd {
-    margin: 3px 0 0;
-    font-family: var(--font-display);
-    font-size: 29px;
-    font-weight: 700;
-    line-height: 1.05;
-    color: var(--era-text);
-  }
-  .qa dd .write-line {
-    width: 100%;
-    margin-top: 26px;
-  }
-  .is-light .qa dd.no {
-    color: #a32626;
-  }
-  .is-light .qa dd.yes {
-    color: #2458b8;
-  }
-  .is-dark .qa dd.no {
-    color: #ef7a72;
-  }
-  .is-dark .qa dd.yes {
-    color: #8fb4f0;
+  .is-dark {
+    --q-gold: var(--gold);
+    --no: #ef7a72;
+    --yes: #8fb4f0;
   }
 
   /* ═════════ for grown-ups ═════════ */

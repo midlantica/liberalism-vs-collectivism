@@ -17,8 +17,9 @@
     {
       id: 'henry-liberty',
       speaker: 'Patrick Henry',
-      occasion: 'Virginia Convention',
-      date: 'March 23, 1775',
+      occasion: 'Second Virginia Convention',
+      // no one took the speech down; William Wirt rebuilt it from listeners' memories
+      date: 'March 23, 1775 · as reconstructed by William Wirt, 1817',
       videoId: 'qmrH_wfhrx0',
       cues: [
         {
@@ -114,10 +115,10 @@
       videoId: 'wpVvgNs8tqI',
       cues: [
         {
-          text: 'You and I are told increasingly we have to choose between a left or right. Well, I’d like to suggest there is no such thing as a left or right. There’s only an up or down: up to man’s age-old dream, the ultimate in individual freedom consistent with law and order, or down to the ant heap of totalitarianism.',
+          text: 'You and I are told increasingly we have to choose between a left or right. Well I’d like to suggest there is no such thing as a left or right. There’s only an up or down: [up] man’s old-aged dream, the ultimate in individual freedom consistent with law and order, or down to the ant heap of totalitarianism.',
         },
         {
-          text: 'And regardless of the sincerity of their humanitarian motives, those who would trade our freedom for security have embarked on this downward course.',
+          text: 'And regardless of their sincerity, their humanitarian motives, those who would trade our freedom for security have embarked on this downward course.',
         },
       ],
     },
@@ -450,10 +451,13 @@
     line-height: 1.5;
     color: #cfcdc6;
   }
+  /* the drop cap in the serif: Khand's capital I is a bare bar, and read
+     as a rule, not a letter ("s life so dear") */
   .transcript p:first-child::first-letter {
     float: left;
     margin: 0.08em 0.1em 0 0;
-    font-family: var(--font-headline);
+    font-family: var(--font-body);
+    font-weight: 700;
     font-size: 3.1em;
     line-height: 0.75;
     color: var(--gold);

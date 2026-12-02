@@ -192,7 +192,7 @@ export const steps: LeviathanStep[] = [
     id: 'cradles',
     kicker: 'The empty nursery',
     title: 'Then we stop having children.',
-    text: 'Children were once how you were cared for in old age. Now the state promises to do it, and economists have measured what follows: the bigger the public pension, the fewer the babies. Add a culture that treats a family as a cost and a career as the point, and the cradles empty. A people needs 2.1 children per woman to replace itself. America had 3.7 in 1957. In 2024 it had 1.6, a record low, and births fell again in 2025.',
+    text: 'Children were once how you were cared for in old age. Now the state promises to do it, and economists have measured what follows: the bigger the public pension, the fewer the babies. It is not the only cause: cities, the Pill, the price of a house and women’s careers all count too, and South Korea, with a leaner welfare state than Europe’s, has the lowest birth rate on Earth. But it is a cause, and the one a government chooses. Add a culture that treats a family as a cost and a career as the point, and the cradles empty. A people needs 2.1 children per woman to replace itself. America had 3.7 in 1957. In 2024 it had 1.6, a record low, and births fell again in 2025.',
     scene: { giant: 1, absorbed: 90, taken: 0 },
     stat: {
       label: 'Children per woman',
@@ -252,7 +252,7 @@ export const steps: LeviathanStep[] = [
     id: 'import',
     kicker: 'The machine’s answer',
     title: 'So it imports the payers.',
-    text: 'If the people will not have the children the machine needs, it will bring them in from abroad. Washington has said so for years, nearly in those words: we need immigrants to pay for Social Security. The foreign-born population has gone from 9.6 million in 1970 to about 52 million, the most in American history, some 14 million of them here illegally. This is no knock on the people who come; most come to work, as our grandparents did. It is a knock on a machine that sees newcomer and native alike as revenue. And it does not even add up: the National Academies found that over a lifetime an immigrant without a high-school diploma costs the public purse more than he pays in. Import tens of millions to feed the Leviathan and many of them end up fed by it. Europe ran this experiment first.',
+    text: 'If the people will not have the children the machine needs, it will bring them in from abroad. Washington’s own actuaries count on it: in the Social Security Trustees’ projections, the more immigrants arrive, the longer the trust funds last. The foreign-born population has gone from 9.6 million in 1970 to about 52 million, the most in American history, some 14 million of them here illegally. This is no knock on the people who come; most come to work, as our grandparents did. It is a knock on a machine that sees newcomer and native alike as revenue. And the sums are not simple: the National Academies found that over a lifetime an immigrant without a high-school diploma costs the public purse more than he pays in, though the children of immigrants are among the strongest contributors of all. Import tens of millions to feed the Leviathan and many of them end up fed by it. Europe ran this experiment first. Denmark’s Finance Ministry counts its non-Western immigrants and their descendants as a net cost of some 27 billion kroner a year, and it was Denmark’s Social Democrats, the party that built its welfare state, who set the goal of taking no asylum seekers at all.',
     scene: { giant: 1, absorbed: 100, taken: 12 },
     stat: {
       label: 'Foreign-born residents',
@@ -273,14 +273,14 @@ export const steps: LeviathanStep[] = [
         [2025, 52],
       ],
       source:
-        'Census Bureau; Pew Research Center (2025). Fiscal impact: National Academies, 2017.',
+        'Census Bureau; Pew Research Center (2025). Fiscal impact: National Academies, 2017. Denmark: Ministry of Finance, figures for 2019 (published 2023). Social Security: the Trustees’ reports, on immigration.',
     },
   },
   {
     id: 'priesthood',
     kicker: 'The sword and the crozier',
     title: 'The Academy and the Media join the machine.',
-    text: 'Hobbes’s giant holds a sword for the civil power and a crozier for the church. The modern one has a new clergy. The universities live on federal loans and grants (Washington holds some $1.6 trillion in student debt) and teach that the state is the answer to every question; at the top liberal-arts colleges, registered Democrats outnumber Republicans on the faculty ten to one. In the newsrooms, 3.4% of journalists call themselves Republicans. None of them has to be ordered. “Will no one rid me of this meddlesome priest?” Henry II sighed, and four knights rode for Canterbury. The machine only has to sigh. The heretic is cancelled, denied tenure, fact-checked and deplatformed by volunteers.',
+    text: 'Hobbes’s giant holds a sword for the civil power and a crozier for the church. The modern one has a new clergy. The universities live on federal loans and grants (Washington holds some $1.6 trillion in student debt) and teach that the state is the answer to every question; at the top liberal-arts colleges, registered Democrats outnumber Republicans on the faculty ten to one. In the newsrooms, 3.4% of journalists call themselves Republicans. None of them has to be ordered. “Will no one rid me of this meddlesome priest?” Henry II is supposed to have sighed, and four knights rode for Canterbury. The machine only has to sigh. The heretic is cancelled, denied tenure, fact-checked and deplatformed by volunteers.',
     scene: { giant: 1, absorbed: 104, taken: 14 },
     stat: {
       label: 'Trust in the mass media',
@@ -305,7 +305,7 @@ export const steps: LeviathanStep[] = [
     id: 'weight',
     kicker: '“Will no one rid me of this meddlesome debt?”',
     title: 'The weight.',
-    text: 'A machine this size costs more than any people will agree to pay in taxes, so it borrows. The federal debt passed $38 trillion in October 2025. Interest alone now costs more than the entire defense budget, and the Congressional Budget Office expects the debt to break its all-time record, set at the end of the Second World War, in 2030, this time with no war to end. Every indebted Leviathan finds the same knight in the end: the printing press. Rome clipped its coins. Revolutionary France printed assignats. In 2022 American prices rose 9.1% in a year.',
+    text: 'A machine this size costs more than any people will agree to pay in taxes, so it borrows. The federal debt is now more than {debt}. Interest alone now costs more than the entire defense budget, and the Congressional Budget Office expects the debt to break its all-time record, set at the end of the Second World War, in 2030, this time with no war to end. Every indebted Leviathan finds the same knight in the end: the printing press. Rome debased its coins. Revolutionary France printed assignats. In 2022 American prices rose 9.1% in a year.',
     scene: { giant: 1, absorbed: 110, taken: 16 },
     stat: {
       label: 'Federal debt held by the public',
@@ -371,7 +371,7 @@ export const steps: LeviathanStep[] = [
     id: 'extinction',
     kicker: 'Like locusts',
     title: 'And then a people is gone.',
-    text: 'The newcomers have the children we stopped having, for a while. Within a generation or two their families shrink to match, and the machine moves on to the next people, and the next. A culture is thousands of years of songs, prayers and stories handed down from parent to child. Stop handing it down and it is gone in a few generations, and the land passes to whoever is still having children. Look at what the planners left behind. China, after the one-child policy, is down to one child per woman and shrinking. Bulgaria has lost more than a quarter of its people since 1988. North Korea traded an ancient culture for the worship of one family. No culture on earth deserves to be erased, ours or any other.',
+    text: 'The newcomers have the children we stopped having, for a while. Within a generation or two their families shrink to match, and the machine moves on to the next people, and the next. A culture is thousands of years of songs, prayers and stories handed down from parent to child. Stop handing it down and it is gone in a few generations, and the land passes to whoever is still having children. Look at what the planners left behind. China, after the one-child policy, is down to one child per woman and shrinking. North Korea traded an ancient culture for the worship of one family. No culture on earth deserves to be erased, ours or any other.',
     scene: { giant: 1, absorbed: 110, taken: 16 },
     stat: {
       label: 'Children per woman, China',
@@ -428,10 +428,11 @@ export const QUOTE = {
   cite: 'after Edward Gibbon',
 }
 
-/** The debt, for the stage's running counter. The page asks /api/debt for
- *  Treasury's latest daily figure (Debt to the Penny) and runs on from it at
- *  the past year's pace. This is the fallback if that fails: Treasury's total
- *  for 19 November 2026, rising $2.41 trillion over the year before. */
+/** The debt, for the stage's running counter and every {debt} in the copy.
+ *  The page asks /api/debt once for Treasury's latest daily figure (Debt to
+ *  the Penny; see composables/useDebt.ts). This is the fallback if that
+ *  fails: Treasury's total for 19 November 2026, rising $2.41 trillion over
+ *  the year before. */
 export const DEBT = {
   at: Date.parse('2026-11-19T21:00:00Z'),
   dollars: 40_709_780_700_317,

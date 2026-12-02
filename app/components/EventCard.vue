@@ -14,6 +14,11 @@
     dimmed?: boolean
   }>()
 
+  /** the title and blurb, with any {debt} filled in from Treasury's figure */
+  const copy = useDebtCopy()
+  const title = computed(() => copy(props.event.title))
+  const blurb = computed(() => copy(props.event.blurb))
+
   /**
    * The event's picture. Before the fork there is open ground on the far side
    * of the road from every card, and the picture hangs there as a framed
@@ -136,7 +141,7 @@
           :src="picture.src"
           :width="picture.w"
           :height="picture.h"
-          :alt="voice ? '' : event.title"
+          :alt="voice ? '' : title"
           :title="picture.credit"
           loading="lazy"
         />
@@ -165,7 +170,7 @@
               >🇺🇸</span
             >
           </div>
-          <h3 class="title">{{ typo(event.title) }}</h3>
+          <h3 class="title">{{ typo(title) }}</h3>
         </div>
       </header>
       <component
@@ -182,7 +187,7 @@
           :src="picture.src"
           :width="picture.w"
           :height="picture.h"
-          :alt="voice ? '' : event.title"
+          :alt="voice ? '' : title"
           :title="picture.credit"
           loading="lazy"
         />
@@ -198,7 +203,7 @@
         <p>"{{ event.quote.text }}"</p>
         <cite>{{ event.quote.who }}</cite>
       </blockquote>
-      <p class="blurb">{{ typo(event.blurb) }}</p>
+      <p class="blurb">{{ typo(blurb) }}</p>
       <p v-if="event.source" class="source">{{ typo(event.source) }}</p>
     </article>
   </div>

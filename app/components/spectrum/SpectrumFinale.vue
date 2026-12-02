@@ -2,6 +2,9 @@
   import { acts, spending, steps } from '~/data/spectrum'
   import { typo } from '~/utils/typo'
 
+  /** step copy may name the debt: {debt}, from Treasury's figure */
+  const copy = useDebtCopy()
+
   /**
    * THE SPECTRUM — the finale.
    *
@@ -141,7 +144,7 @@
         <div class="step-card">
           <p class="step-kicker">{{ typo(s.kicker) }}</p>
           <h3 class="step-title">{{ typo(s.title) }}</h3>
-          <p class="step-text">{{ typo(s.text) }}</p>
+          <p class="step-text">{{ typo(copy(s.text)) }}</p>
           <StatSpark
             v-if="s.spend"
             label="Federal spending"
@@ -432,8 +435,10 @@
   }
 
   @media (min-width: 901px) {
+    /* one line, so it can be no wider than the story column, which stays
+       25rem however big the screen: past 2.3rem it ran under the chart */
     .story-title {
-      font-size: clamp(2rem, 3vw, 2.7rem);
+      font-size: clamp(2rem, 3vw, 2.3rem);
       white-space: nowrap;
     }
   }
