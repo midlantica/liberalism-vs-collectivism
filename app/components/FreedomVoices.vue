@@ -54,12 +54,20 @@
       occasion: 'On The Road to Serfdom',
       date: 'Archival interview',
       videoId: '3r4vFnPCCjU',
+      // his words in this interview, checked against the video's own
+      // transcript (copied to text-files/Hayek-transcript.txt), at 1:19-2:18,
+      // 2:40-3:05 and 3:26-3:32. The first skips two clauses the captions
+      // garble ("improved only by the idea..."). Only lines he says in the
+      // video go here.
       cues: [
         {
-          text: 'The individual knows very little. We all benefit from knowledge that no single mind possesses, communicated through traditions, institutions, and the free choices of millions of people.',
+          text: 'Already the early French Socialists were essentially totalitarians. Hitler, no less than Lenin, or Marx even, drew on what was in its consequences a totalitarian conception of government. … They would be bound to use the same compulsory methods, essentially restricting and diminishing individual freedom, always in the service of a very good purpose, of course. … Basically, there is no difference between socialism and fascism.',
         },
         {
-          text: 'A liberal society does not promise that we can design every result. It gives people room to use what they know, discover what none of us yet knows, and carry progress farther than any central authority could plan.',
+          text: 'I did never say, as it is alleged, once you start on this track you are bound to go along to the bitter end. It was just a warning that if you tried consistently [to] follow the principles on which it is based, then it would lead to totalitarianism.',
+        },
+        {
+          text: 'I am afraid the moral traditions are made by history. If you move in a certain direction, moral traditions change.',
         },
       ],
     },
@@ -101,12 +109,18 @@
       occasion: 'A Free Man',
       date: 'Recorded December 19, 2024',
       videoId: 'KMTWDEYsRVE',
+      // his words in this interview, checked against Hoover's transcript
+      // (hoover.org/research/thomas-sowell-my-life; a copy is in
+      // text-files/sowell-transcript.txt). The first is the Labor Department,
+      // 1960, studying the minimum wage in Puerto Rico; the second ends his
+      // answer on the families of Harlem. The transcript's "welfare site" is
+      // "welfare state". Only lines he says in the video go here.
       cues: [
         {
-          text: 'I was a Marxist. After taking Milton Friedman’s course, I was still a Marxist. What began to change my mind was working in government and seeing that institutions respond to their own incentives—not simply to the hopes attached to them.',
+          text: 'One third of the money for the Labor Department came from administering the minimum wage law. And I suddenly realized that the people who were pushing this were not necessarily looking out for the poor. They were looking out for their own careers.',
         },
         {
-          text: 'The crucial question is not what policy sounds compassionate. It is what actually happens after people, with all their different knowledge and incentives, begin responding to it.',
+          text: "You've created the welfare state, destroyed the family, and the net result: you people made a lot of people worse off while you thought you were making them better off.",
         },
       ],
     },

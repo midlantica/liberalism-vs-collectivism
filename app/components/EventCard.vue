@@ -18,12 +18,6 @@
   const copy = useDebtCopy()
   const title = computed(() => copy(props.event.title))
   const blurb = computed(() => copy(props.event.blurb))
-  /** the source line, with any web address in it made a link: odd parts are
-   *  the addresses */
-  const sourceParts = computed(() =>
-    (props.event.source ?? '').split(/(https?:\/\/[^\s]*[^\s.,;)])/)
-  )
-
   /**
    * The event's picture. Before the fork there is open ground on the far side
    * of the road from every card, and the picture hangs there as a framed
@@ -96,6 +90,7 @@
 
 <template>
   <div
+    :id="`card-${event.id}`"
     ref="rootEl"
     :data-year="event.year"
     class="event-row reveal"
@@ -209,13 +204,16 @@
         <cite>{{ event.quote.who }}</cite>
       </blockquote>
       <p class="blurb">{{ typo(blurb) }}</p>
-      <p v-if="event.source" class="source">
-        <template v-for="(part, i) in sourceParts" :key="i">
-          <a v-if="i % 2" :href="part" target="_blank" rel="noopener">{{
-            part.replace(/^https?:\/\//, '')
-          }}</a><template v-else>{{ typo(part) }}</template>
-        </template>
-      </p>
+      <!-- the notes themselves live on the Sources page; a new tab keeps the
+           reader's place on this long road -->
+      <a
+        v-if="event.source"
+        class="sources-link"
+        :href="`/sources#card-${event.id}`"
+        target="_blank"
+        rel="noopener"
+        >Sources</a
+      >
     </article>
   </div>
 </template>
@@ -603,20 +601,22 @@
     color: var(--era-muted);
   }
 
-  .source a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .source {
-    margin: 0.6rem 0 0;
-    padding-top: 0.5rem;
-    border-top: 1px solid color-mix(in srgb, var(--era-accent) 16%, transparent);
+  .sources-link {
+    display: inline-block;
+    margin-top: 0.5rem;
     font-family: var(--font-ui);
     font-size: 0.74rem;
-    line-height: 1.4;
-    letter-spacing: 0.02em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--era-muted);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 3px;
+  }
+  .sources-link:hover,
+  .sources-link:focus-visible {
+    color: var(--era-accent);
   }
 
   /* reveal animation */

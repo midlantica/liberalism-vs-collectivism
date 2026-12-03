@@ -44,6 +44,14 @@
   function closeFromBackdrop(event: MouseEvent) {
     if (event.target === posterModal.value) closePoster()
   }
+
+  /** Up the page to a card (each EventCard carries id card-<event id>). */
+  function toCard(id: string) {
+    document
+      .getElementById(`card-${id}`)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    $track?.('act', `to-${id}`)
+  }
 </script>
 
 <template>
@@ -132,16 +140,25 @@
           shortages.
         </p>
       </div>
-    </div>
 
-    <p class="rk-notes">
-      Middle estimates, with the range in grey: civilians and prisoners killed,
-      policy famines included, battle dead not. Leopold’s is lost population,
-      much of it to disease. These are 22 rulers, not every regime:
-      <i>The Black Book of Communism</i> puts Communism worldwide near 100
-      million.
-      <NuxtLink to="/sources#reckoning">Sources for all 22</NuxtLink>
-    </p>
+      <!-- under the totals on a wide screen; last of all on a phone -->
+      <p class="rk-notes">
+        Middle estimates, with the range in grey: civilians and prisoners
+        killed, policy famines included, battle dead not. Leopold’s is lost
+        population, much of it to disease. Every ruler in the Communism /
+        Socialism total led a Communist party, and the states they built called
+        themselves Socialist: the Union of Soviet Socialist Republics, the
+        Socialist Republic of Romania, the People’s Socialist Republic of
+        Albania. Denmark and Sweden are neither: see
+        <a href="#card-denmark" @click.prevent="toCard('denmark')"
+          >What About Denmark, Indeed?</a
+        >
+        These are 22 rulers, not every regime:
+        <i>The Black Book of Communism</i> puts Communism worldwide near 100
+        million.
+        <NuxtLink to="/sources#reckoning">Sources for all 22</NuxtLink>
+      </p>
+    </div>
 
     <dialog
       ref="posterModal"
@@ -233,15 +250,31 @@
     }
   }
 
+  /* Ledger and notes stack on the left, level with the top of the poster;
+     the poster and verdict take the right. The block sits in the middle of
+     whatever height the window leaves below the masthead. */
   .rk-body {
-    flex: 1;
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(1.4rem, 4vw, 3.6rem);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'ledger side'
+      'notes side';
+    align-items: start;
+    gap: clamp(0.5rem, 1.8vh, 1.1rem) clamp(1.4rem, 4vw, 3.6rem);
     width: 100%;
     max-width: 74rem;
-    margin: clamp(0.6rem, 2.4vh, 1.6rem) auto 0;
+    margin: auto;
+    padding-top: clamp(0.6rem, 2.4vh, 1.6rem);
+  }
+  .rk-ledger {
+    grid-area: ledger;
+  }
+  .rk-side {
+    grid-area: side;
+  }
+  .rk-notes {
+    grid-area: notes;
   }
 
   /* ── the ledger ── */
@@ -346,15 +379,27 @@
     white-space: nowrap;
   }
   /* the three totals: one cell each, under a heavy rule */
+  /* Two shared rows: the labels on one line, the numbers on the next, even
+     when a label ("Other dictatorships") wraps. Each column is as wide as
+     its number, and the space left over goes between them. */
   .rk-totals {
     display: grid;
-    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-columns: repeat(3, auto);
+    grid-template-rows: auto auto;
+    justify-content: space-between;
     gap: 0 clamp(0.8rem, 2vw, 1.6rem);
     margin: 0;
     padding-top: clamp(0.4rem, 1.6vh, 0.9rem);
     border-top: 3px solid #b3261e;
   }
+  .rk-total {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
   .rk-total dt {
+    align-self: end;
     font-family: var(--font-ui);
     font-size: clamp(0.72rem, 1.9vh, 0.9rem);
     font-weight: 700;
@@ -375,6 +420,26 @@
   .rk-total.camp-communist dd {
     font-size: clamp(1.7rem, min(3.6vw, 6.4vh), 3.1rem);
     color: #e2574c;
+  }
+  /* side by side, the three numbers must fit the ledger's width: past that,
+     they shrink with it (the big one stays about 1.5 times the others) */
+  @media (min-width: 901px) {
+    .rk-ledger {
+      container-type: inline-size;
+    }
+    .rk-total dd {
+      align-self: end;
+      font-size: min(
+        clamp(1.25rem, min(2.5vw, 4.6vh), 2.1rem),
+        calc((100cqi - 3.4rem) / 19)
+      );
+    }
+    .rk-total.camp-communist dd {
+      font-size: min(
+        clamp(1.7rem, min(3.6vw, 6.4vh), 3.1rem),
+        calc((100cqi - 3.4rem) / 12.8)
+      );
+    }
   }
 
   /* ── the photograph and the verdict ── */
@@ -489,8 +554,7 @@
 
   /* ── the notes ── */
   .rk-notes {
-    max-width: 74rem;
-    margin: clamp(0.4rem, 1.6vh, 1rem) auto 0;
+    margin: 0;
     font-family: var(--font-ui);
     font-size: clamp(0.68rem, 1.75vh, 0.8rem);
     line-height: 1.4;
@@ -504,6 +568,9 @@
   @media (max-width: 900px) {
     .rk-body {
       grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      grid-template-areas: 'ledger' 'side' 'notes';
+      row-gap: clamp(1.4rem, 4vw, 3.6rem);
     }
     .rk-photo img {
       max-height: none;

@@ -13,11 +13,12 @@
    *   the Leviathan           — the source named on each statistic
    *   the Spectrum            — the spending line under Act VI
    *   the Reckoning           — all 22 rulers on the graphic
-   *   the timeline            — events that quote a document
+   *   the timeline            — each card's sources and notes, which the
+   *                             card itself links to (#card-<event id>)
    *   the pictures            — the same credits as the foot of the main page
    */
   const { public: pub } = useRuntimeConfig()
-  const title = 'Sources — The Long Road to Freedom'
+  const title = 'Sources and notes — The Long Road to Freedom'
   const description =
     'Where every figure on The Long Road to Freedom comes from: federal spending, debt, payroll, war deaths, tax rates and more, checked against primary data.'
   useHead({
@@ -32,10 +33,10 @@
   })
 
   const keys = new Set(us.keys.map((k) => k.key))
+  const noKeys = new Set<string>()
   const leviathan = leviathanSteps.filter((s) => s.stat)
   const quoted = events.filter((e) => e.source).sort((a, b) => a.year - b.year)
 
-  const year = (y: number) => (y < 0 ? `${-y} BC` : `${y}`)
   const markName: Record<string, string> = {
     '✓': 'Checked',
     '✎': 'Corrected',
@@ -48,7 +49,7 @@
     <NuxtLink to="/" class="back">← The Long Road to Freedom</NuxtLink>
 
     <header>
-      <h1>Sources</h1>
+      <h1>Sources and notes</h1>
       <p class="lede">
         Where the figures on this site come from. Most are from the government’s
         own data: the budget office, the Treasury, the Census and the Bureau of
@@ -128,11 +129,16 @@
     <!-- ═════════ THE TIMELINE ═════════ -->
     <section id="timeline">
       <h2>The timeline</h2>
-      <p>Events on the timeline that quote or cite a document.</p>
+      <p>
+        The sources and notes behind the cards on the timeline, oldest first.
+        Each card’s “Sources” link opens its entry here.
+      </p>
       <ul class="entries">
-        <li v-for="e in quoted" :key="e.id">
-          <b>{{ typo(e.title) }}</b> ({{ year(e.year) }}).
-          <span class="note">{{ typo(e.source!) }}</span>
+        <li v-for="e in quoted" :id="`card-${e.id}`" :key="e.id">
+          <b>{{ typo(e.title) }}</b> ({{ e.yearLabel }}).
+          <span class="note"
+            ><SourceText :text="e.source!" :keys="noKeys"
+          /></span>
         </li>
       </ul>
 
@@ -328,6 +334,15 @@
     margin: 0 0 0.75rem;
     padding-left: 1.6rem;
     color: var(--cream-text);
+    scroll-margin-top: 2rem;
+  }
+  /* the entry a card's "Sources" link opened */
+  .entries li:target {
+    margin-left: -0.8rem;
+    padding: 0.5rem 0.8rem 0.5rem 2.4rem;
+    border-left: 3px solid var(--gold);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
   }
   .entries .mark {
     position: absolute;
