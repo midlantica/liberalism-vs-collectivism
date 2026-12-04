@@ -44,6 +44,9 @@ export interface TimelineEvent {
   /** When the picture is a portrait of one of the faces in data/axisPeople.ts:
    *  its `p-…` key. Clicking the picture then opens their own words. */
   person?: string
+  /** A founding text the reader can read whole (an id in data/founding.ts):
+   *  "Read the …" beside "Sources" opens it */
+  founding?: string
 }
 
 export const events: TimelineEvent[] = [
@@ -928,6 +931,7 @@ export const events: TimelineEvent[] = [
     freedom: 90,
     magnitude: 3,
     icon: '🗽',
+    founding: 'declaration',
   },
   {
     id: 'washington-resigns',
@@ -970,6 +974,7 @@ export const events: TimelineEvent[] = [
     },
     source:
       'The Constitution, signed at Philadelphia, 17 September 1787; The Federalist No. 51, New York Packet, 8 February 1788.',
+    founding: 'constitution',
   },
 
   // ═════════════════════════════ THE INDUSTRIAL AGE ════════════════════════
@@ -1006,6 +1011,7 @@ export const events: TimelineEvent[] = [
     },
     source:
       'The Bill of Rights, ratified 15 December 1791 (National Archives transcript); Madison to Jefferson, 17 October 1788.',
+    founding: 'bill-of-rights',
   },
   {
     id: 'terror',

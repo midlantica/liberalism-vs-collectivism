@@ -433,6 +433,9 @@
           </li>
         </ol>
 
+        <!-- the old books, starting with our own: the full texts -->
+        <FoundingTexts />
+
         <div class="fight-essay">
           <p>
             The men of 1776 pledged their lives, their fortunes and their sacred

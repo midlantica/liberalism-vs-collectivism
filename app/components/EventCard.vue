@@ -2,6 +2,7 @@
   import type { TimelineEvent } from '~/data/events'
   import { freedomColor } from '~/utils/freedom'
   import { images } from '~/data/images'
+  import { foundingTexts } from '~/data/founding'
   import { marks } from '~/data/marks'
   import { typo } from '~/utils/typo'
 
@@ -36,6 +37,14 @@
         : '',
     }
   })
+
+  // the founding text this card can open whole, if it is one of them
+  const founding = computed(() =>
+    props.event.founding
+      ? foundingTexts.find((t) => t.id === props.event.founding)
+      : undefined
+  )
+  const { openFounding } = useFounding()
 
   // the ratchet or torch, on the cards that carry one
   const mark = computed(() => marks[props.event.id])
@@ -206,14 +215,23 @@
       <p class="blurb">{{ typo(blurb) }}</p>
       <!-- the notes themselves live on the Sources page; a new tab keeps the
            reader's place on this long road -->
-      <a
-        v-if="event.source"
-        class="sources-link"
-        :href="`/sources#card-${event.id}`"
-        target="_blank"
-        rel="noopener"
-        >Sources</a
-      >
+      <p v-if="event.source || founding" class="card-links">
+        <a
+          v-if="founding"
+          class="sources-link read-link"
+          :href="founding.archives"
+          @click.prevent="openFounding(founding.id)"
+          >Read {{ founding.short }}</a
+        >
+        <a
+          v-if="event.source"
+          class="sources-link"
+          :href="`/sources#card-${event.id}`"
+          target="_blank"
+          rel="noopener"
+          >Sources</a
+        >
+      </p>
     </article>
   </div>
 </template>
@@ -601,9 +619,14 @@
     color: var(--era-muted);
   }
 
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.2rem;
+    margin: 0.5rem 0 0;
+  }
   .sources-link {
     display: inline-block;
-    margin-top: 0.5rem;
     font-family: var(--font-ui);
     font-size: 0.74rem;
     font-weight: 600;
@@ -616,6 +639,10 @@
   }
   .sources-link:hover,
   .sources-link:focus-visible {
+    color: var(--era-accent);
+  }
+  /* the founding text itself leads, in the era's own colour */
+  .read-link {
     color: var(--era-accent);
   }
 
