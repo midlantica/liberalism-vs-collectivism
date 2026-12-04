@@ -96,8 +96,12 @@
 
         <div ref="body" class="sheet-body">
           <template v-for="(b, i) in shown.blocks" :key="i">
-            <h4 v-if="'h' in b">{{ b.h }}</h4>
+            <h4 v-if="'h' in b" :class="{ sub: b.h.startsWith('Section') }">
+              {{ b.h }}
+            </h4>
             <p v-else-if="'p' in b" :class="{ lead: b.lead }">{{ b.p }}</p>
+            <h4 v-else-if="'part' in b" class="part">{{ b.part }}</h4>
+            <p v-else-if="'note' in b" class="note">{{ b.note }}</p>
             <div v-else class="signers">
               <p v-if="b.lead" class="signer-lead">
                 <span v-for="n in b.lead" :key="n">{{ n }}</span>
@@ -296,6 +300,28 @@
   }
   .sheet-body h4:first-child {
     margin-top: 0.2em;
+  }
+  /* a section sits under its article or amendment */
+  .sheet-body h4.sub {
+    margin-top: 0.9em;
+    font-size: 1.02rem;
+    color: #3b4f73;
+  }
+  /* the Amendments: a part of their own, after the signers */
+  .sheet-body h4.part {
+    margin-top: 2em;
+    padding-top: 1em;
+    border-top: 1px solid rgba(120, 90, 40, 0.3);
+    font-size: 1.5rem;
+  }
+  .sheet-body p.note {
+    margin-bottom: 0.5em;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    color: #6b5a35;
   }
   .sheet-body p {
     margin: 0 0 0.85em;
