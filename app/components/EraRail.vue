@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { eras } from '~/data/eras'
+  import { foundingTexts } from '~/data/founding'
 
   const props = defineProps<{ activeEra: string }>()
 
@@ -80,6 +81,18 @@
     },
   ]
 
+  /**
+   * Under the Fight for Freedom, the three founding texts: each opens its
+   * sheet at once, from anywhere on the page, with a thumb of its parchment.
+   */
+  const { openFounding } = useFounding()
+  const docs = foundingTexts.map((t) => ({
+    id: t.id,
+    name: t.name,
+    label: t.short.replace(/^the /, ''),
+    icon: `/images/history/doc-${t.id}-icon.webp`,
+  }))
+
   function toTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -111,9 +124,7 @@
       // arrived: the half-selection has done its job
       if (picked.value === id) picked.value = null
       await nextTick()
-      showInStrip(
-        stripEl.value?.querySelector<HTMLElement>('.rail-box.active')
-      )
+      showInStrip(stripEl.value?.querySelector<HTMLElement>('.rail-box.active'))
     }
   )
 
@@ -157,6 +168,17 @@
         @blur="unpoint"
       >
         {{ item.label }}
+      </button>
+      <button
+        v-for="d in docs"
+        :key="d.id"
+        type="button"
+        class="rail-doc"
+        :aria-label="`Read ${d.name}`"
+        @click="openFounding(d.id)"
+      >
+        <img :src="d.icon" width="48" height="60" alt="" />
+        {{ d.label }}
       </button>
     </div>
     <!-- always present, so the list above it never shifts -->
@@ -219,8 +241,49 @@
       background 0.4s ease,
       color 0.3s ease;
   }
-  .rail-box:last-child {
+  .rail-box:last-child,
+  .rail-doc:last-child {
     border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* the founding texts, tucked under the Fight for Freedom: smaller rows,
+     a blue thread down their left, a thumb of each parchment. They keep
+     their own height, room above and below; the rows above share the rest */
+  .rail-doc {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    width: 100%;
+    padding: 0.28rem 0.35rem 0.28rem 0.75rem;
+    border: none;
+    border-top: 1px solid rgba(150, 185, 255, 0.14);
+    background: #0c1220;
+    box-shadow: inset 3px 0 0 rgba(122, 168, 240, 0.5);
+    font-family: 'Khand', var(--font-ui);
+    font-weight: 500;
+    font-size: clamp(0.7rem, 1.3vh, 0.88rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-align: left;
+    color: #c9d6f2;
+    cursor: pointer;
+    transition:
+      background 0.3s ease,
+      color 0.3s ease;
+  }
+  .rail-doc img {
+    flex: none;
+    width: 0.72rem;
+    height: 0.9rem;
+    border-radius: 1px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  }
+  .rail-doc:hover,
+  .rail-doc:focus-visible {
+    background: #1b2a4a;
+    color: var(--cream);
+    outline: none;
   }
 
   /* the introduction and the closing sections are not ages of history: deep
@@ -233,6 +296,11 @@
     letter-spacing: 0.03em;
     text-transform: none;
     color: var(--cream);
+  }
+  /* the closing sections, lighter and a shade smaller than the Intro */
+  .rail-box.chapter:not([data-rail='intro']) {
+    font-weight: 500;
+    font-size: clamp(0.74rem, 1.45vh, 0.98rem);
   }
   /* a heavier white rule where the history starts and where it ends */
   .rail-box.chapter + .rail-box:not(.chapter),
@@ -351,9 +419,20 @@
       font-size: 0.95rem;
       letter-spacing: 0.055em;
     }
-    .rail-box:last-child {
+    .rail-box:last-child,
+    .rail-doc:last-child {
       border-bottom: none;
       border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .rail-doc {
+      flex: none;
+      width: auto;
+      padding: 0 0.85rem;
+      border-top: none;
+      border-left: 1px solid rgba(150, 185, 255, 0.18);
+      box-shadow: inset 0 -3px 0 rgba(122, 168, 240, 0.5);
+      font-size: 0.95rem;
+      white-space: nowrap;
     }
     .rail-box.chapter {
       font-size: 1.02rem;
