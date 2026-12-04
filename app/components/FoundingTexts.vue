@@ -7,6 +7,12 @@
     type FoundingText,
   } from '~/data/founding'
   import { images } from '~/data/images'
+  import {
+    foundingPath,
+    foundingTitle,
+    spotsFor,
+    type FoundingSpot,
+  } from '~/utils/foundingLinks'
 
   /**
    * THE FOUNDING TEXTS — the last section's three plates: a photograph of
@@ -26,6 +32,11 @@
    * The parchment's picture at the top of the sheet opens full screen, the
    * larger copy fetched only then (data/images.ts, `full`). Close with the X,
    * Escape, or a click off the picture.
+   *
+   * Every article, section and amendment has an address of its own
+   * (utils/foundingLinks.ts): while the sheet is open the address bar follows
+   * the place being read, Share sends it, and each heading's link sends that
+   * heading's.
    */
 
   const sheet = ref<HTMLDialogElement | null>(null)
@@ -51,18 +62,43 @@
   const showMarks = computed(() => changes.value.length > 0 && marked.value)
 
   const { $track } = useNuxtApp()
-  function open(t: FoundingText) {
+  /**
+   * Open a text: at its first line, or at a place in it, read today (with
+   * the changes marked or not) or as signed.
+   */
+  function open(
+    t: FoundingText,
+    at: { part?: string; signed?: boolean; marked?: boolean } = {}
+  ) {
+    const spot = at.part
+      ? spotsFor(t).find((s) => s.path === at.part)
+      : undefined
+    // as signed ends before the Amendments: a place after that reads today
+    const end = t.blocks.findIndex((b) => 'part' in b)
+    const signed =
+      !!at.signed && !!t.amended && !(spot && end >= 0 && spot.i >= end)
     shown.value = t
-    view.value = 'today'
-    marked.value = false
+    view.value = signed ? 'signed' : 'today'
+    marked.value = !!at.marked && !!t.amended && !signed
     menuOpen.value = false
-    sheet.value?.showModal()
-    // every text opens at its first line
-    nextTick(() => body.value?.scrollTo(0, 0))
+    current.value = spot
+    pinned = spot
+    if (!sheet.value?.open) sheet.value?.showModal()
+    isOpen.value = true
+    nextTick(() => {
+      if (spot) go(spot.i, false)
+      else body.value?.scrollTo(0, 0)
+    })
     $track?.('act', `read-${t.id}`)
   }
   function close() {
     sheet.value?.close()
+  }
+  /** shut, however it was shut: the address goes back to the page's */
+  function onClosed() {
+    isOpen.value = false
+    current.value = undefined
+    menuOpen.value = false
   }
   /** the dialog itself is only ever the target when the click lands off the sheet */
   function closeFromBackdrop(event: MouseEvent) {
@@ -239,15 +275,106 @@
 
   const anchor = (i: number) => `${shown.value?.id}-${i}`
   /** scroll the sheet to a block, and light it up for a moment */
-  function go(i: number | undefined) {
+  function go(i: number | undefined, smooth = true) {
     menuOpen.value = false
     if (i === undefined || !body.value) return
     const el = body.value.querySelector<HTMLElement>(`#${anchor(i)}`)
     if (!el) return
-    body.value.scrollTo({ top: el.offsetTop - 10, behavior: 'smooth' })
+    // the address names where the reader went, while it is in view
+    pinned = spotAt.value.get(i) ?? pinned
+    if (spotAt.value.has(i)) current.value = spotAt.value.get(i)
+    body.value.scrollTo({
+      top: el.offsetTop - 10,
+      behavior: smooth ? 'smooth' : 'instant',
+    })
     el.classList.remove('arrived')
     void el.offsetWidth
     el.classList.add('arrived')
+  }
+
+  // ── the addresses: every place has one ──
+  const spots = computed(() => (shown.value ? spotsFor(shown.value) : []))
+  const spotAt = computed(() => new Map(spots.value.map((s) => [s.i, s])))
+  /** the place being read: the last heading at or above the top of the text */
+  const current = ref<FoundingSpot | undefined>()
+  /** where a jump went: it stays the place while it is still on screen */
+  let pinned: FoundingSpot | undefined
+  const isOpen = ref(false)
+  const address = (spot?: FoundingSpot) =>
+    shown.value
+      ? foundingPath(shown.value, spot, {
+          signed: asSigned.value,
+          marked: showMarks.value,
+        })
+      : ''
+  let ticking = false
+  function onBodyScroll() {
+    if (ticking) return
+    ticking = true
+    requestAnimationFrame(() => {
+      ticking = false
+      const el = body.value
+      if (!el) return
+      const find = (s: FoundingSpot) =>
+        el.querySelector<HTMLElement>(`#${anchor(s.i)}`)
+      if (pinned) {
+        const p = find(pinned)
+        const top = p ? p.offsetTop - el.scrollTop : -1
+        if (p && top >= -4 && top < el.clientHeight - 40) {
+          current.value = pinned
+          return
+        }
+        pinned = undefined
+      }
+      let at: FoundingSpot | undefined
+      if (el.scrollTop > 24) {
+        const y = el.scrollTop + 24
+        for (const s of spots.value) {
+          const h = find(s)
+          if (!h) continue
+          if (h.offsetTop > y) break
+          at = s
+        }
+      }
+      current.value = at
+    })
+  }
+  /** the page's address follows the open sheet (pages/[...slug].vue) */
+  const { here } = useFounding()
+  watch(
+    () => (isOpen.value ? address(current.value) : null),
+    (a) => (here.value = a)
+  )
+
+  /**
+   * Send a place: a phone opens its share sheet, anything else copies the
+   * link and says so.
+   */
+  const toast = ref('')
+  let toastTimer: ReturnType<typeof setTimeout> | undefined
+  async function share(spot?: FoundingSpot) {
+    const t = shown.value
+    if (!t) return
+    const url = `${window.location.origin}${address(spot)}`
+    const title = foundingTitle(t, spot)
+    $track?.('act', `share-${t.id}`)
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try {
+        await navigator.share({ title, url })
+      } catch {
+        // cancelled
+      }
+      return
+    }
+    try {
+      await navigator.clipboard.writeText(url)
+    } catch {
+      window.prompt('Copy this link:', url)
+      return
+    }
+    toast.value = `Link copied: ${spot?.label ?? t.name}`
+    clearTimeout(toastTimer)
+    toastTimer = setTimeout(() => (toast.value = ''), 2200)
   }
   /** a click anywhere else on the sheet shuts the contents */
   function shutMenu(event: MouseEvent) {
@@ -279,7 +406,7 @@
   const { request } = useFounding()
   watch(request, (r) => {
     const t = r && foundingTexts.find((f) => f.id === r.id)
-    if (t) open(t)
+    if (t) open(t, r)
   })
 </script>
 
@@ -288,7 +415,7 @@
     <p class="founding-head">Start with our own. Read them whole.</p>
     <ul class="plates">
       <li v-for="t in foundingTexts" :key="t.id">
-        <button type="button" class="doc-plate" @click="open(t)">
+        <a :href="`/${t.id}`" class="doc-plate" @click.prevent="open(t)">
           <span class="parchment">
             <img
               :src="pic(t).src"
@@ -300,7 +427,7 @@
           </span>
           <b>{{ t.name }}</b>
           <span class="year">{{ t.year }}</span>
-        </button>
+        </a>
       </li>
     </ul>
     <p class="founding-note">The full texts, in the original spelling.</p>
@@ -311,6 +438,7 @@
       :aria-labelledby="titleId"
       @click="closeFromBackdrop"
       @cancel="onCancel"
+      @close="onClosed"
     >
       <article v-if="shown" class="sheet-card" @click="shutMenu">
         <button
@@ -348,7 +476,23 @@
             <h3 :id="titleId">{{ shown.name }}</h3>
             <p class="sheet-date">{{ date }}</p>
           </div>
+          <button
+            type="button"
+            class="share"
+            :aria-label="`Share a link to ${current?.label ?? shown.name}`"
+            :title="`Share a link to ${current?.label ?? shown.name}`"
+            @click="share(current)"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 10.5V2M4.8 5 8 1.8 11.2 5" />
+              <path d="M5 7.5H3.5v6.5h9V7.5H11" />
+            </svg>
+            <span>Share</span>
+          </button>
         </header>
+        <p class="toast" role="status" aria-live="polite">
+          <span v-if="toast">{{ toast }}</span>
+        </p>
 
         <div v-if="contents || shown.amended" class="sheet-tools">
           <button
@@ -357,9 +501,16 @@
             class="contents-toggle"
             :aria-expanded="menuOpen"
             :aria-controls="menuId"
+            :aria-label="
+              current ? `Contents: now at ${current.label}` : 'Contents'
+            "
             @click="menuOpen = !menuOpen"
           >
-            Contents
+            <!-- where the reader is, once past the top -->
+            <span class="long">{{ current?.label ?? 'Contents' }}</span><span
+              class="short"
+              >{{ current?.short ?? 'Contents' }}</span
+            >
             <svg viewBox="0 0 12 12" aria-hidden="true">
               <path d="M2.5 4.5 6 8l3.5-3.5" />
             </svg>
@@ -408,7 +559,7 @@
           >
             <ul class="contents-top">
               <li v-for="e in contents.top" :key="e.i">
-                <a :href="`#${anchor(e.i)}`" @click.prevent="go(e.i)">
+                <a :href="address(spotAt.get(e.i))" @click.prevent="go(e.i)">
                   <b>{{ e.label }}</b>
                   <span v-if="e.subject">{{ e.subject }}</span>
                 </a>
@@ -416,7 +567,7 @@
                   <a
                     v-for="s in e.sections"
                     :key="s.i"
-                    :href="`#${anchor(s.i)}`"
+                    :href="address(spotAt.get(s.i))"
                     :aria-label="`${e.label}, Section ${s.n}`"
                     @click.prevent="go(s.i)"
                     >{{ s.n }}</a
@@ -428,7 +579,7 @@
               <p class="contents-part">The Amendments</p>
               <ul class="contents-amendments">
                 <li v-for="e in contents.amendments" :key="e.i">
-                  <a :href="`#${anchor(e.i)}`" @click.prevent="go(e.i)">
+                  <a :href="address(spotAt.get(e.i))" @click.prevent="go(e.i)">
                     <b>{{ e.label }}</b>
                     <span>{{ e.subject }}</span>
                   </a>
@@ -438,7 +589,7 @@
           </nav>
         </div>
 
-        <div ref="body" class="sheet-body">
+        <div ref="body" class="sheet-body" @scroll.passive="onBodyScroll">
           <p v-if="shown.amended" class="view-note">
             <template v-if="asSigned">
               The text as signed on September 17, 1787, before any amendment.
@@ -464,7 +615,19 @@
                   cut: repealed.has(i),
                 }"
               >
-                {{ b.h }}
+                {{ b.h
+                }}<a
+                  v-if="spotAt.get(i)"
+                  class="spot-link"
+                  :href="address(spotAt.get(i))"
+                  :aria-label="`Share a link to ${spotAt.get(i)!.label}`"
+                  :title="`Share a link to ${spotAt.get(i)!.label}`"
+                  @click.prevent="share(spotAt.get(i))"
+                  ><svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                      d="M6.6 9.4a2.6 2.6 0 0 0 3.7 0l2.4-2.4a2.6 2.6 0 0 0-3.7-3.7l-.9.9M9.4 6.6a2.6 2.6 0 0 0-3.7 0L3.3 9a2.6 2.6 0 0 0 3.7 3.7l.9-.9"
+                    /></svg
+                ></a>
               </h4>
             </template>
             <template v-else-if="'p' in b">
@@ -479,7 +642,7 @@
                   <a
                     v-else-if="seg.kind === 'link'"
                     class="changed-by"
-                    :href="`#${anchor(amendmentAt.get(seg.by!) ?? 0)}`"
+                    :href="address(spotAt.get(amendmentAt.get(seg.by!) ?? -1))"
                     @click.prevent="go(amendmentAt.get(seg.by!))"
                     >{{ seg.text }}</a
                   >
@@ -488,7 +651,19 @@
               </p>
             </template>
             <h4 v-else-if="'part' in b" :id="anchor(i)" class="part">
-              {{ b.part }}
+              {{ b.part
+              }}<a
+                v-if="spotAt.get(i)"
+                class="spot-link"
+                :href="address(spotAt.get(i))"
+                :aria-label="`Share a link to ${b.part}`"
+                :title="`Share a link to ${b.part}`"
+                @click.prevent="share(spotAt.get(i))"
+                ><svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="M6.6 9.4a2.6 2.6 0 0 0 3.7 0l2.4-2.4a2.6 2.6 0 0 0-3.7-3.7l-.9.9M9.4 6.6a2.6 2.6 0 0 0-3.7 0L3.3 9a2.6 2.6 0 0 0 3.7 3.7l.9-.9"
+                  /></svg
+              ></a>
             </h4>
             <p v-else-if="'note' in b" class="note">{{ b.note }}</p>
             <div v-else :id="anchor(i)" class="signers">
@@ -586,8 +761,10 @@
     border: 1px solid rgba(212, 161, 58, 0.4);
     border-radius: 8px;
     background: rgba(212, 161, 58, 0.07);
+    box-sizing: border-box;
     color: inherit;
     font: inherit;
+    text-decoration: none;
     cursor: pointer;
     transition:
       background 0.2s ease,
@@ -739,6 +916,116 @@
     stroke-width: 1.7;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  /* Share: the place being read, from the top of the sheet */
+  .share {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid rgba(31, 58, 107, 0.35);
+    border-radius: 999px;
+    background: #fbf7ea;
+    color: #1f3a6b;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+  .share svg {
+    width: 0.85rem;
+    height: 0.85rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .share:hover,
+  .share:focus-visible {
+    background: #1f3a6b;
+    color: #f9f3e2;
+    outline: none;
+  }
+  /* "Link copied", for a moment, at the foot of the sheet */
+  .toast {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    z-index: 4;
+    margin: 0;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .toast span {
+    display: block;
+    max-width: min(80vw, 30rem);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: #1f3a6b;
+    box-shadow: 0 8px 22px rgba(20, 15, 5, 0.35);
+    color: #f9f3e2;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    animation: toast-in 0.2s ease-out;
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  /* each heading's own link: shown on a hover, always on a touch screen */
+  .spot-link {
+    display: inline-grid;
+    place-items: center;
+    width: 1.6em;
+    height: 1.6em;
+    margin: -0.3em 0 -0.3em 0.25em;
+    border-radius: 50%;
+    color: rgba(31, 58, 107, 0.6);
+    vertical-align: middle;
+    opacity: 0;
+    transition:
+      opacity 0.2s ease,
+      background 0.2s ease;
+  }
+  .spot-link svg {
+    width: 0.8em;
+    height: 0.8em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sheet-body h4:hover .spot-link,
+  .spot-link:focus-visible {
+    opacity: 1;
+  }
+  .spot-link:hover,
+  .spot-link:focus-visible {
+    background: rgba(31, 58, 107, 0.1);
+    color: #1f3a6b;
+    outline: none;
+  }
+  @media (hover: none) {
+    .spot-link {
+      opacity: 0.55;
+    }
   }
 
   /* ═════════ the parchment, full screen ═════════ */
@@ -914,6 +1201,9 @@
     stroke-linecap: round;
     stroke-linejoin: round;
     transition: transform 0.2s ease;
+  }
+  .contents-toggle .short {
+    display: none;
   }
   .contents-toggle[aria-expanded='true'] svg {
     transform: rotate(180deg);
@@ -1328,11 +1618,38 @@
     .sheet-pic {
       width: 2.6rem;
     }
+    /* Share, as its arrow alone, tucked under the X */
+    .share {
+      position: absolute;
+      top: 3rem;
+      right: 0.7rem;
+      width: 2.2rem;
+      height: 2.2rem;
+      padding: 0;
+      justify-content: center;
+    }
+    .share span {
+      display: none;
+    }
+    .share svg {
+      width: 1rem;
+      height: 1rem;
+    }
     .sheet-tools {
+      gap: 0.55rem 0.5rem;
       padding: 0.55rem 1rem;
     }
-    .views .long {
+    /* room for the place on the Contents button and the readings beside it */
+    .contents-toggle {
+      padding: 0.4rem 0.7rem;
+      letter-spacing: 0.05em;
+    }
+    .views .long,
+    .contents-toggle .long {
       display: none;
+    }
+    .contents-toggle .short {
+      display: inline;
     }
     .views .short {
       display: inline;

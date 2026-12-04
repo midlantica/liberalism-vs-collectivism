@@ -221,7 +221,7 @@
         <a
           v-if="founding"
           class="sources-link read-link"
-          :href="founding.archives"
+          :href="`/${founding.id}`"
           @click.prevent="openFounding(founding.id)"
           >Read {{ founding.short }}</a
         >

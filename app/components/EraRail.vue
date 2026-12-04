@@ -211,17 +211,17 @@
       >
         {{ item.label }}
       </button>
-      <button
+      <a
         v-for="d in docs"
         :key="d.id"
-        type="button"
+        :href="`/${d.id}`"
         class="rail-doc"
         :aria-label="`Read ${d.name}`"
-        @click="openFounding(d.id)"
+        @click.prevent="openFounding(d.id)"
       >
         <img :src="d.icon" width="48" height="60" alt="" />
         {{ d.label }}
-      </button>
+      </a>
     </div>
     <!-- always present, so the list above it never shifts -->
     <button
@@ -346,6 +346,7 @@
      their own height, room above and below; the rows above share the rest */
   .rail-doc {
     flex: none;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 0.42rem;
@@ -361,6 +362,7 @@
     line-height: 1;
     letter-spacing: 0.03em;
     text-align: left;
+    text-decoration: none;
     color: #c9d6f2;
     cursor: pointer;
     transition:

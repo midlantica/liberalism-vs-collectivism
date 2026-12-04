@@ -2,6 +2,12 @@
   import { eras } from '~/data/eras'
   import { events } from '~/data/events'
   import { images } from '~/data/images'
+  import { SECTIONS } from '~/data/sections'
+  import {
+    foundingAt,
+    foundingExcerpt,
+    foundingTitle,
+  } from '~/utils/foundingLinks'
 
   /** for the footer's link to the picture credits on the Sources page */
   const pictureCount = Object.keys(images).length
@@ -18,30 +24,40 @@
    *   /spectrum    → jump straight to the animated Spectrum finale
    *   /leviathan   → jump straight to the Leviathan
    * As the reader scrolls, the URL quietly follows along.
+   *
+   * And every place in the founding texts is one too, opening its sheet over
+   * the top of the page: /constitution, /constitution/article-1/section-8,
+   * /bill-of-rights/amendment-2 (utils/foundingLinks.ts has them all).
    */
   definePageMeta({
     validate: (route) => {
-      const p = route.params.era
-      if (!p) return true
-      return [
-        'ancient',
-        'classical',
-        'medieval',
-        'earlymodern',
-        'enlightenment',
-        'industrial',
-        'modern',
-        'now',
-        'reckoning',
-        'spectrum',
-        'leviathan',
-        'dream',
-        'fight',
-      ].includes(String(p))
+      const s = ([] as string[]).concat(route.params.slug ?? [])
+      if (!s.length) return true
+      if (s.length === 1 && SECTIONS.includes(s[0]!)) return true
+      return !!foundingAt(s)
     },
   })
 
   const route = useRoute()
+  const slug = ([] as string[]).concat(route.params.slug ?? [])
+  /** the era or closing section the address names, if it names one */
+  const sectionAsked =
+    slug.length === 1 && SECTIONS.includes(slug[0]!) ? slug[0]! : ''
+  /** the founding text, and the place in it, the address names */
+  const docAsked = sectionAsked ? undefined : foundingAt(slug)
+
+  /* a link to a place in a founding text previews as that place: its name,
+     and its first words as they read today */
+  if (docAsked) {
+    const title = `${foundingTitle(docAsked.text, docAsked.spot)} · The Long Road to Freedom`
+    const description = foundingExcerpt(docAsked.text, docAsked.spot)
+    useSeoMeta({
+      title,
+      description,
+      ogTitle: title,
+      ogDescription: description,
+    })
+  }
   const observedEra = ref('')
   const trackFocus = ref<'both' | 'world' | 'america'>('both')
 
@@ -108,11 +124,22 @@
     { immediate: true }
   )
 
-  /** Keep the URL in sync with whichever section is on screen. */
-  watch(activeEra, (id) => {
-    if (!id) return
-    const path = id === 'intro' ? '/' : `/${id}`
-    if (window.location.pathname !== path) {
+  /**
+   * Keep the URL in sync with whichever section is on screen, or, while a
+   * founding text is open, with the place in it being read.
+   */
+  const { here: docHere, openFounding } = useFounding()
+  const sectionPath = computed(() =>
+    !activeEra.value
+      ? ''
+      : activeEra.value === 'intro'
+        ? '/'
+        : `/${activeEra.value}`
+  )
+  watch([sectionPath, docHere], () => {
+    const path = docHere.value ?? sectionPath.value
+    if (!path) return
+    if (window.location.pathname + window.location.search !== path) {
       history.replaceState(history.state, '', path)
     }
   })
@@ -124,8 +151,18 @@
   })
 
   onMounted(() => {
+    // Deep link to a founding text: the page waits at the top behind it, so
+    // closing it starts the story from the beginning
+    if (docAsked) {
+      openFounding(docAsked.text.id, {
+        part: docAsked.spot?.path,
+        signed: route.query.as === 'signed',
+        marked: route.query.changes === 'shown',
+      })
+    }
+
     // Deep link straight to an era (or the finale)
-    const target = route.params.era ? String(route.params.era) : ''
+    const target = sectionAsked
     if (target) {
       const el = document.getElementById(
         ['spectrum', 'leviathan', 'reckoning', 'dream', 'fight'].includes(
