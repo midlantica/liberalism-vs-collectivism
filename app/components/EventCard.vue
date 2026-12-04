@@ -32,6 +32,7 @@
       src,
       w: known?.w,
       h: known?.h,
+      whole: known?.whole,
       credit: known
         ? `${known.title} — ${known.artist} (${known.license})`
         : '',
@@ -186,7 +187,8 @@
         :is="voice ? 'button' : 'div'"
         v-if="picture"
         class="card-pic"
-        :class="voice && `voice-${voice.side}`"
+        :class="[voice && `voice-${voice.side}`, { whole: picture.whole }]"
+        :style="picture.whole ? { '--pic': `url(${picture.src})` } : undefined"
         :type="voice ? 'button' : undefined"
         :aria-label="voice ? `${voiceLabel}: ${voice.face.name}` : undefined"
         @click="hear"
@@ -448,6 +450,29 @@
     border: 1px solid color-mix(in srgb, var(--era-accent) 30%, transparent);
     /* a common tone, so pictures from forty centuries sit together */
     filter: sepia(0.08);
+  }
+
+  /* a statue, a stele, a title page: the whole of it, standing in a box
+     filled by a soft copy of itself */
+  .card-pic.whole {
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--era-accent) 30%, transparent);
+    border-radius: 4px;
+  }
+  .card-pic.whole::before {
+    content: '';
+    position: absolute;
+    inset: -1.2rem;
+    background: var(--pic) center / cover;
+    filter: blur(16px) saturate(0.8) brightness(0.9);
+  }
+  .card-pic.whole .card-img {
+    position: relative;
+    height: min(21rem, 56vh);
+    max-height: none;
+    object-fit: contain;
+    border: 0;
+    border-radius: 0;
   }
 
   /* ── the plate: a framed picture on the open side of the road ── */

@@ -15,7 +15,12 @@
     heroImage?: string
     /** not an age of history: the introduction and the closing sections */
     chapter?: boolean
+    /** an age's span, for the phone's menu: "3500–800 BC" */
+    years?: string
   }
+
+  const yearSpan = (s: number, e: number) =>
+    e <= 0 ? `${-s}–${-e} BC` : s < 0 ? `${-s} BC–AD ${e}` : `${s}–${e}`
 
   /**
    * The rail runs in page order: Intro at the top, the eras, then the
@@ -38,6 +43,7 @@
       accent: era.theme.chromeAccent ?? era.theme.accent,
       bg: era.theme.bg,
       heroImage: era.theme.heroImage,
+      years: yearSpan(era.start, era.end),
     })),
     {
       id: 'spectrum',
@@ -89,9 +95,36 @@
   const docs = foundingTexts.map((t) => ({
     id: t.id,
     name: t.name,
+    year: t.year,
     label: t.short.replace(/^the /, ''),
     icon: `/images/history/doc-${t.id}-icon.webp`,
   }))
+
+  /**
+   * On a phone the strip shows only a few names at a time, so the year at
+   * its left is also a button: it opens every section on one screen, the one
+   * being read lit, like a book's contents. Close with the pill or Escape.
+   */
+  const menu = ref<HTMLDialogElement | null>(null)
+  const { $track } = useNuxtApp()
+  const ages = railItems.filter((i) => !i.chapter || i.id === 'intro')
+  const closing = railItems.filter((i) => i.chapter && i.id !== 'intro')
+  function openMenu() {
+    menu.value?.showModal()
+    menu.value?.querySelector('.menu-body')?.scrollTo(0, 0)
+    $track?.('act', 'menu')
+  }
+  function closeMenu() {
+    menu.value?.close()
+  }
+  function pick(item: RailItem) {
+    closeMenu()
+    jumpTo(item)
+  }
+  function pickDoc(id: string) {
+    closeMenu()
+    openFounding(id)
+  }
 
   function toTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -146,6 +179,15 @@
   <nav class="era-rail" aria-label="Era navigation">
     <div class="rail-head">
       <slot />
+      <!-- on a phone: the year opens every section -->
+      <span class="menu-glyph" aria-hidden="true"><i /><i /><i /></span>
+      <button
+        type="button"
+        class="menu-btn"
+        aria-label="All sections"
+        aria-haspopup="dialog"
+        @click="openMenu"
+      />
     </div>
     <div ref="stripEl" class="rail-list">
       <button
@@ -190,6 +232,59 @@
     >
       <span aria-hidden="true">▲</span> Top
     </button>
+
+    <dialog ref="menu" class="rail-menu" aria-label="All sections">
+      <div class="menu-body">
+        <p class="menu-kicker">5,500 years</p>
+        <button
+          v-for="item in ages"
+          :key="item.id"
+          type="button"
+          class="menu-row"
+          :class="{ active: activeEra === item.id }"
+          :aria-current="activeEra === item.id ? 'true' : undefined"
+          @click="pick(item)"
+        >
+          <i
+            class="bar"
+            :class="{ swatch: item.id === 'intro' }"
+            :style="{
+              background: item.id === 'intro' ? undefined : item.accent,
+            }"
+          />
+          <b>{{ item.label }}</b>
+          <span v-if="item.years" class="aside">{{ item.years }}</span>
+        </button>
+
+        <p class="menu-kicker">The closing</p>
+        <button
+          v-for="item in closing"
+          :key="item.id"
+          type="button"
+          class="menu-row"
+          :class="{ active: activeEra === item.id }"
+          :aria-current="activeEra === item.id ? 'true' : undefined"
+          @click="pick(item)"
+        >
+          <i class="bar" :style="{ background: item.accent }" />
+          <b>{{ item.label }}</b>
+        </button>
+
+        <p class="menu-kicker">The founding texts</p>
+        <button
+          v-for="d in docs"
+          :key="d.id"
+          type="button"
+          class="menu-row"
+          @click="pickDoc(d.id)"
+        >
+          <img :src="d.icon" width="48" height="60" alt="" />
+          <b>{{ d.name }}</b>
+          <span class="aside">{{ d.year }}</span>
+        </button>
+      </div>
+      <button type="button" class="menu-close" @click="closeMenu">Close</button>
+    </dialog>
   </nav>
 </template>
 
@@ -392,6 +487,135 @@
     color: #6f6b62;
   }
 
+  /* the phone's menu button and its sign: not on a wide screen */
+  .menu-btn,
+  .menu-glyph {
+    display: none;
+  }
+
+  /* ═════════ the phone's menu: every section on one screen ═════════ */
+  .rail-menu {
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #0e1016;
+    color: var(--cream);
+    overflow: hidden;
+  }
+  .rail-menu::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+  .rail-menu[open] .menu-body {
+    animation: menu-in 0.22s ease-out;
+  }
+  .menu-body {
+    height: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: max(1.2rem, env(safe-area-inset-top)) 1rem
+      calc(5.5rem + env(safe-area-inset-bottom));
+  }
+  .menu-kicker {
+    margin: 1.3rem 0.6rem 0.45rem;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .menu-kicker:first-child {
+    margin-top: 0.3rem;
+  }
+  .menu-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+    padding: 0.55rem 0.6rem;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--cream);
+    font-family: 'Khand', var(--font-ui);
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    text-align: left;
+    cursor: pointer;
+  }
+  .menu-row b {
+    font-weight: 600;
+  }
+  .menu-row.active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .menu-row:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+  }
+  .menu-row .bar {
+    flex: none;
+    width: 0.32rem;
+    height: 1.2rem;
+    border-radius: 2px;
+  }
+  /* the Intro's own red-to-blue */
+  .menu-row .bar.swatch {
+    background: linear-gradient(180deg, #c03a3a, #2b5fd0);
+  }
+  .menu-row img {
+    flex: none;
+    width: 0.9rem;
+    height: 1.12rem;
+    margin: 0 -0.29rem;
+    border-radius: 1px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  }
+  .menu-row .aside {
+    flex: none;
+    margin-left: auto;
+    padding-left: 0.6rem;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: #8e95a5;
+  }
+  .menu-close {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    padding: 0.7rem 1.25rem 0.65rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #1a1408;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  }
+  .menu-close:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 2px;
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
   /* ═════════ phone: a strip along the bottom, scrolling sideways ═════════ */
   @media (max-width: 900px) {
     .era-rail {
@@ -460,6 +684,41 @@
     .to-top.idle {
       opacity: 0;
       pointer-events: none;
+    }
+    /* the year, with three lines beside it, opens the menu */
+    .rail-head {
+      position: relative;
+      flex: none;
+      display: flex;
+      align-items: stretch;
+      background: #050404;
+    }
+    .menu-glyph {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.17rem;
+      padding-right: 0.65rem;
+    }
+    .menu-glyph i {
+      display: block;
+      width: 0.8rem;
+      height: 2px;
+      border-radius: 1px;
+      background: var(--gold);
+    }
+    .menu-btn {
+      display: block;
+      position: absolute;
+      inset: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+    .menu-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: -2px;
     }
   }
 </style>

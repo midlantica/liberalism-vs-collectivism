@@ -19,6 +19,11 @@ export interface SiteImage {
   license: string
   /** the file's page on Wikimedia Commons */
   page: string
+  /**
+   * A statue, a stele or a title page: on a phone's card, shown whole over a
+   * soft copy of itself, never cropped to a slice across its middle.
+   */
+  whole?: boolean
   /** a larger copy, fetched only when the picture is opened full screen */
   full?: { src: string; w: number; h: number }
 }
@@ -546,6 +551,7 @@ export const images: Record<string, SiteImage> = {
     artist: 'Mbzt',
     license: 'CC BY 3.0',
     page: 'https://commons.wikimedia.org/wiki/File:P1050763_Louvre_code_Hammurabi_face_rwk.JPG',
+    whole: true,
   },
   'hero-ancient': {
     src: '/images/history/hero-ancient.webp',
@@ -864,6 +870,7 @@ export const images: Record<string, SiteImage> = {
     artist: 'Photoed by User:Mountain',
     license: 'Public domain',
     page: 'https://commons.wikimedia.org/wiki/File:Kouros_anavissos.jpg',
+    whole: true,
   },
   'p-burke': {
     src: '/images/faces/p-burke.webp',
@@ -1328,6 +1335,7 @@ export const images: Record<string, SiteImage> = {
     artist: 'Thomas Paine; printed by Robert Bell',
     license: 'Public domain',
     page: 'https://commons.wikimedia.org/wiki/File:Commonsense.jpg',
+    whole: true,
   },
   'washington-resigns': {
     src: '/images/history/washington-resigns.webp',
@@ -1402,6 +1410,7 @@ export const images: Record<string, SiteImage> = {
     artist: 'Carole Raddato from FRANKFURT, Germany',
     license: 'CC BY-SA 2.0',
     page: 'https://commons.wikimedia.org/wiki/File:%CE%A3%CF%80%CE%AC%CF%81%CF%84%CE%B1%CE%BA%CE%BF%CF%82_Spartacus,Espartaco_marble_statue_in_Louvre_%22%CE%9C%CE%B1%CE%B9%CE%B4%CE%BF%CE%B9_clan_-Meadow%22_slave_macedon-greek.jpg',
+    whole: true,
   },
   sumer: {
     src: '/images/history/sumer.webp',
@@ -1448,6 +1457,7 @@ export const images: Record<string, SiteImage> = {
     artist: 'Istanbul Archaeology Museums',
     license: 'CC0',
     page: 'https://commons.wikimedia.org/wiki/File:Ur_Nammu_code_Istanbul.jpg',
+    whole: true,
   },
   'ussr-dissolves': {
     src: '/images/history/ussr-dissolves.webp',
