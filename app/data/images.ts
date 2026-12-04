@@ -19,6 +19,8 @@ export interface SiteImage {
   license: string
   /** the file's page on Wikimedia Commons */
   page: string
+  /** a larger copy, fetched only when the picture is opened full screen */
+  full?: { src: string; w: number; h: number }
 }
 
 export const images: Record<string, SiteImage> = {
@@ -383,6 +385,11 @@ export const images: Record<string, SiteImage> = {
     artist: 'First United States Congress; National Archives',
     license: 'Public domain',
     page: 'https://commons.wikimedia.org/wiki/File:Bill_of_Rights_-_DPLA_-_a65f6d0b6210c18d17c596908ebcf270_(page_1).jpg',
+    full: {
+      src: '/images/history/doc-bill-of-rights-full.webp',
+      w: 1280,
+      h: 1361,
+    },
   },
   'doc-constitution': {
     src: '/images/history/doc-constitution.webp',
@@ -392,6 +399,11 @@ export const images: Record<string, SiteImage> = {
     artist: 'Constitutional Convention; engrossed by Jacob Shallus',
     license: 'Public domain',
     page: 'https://commons.wikimedia.org/wiki/File:Constitution_of_the_United_States_-_DPLA_-_9ca804144bd5965e992ae3528bc3c6a3_(page_1).jpg',
+    full: {
+      src: '/images/history/doc-constitution-full.webp',
+      w: 1280,
+      h: 1549,
+    },
   },
   'doc-declaration': {
     src: '/images/history/doc-declaration.webp',
@@ -401,6 +413,11 @@ export const images: Record<string, SiteImage> = {
     artist: 'Second Continental Congress; engraving by William Stone, 1823',
     license: 'Public domain',
     page: 'https://commons.wikimedia.org/wiki/File:United_States_Declaration_of_Independence.jpg',
+    full: {
+      src: '/images/history/doc-declaration-full.webp',
+      w: 1280,
+      h: 1519,
+    },
   },
   egypt: {
     src: '/images/history/egypt.webp',

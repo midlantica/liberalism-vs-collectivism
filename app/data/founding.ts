@@ -43,6 +43,82 @@ export interface FoundingText {
   note: string
   archives: string
   blocks: FoundingBlock[]
+  /**
+   * A text amended since, read two ways: as it stands today (the amendments'
+   * changes set in place, then all of them after the signers) or as first
+   * signed (the blocks before the `part`, untouched).
+   */
+  amended?: {
+    /** the date line as first signed */
+    signed: string
+    changes: FoundingChange[]
+  }
+}
+
+/**
+ * One change an amendment made, at a passage the National Archives marks as
+ * amended in its transcriptions. Today's reading drops the old words and
+ * reads the new; with the changes shown, the old are struck through and the
+ * new are in blue. The new words are always the amendment's own, taken whole
+ * from its text below: the 17th's vacancies clause starts with a small "w" to
+ * run on after the semicolon, and the 12th is set in as it stands since the
+ * 20th superseded its bracketed sentence. Every `old` and `after` is found
+ * exactly once in the text.
+ */
+export interface FoundingChange {
+  /** the amendment that made the change, as its heading numbers it */
+  by: string
+  /** the link's verb: "Changed by" unless said */
+  verb?: string
+  /** the words it cut */
+  old?: string
+  /** the words it added, where it cut nothing: they follow these */
+  after?: string
+  /** the words it put in, in its own words */
+  new?: string
+  /** an amendment it repealed whole, as the 21st did the 18th */
+  repeals?: string
+}
+
+/**
+ * What each article and amendment is about, in a few plain words, for the
+ * sheet's contents. Keyed by the heading as the transcription writes it.
+ */
+export const headingSubjects: Record<string, string> = {
+  'Article. I.': 'Congress',
+  'Article. II.': 'The President',
+  'Article. III.': 'The courts',
+  'Article. IV.': 'The States',
+  'Article. V.': 'Amending it',
+  'Article. VI.': 'The supreme Law',
+  'Article. VII.': 'Ratifying it',
+  'Amendment I': 'Religion, speech, press, assembly, petition',
+  'Amendment II': 'To keep and bear arms',
+  'Amendment III': 'No soldiers quartered in homes',
+  'Amendment IV': 'No unreasonable searches',
+  'Amendment V': 'Due process, and just pay for property taken',
+  'Amendment VI': 'A speedy, public trial by jury',
+  'Amendment VII': 'Juries in civil cases',
+  'Amendment VIII': 'No excessive bail, no cruel punishment',
+  'Amendment IX': 'Rights kept by the people',
+  'Amendment X': 'Powers kept by the States and the people',
+  'Amendment XI': 'Suits against a State',
+  'Amendment XII': 'How the President and Vice President are chosen',
+  'Amendment XIII': 'Slavery abolished',
+  'Amendment XIV': 'Citizenship, due process, equal protection',
+  'Amendment XV': 'No one denied the vote for race',
+  'Amendment XVI': 'The income tax',
+  'Amendment XVII': 'Senators elected by the people',
+  'Amendment XVIII': 'Prohibition',
+  'Amendment XIX': 'The vote for women',
+  'Amendment XX': 'Terms begin in January',
+  'Amendment XXI': 'Prohibition repealed',
+  'Amendment XXII': 'Two terms for a President',
+  'Amendment XXIII': 'Electors for Washington, D.C.',
+  'Amendment XXIV': 'No poll tax',
+  'Amendment XXV': 'Succession and disability',
+  'Amendment XXVI': 'The vote at eighteen',
+  'Amendment XXVII': 'The pay of Congress',
 }
 
 export const foundingTexts: FoundingText[] = [
@@ -265,8 +341,69 @@ export const foundingTexts: FoundingText[] = [
     year: '1787',
     date: 'Signed September 17, 1787, with all 27 amendments',
     image: 'doc-constitution',
-    note: 'Transcribed by the National Archives from the parchment engrossed by Jacob Shallus, with the amendments from its transcriptions of the Bill of Rights and of Amendments 11 to 27. The spelling and punctuation are the original, and the parts since changed by amendment stand as first written; the notes under each amendment say what it changed.',
+    note: "Transcribed by the National Archives from the parchment engrossed by Jacob Shallus, with the amendments from its transcriptions of the Bill of Rights and of Amendments 11 to 27. The spelling and punctuation are the original. Today's reading sets the amendments' changes in place, in their own words, at the passages the National Archives marks as amended; as signed in 1787, it is the parchment's text alone.",
     archives: 'https://www.archives.gov/founding-docs/constitution-transcript',
+    amended: {
+      signed: 'Signed September 17, 1787',
+      changes: [
+        {
+          by: 'XIV',
+          old: 'Representatives and direct Taxes shall be apportioned among the several States which may be included within this Union, according to their respective Numbers, which shall be determined by adding to the whole Number of free Persons, including those bound to Service for a Term of Years, and excluding Indians not taxed, three fifths of all other Persons.',
+          new: 'Representatives shall be apportioned among the several States according to their respective numbers, counting the whole number of persons in each State, excluding Indians not taxed.',
+        },
+        {
+          by: 'XVII',
+          old: 'chosen by the Legislature',
+          new: 'elected by the people',
+        },
+        {
+          by: 'XVII',
+          old: 'and if Vacancies happen by Resignation, or otherwise, during the Recess of the Legislature of any State, the Executive thereof may make temporary Appointments until the next Meeting of the Legislature, which shall then fill such Vacancies.',
+          new: 'when vacancies happen in the representation of any State in the Senate, the executive authority of such State shall issue writs of election to fill such vacancies: Provided, That the legislature of any State may empower the executive thereof to make temporary appointments until the people fill the vacancies by election as the legislature may direct.',
+        },
+        {
+          by: 'XX',
+          old: 'be on the first Monday in December',
+          new: 'begin at noon on the 3d day of January',
+        },
+        {
+          by: 'XVI',
+          verb: 'Added by',
+          after:
+            'unless in Proportion to the Census or enumeration herein before directed to be taken.',
+          new: 'The Congress shall have power to lay and collect taxes on incomes, from whatever source derived, without apportionment among the several States, and without regard to any census or enumeration.',
+        },
+        {
+          by: 'XII',
+          old: 'The Electors shall meet in their respective States, and vote by Ballot for two Persons, of whom one at least shall not be an Inhabitant of the same State with themselves. And they shall make a List of all the Persons voted for, and of the Number of Votes for each; which List they shall sign and certify, and transmit sealed to the Seat of the Government of the United States, directed to the President of the Senate. The President of the Senate shall, in the Presence of the Senate and House of Representatives, open all the Certificates, and the Votes shall then be counted. The Person having the greatest Number of Votes shall be the President, if such Number be a Majority of the whole Number of Electors appointed; and if there be more than one who have such Majority, and have an equal Number of Votes, then the House of Representatives shall immediately chuse by Ballot one of them for President; and if no Person have a Majority, then from the five highest on the List the said House shall in like Manner chuse the President. But in chusing the President, the Votes shall be taken by States, the Representation from each State having one Vote; A quorum for this Purpose shall consist of a Member or Members from two thirds of the States, and a Majority of all the States shall be necessary to a Choice. In every Case, after the Choice of the President, the Person having the greatest Number of Votes of the Electors shall be the Vice President. But if there should remain two or more who have equal Votes, the Senate shall chuse from them by Ballot the Vice President.',
+          new: 'The Electors shall meet in their respective states and vote by ballot for President and Vice-President, one of whom, at least, shall not be an inhabitant of the same state with themselves; they shall name in their ballots the person voted for as President, and in distinct ballots the person voted for as Vice-President, and they shall make distinct lists of all persons voted for as President, and of all persons voted for as Vice-President, and of the number of votes for each, which lists they shall sign and certify, and transmit sealed to the seat of the government of the United States, directed to the President of the Senate; -- the President of the Senate shall, in the presence of the Senate and House of Representatives, open all the certificates and the votes shall then be counted; -- The person having the greatest number of votes for President, shall be the President, if such number be a majority of the whole number of Electors appointed; and if no person have such majority, then from the persons having the highest numbers not exceeding three on the list of those voted for as President, the House of Representatives shall choose immediately, by ballot, the President. But in choosing the President, the votes shall be taken by states, the representation from each state having one vote; a quorum for this purpose shall consist of a member or members from two-thirds of the states, and a majority of all the states shall be necessary to a choice. The person having the greatest number of votes as Vice-President, shall be the Vice-President, if such number be a majority of the whole number of Electors appointed, and if no person have a majority, then from the two highest numbers on the list, the Senate shall choose the Vice-President; a quorum for the purpose shall consist of two-thirds of the whole number of Senators, and a majority of the whole number shall be necessary to a choice. But no person constitutionally ineligible to the office of President shall be eligible to that of Vice-President of the United States.',
+        },
+        {
+          by: 'XXV',
+          verb: 'Added by',
+          after:
+            'until the Disability be removed, or a President shall be elected.',
+          new: 'In case of the removal of the President from office or of his death or resignation, the Vice President shall become President.',
+        },
+        {
+          by: 'XI',
+          verb: 'Added by',
+          after:
+            'and between a State, or the Citizens thereof, and foreign States, Citizens or Subjects.',
+          new: 'The Judicial power of the United States shall not be construed to extend to any suit in law or equity, commenced or prosecuted against one of the United States by Citizens of another State, or by Citizens or Subjects of any Foreign State.',
+        },
+        {
+          by: 'XIII',
+          verb: 'Ended by',
+          old: 'No Person held to Service or Labour in one State, under the Laws thereof, escaping into another, shall, in Consequence of any Law or Regulation therein, be discharged from such Service or Labour, but shall be delivered up on Claim of the Party to whom such Service or Labour may be due.',
+        },
+        {
+          by: 'XX',
+          old: '[And if the House of Representatives shall not choose a President whenever the right of choice shall devolve upon them, before the fourth day of March next following, then the Vice-President shall act as President, as in the case of the death or other constitutional disability of the President. --]*',
+        },
+        { by: 'XXI', verb: 'Repealed by', repeals: 'XVIII' },
+      ],
+    },
     blocks: [
       {
         p: 'We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America.',
