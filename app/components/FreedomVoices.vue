@@ -61,7 +61,7 @@
       // video go here.
       cues: [
         {
-          text: 'Already the early French Socialists were essentially totalitarians. Hitler, no less than Lenin, or Marx even, drew on what was in its consequences a totalitarian conception of government. … They would be bound to use the same compulsory methods, essentially restricting and diminishing individual freedom, always in the service of a very good purpose, of course. … Basically, there is no difference between socialism and fascism.',
+          text: 'Already the early French Socialists were essentially totalitarians. Hitler, no less than Lenin or Marx even, drew on what was in its consequences a totalitarian conception of government. … They would be bound to use the same compulsory methods, essentially restricting and diminishing individual freedom, always in the service of a very good purpose, of course. … Basically, there is no difference between socialism and fascism.',
         },
         {
           text: 'I did never say, as it is alleged, once you start on this track you are bound to go along to the bitter end. It was just a warning that if you tried consistently [to] follow the principles on which it is based, then it would lead to totalitarianism.',

@@ -34,6 +34,121 @@
 
   const keys = new Set(us.keys.map((k) => k.key))
   const noKeys = new Set<string>()
+
+  /* further reading: the case for freedom as it was made, then the argument
+     since. Kay Pho Du draws a curly apostrophe like an accent, so straight
+     ones here */
+  interface Book {
+    who: string
+    title: string
+    year: string
+    why: string
+    /** an essay, set in quotation marks rather than italics */
+    essay?: boolean
+  }
+  const reading: { heading: string; books: Book[] }[] = [
+    {
+      heading: 'In their own words',
+      books: [
+        {
+          who: 'John Locke',
+          title: 'Second Treatise of Government',
+          year: '1689',
+          why: 'Government exists to protect life, liberty and property, and loses its right to rule when it turns on them.',
+        },
+        {
+          who: 'Adam Ferguson',
+          title: 'An Essay on the History of Civil Society',
+          year: '1767',
+          why: 'Society as something that grows out of what people do, not something a lawgiver designs.',
+        },
+        {
+          who: 'Adam Smith',
+          title: 'The Wealth of Nations',
+          year: '1776',
+          why: 'Prosperity from free exchange, not from kings, guilds and hoarded gold.',
+        },
+        {
+          who: 'Alexander Hamilton, James Madison and John Jay',
+          title: 'The Federalist',
+          year: '1787–88',
+          why: 'How to build a government strong enough to govern and too divided to tyrannize.',
+        },
+        {
+          who: 'Edmund Burke',
+          title: 'Reflections on the Revolution in France',
+          year: '1790',
+          why: 'Freedom as an inheritance to be kept and reformed, not torn down for a plan.',
+        },
+        {
+          who: 'Frédéric Bastiat',
+          title: 'The Law',
+          year: '1850',
+          why: 'What happens when the law becomes the means of taking what others have made: "legal plunder."',
+        },
+        {
+          who: 'John Stuart Mill',
+          title: 'On Liberty',
+          year: '1859',
+          why: 'The tyranny of the majority, and the one ground on which power may be used against anyone: to prevent harm to others.',
+        },
+      ],
+    },
+    {
+      heading: 'The argument since',
+      books: [
+        {
+          who: 'F. A. Hayek',
+          title: 'The Road to Serfdom',
+          year: '1944',
+          why: 'Why planning an economy ends in planning people.',
+        },
+        {
+          who: 'F. A. Hayek',
+          title: 'Individualism: True and False',
+          year: '1945',
+          essay: true,
+          why: 'Two traditions: the British, of Locke, Hume, Smith and Burke, and the French, of the Encyclopedists and Rousseau, which he traces to socialism.',
+        },
+        {
+          who: 'J. L. Talmon',
+          title: 'The Origins of Totalitarian Democracy',
+          year: '1952',
+          why: 'From Rousseau to the Jacobins: how a democracy of the "general will" became a dictatorship.',
+        },
+        {
+          who: 'Isaiah Berlin',
+          title: 'Freedom and Its Betrayal',
+          year: 'lectures 1952, published 2002',
+          why: 'Six thinkers, Rousseau among them, who spoke the language of freedom and argued against it.',
+        },
+        {
+          who: 'Milton Friedman',
+          title: 'Capitalism and Freedom',
+          year: '1962',
+          why: 'Economic freedom as the ground that political freedom stands on.',
+        },
+        {
+          who: 'Thomas Sowell',
+          title: 'A Conflict of Visions',
+          year: '1987',
+          why: 'The "constrained" vision of human nature (Smith, Burke, the Federalists) against the "unconstrained" (Godwin, Condorcet), and why the two keep talking past each other.',
+        },
+        {
+          who: 'Gertrude Himmelfarb',
+          title: 'The Roads to Modernity',
+          year: '2004',
+          why: 'The British, French and American Enlightenments, and where they parted.',
+        },
+        {
+          who: 'Deirdre McCloskey',
+          title: 'Bourgeois Equality',
+          year: '2016',
+          why: 'How dignity for ordinary trade and invention, not capital or empire, made the world rich.',
+        },
+      ],
+    },
+  ]
   const leviathan = leviathanSteps.filter((s) => s.stat)
   const quoted = events.filter((e) => e.source).sort((a, b) => a.year - b.year)
 
@@ -61,6 +176,7 @@
         <a href="#reckoning">The Reckoning</a>
         <a href="#timeline">The timeline</a>
         <a href="#us-eras">United States eras</a>
+        <a href="#reading">Further reading</a>
         <a href="#pictures">Pictures</a>
       </nav>
     </header>
@@ -206,6 +322,26 @@
             <span v-for="(n, j) in e.notes" :key="j" class="note">{{
               typo(n)
             }}</span>
+          </li>
+        </ul>
+      </template>
+    </section>
+
+    <!-- ═════════ FURTHER READING ═════════ -->
+    <section id="reading">
+      <h2>Further reading</h2>
+      <p>
+        For anyone who wants the argument whole. The first books made the case
+        for freedom as it happened; the rest trace where it went, and who turned
+        on it.
+      </p>
+      <template v-for="g in reading" :key="g.heading">
+        <h3>{{ g.heading }}</h3>
+        <ul class="entries">
+          <li v-for="b in g.books" :key="b.title">
+            {{ b.who }}, <template v-if="b.essay">"{{ b.title }}"</template
+            ><i v-else>{{ b.title }}</i> ({{ b.year }}).
+            <span class="note">{{ b.why }}</span>
           </li>
         </ul>
       </template>

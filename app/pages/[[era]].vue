@@ -210,12 +210,16 @@
 
     <!-- ═══════════════ THE TIMELINE (top = ancient, bottom = now) ═══════════════ -->
     <main>
-      <EraSection
-        v-for="era in displayEras"
-        :key="era.id"
-        :era="era"
-        :track-focus="trackFocus"
-      />
+      <template v-for="era in displayEras" :key="era.id">
+        <EraSection :era="era" :track-focus="trackFocus" />
+        <!-- the two words in the name, said where the road forks: after the
+             Founders, before the French Revolution -->
+        <TwoWords
+          v-if="era.id === 'enlightenment'"
+          id="two-words"
+          data-era="enlightenment"
+        />
+      </template>
     </main>
 
     <TrackToggle v-model="trackFocus" :visible="inForkedEra" />

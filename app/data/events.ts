@@ -828,12 +828,38 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: "Rousseau's Social Contract",
     blurb:
-      'Man is born free, yet everywhere in chains — stirring stuff. But note the machinery: individuals dissolved into a "general will," and whoever refuses it "will be forced to be free." The Jacobins will take this literally. So will others.',
+      'Man is born free, yet everywhere in chains — stirring stuff. But note the machinery: individuals dissolved into a "general will," and whoever refuses it "will be forced to be free." Even belief is drafted: a civil religion, and death for anyone who professes it and then "behaves as if he does not believe." The Jacobins will take this literally, down to Robespierre\'s Festival of the Supreme Being in 1794. So will others.',
     category: 'idea',
     freedom: 35,
     magnitude: 2,
     icon: '🌿',
     person: 'p-rousseau',
+    quote: {
+      text: "He who dares to undertake the making of a people's institutions ought to feel himself capable, so to speak, of changing human nature, of transforming each individual … into part of a greater whole.",
+      who: 'Rousseau, The Social Contract, 1762',
+    },
+    source:
+      'Rousseau, The Social Contract (1762), trans. G. D. H. Cole (1913): "forced to be free", Book I, ch. 7; the lawgiver "changing human nature", Book II, ch. 7; the civil religion, Book IV, ch. 8. The Festival of the Supreme Being: Paris, 8 June 1794, with Robespierre presiding.',
+  },
+  {
+    id: 'ferguson',
+    year: 1767,
+    yearLabel: '1767',
+    era: 'enlightenment',
+    track: 'world',
+    title: 'Ferguson — Order No One Designed',
+    blurb:
+      "Five years after The Social Contract, an Edinburgh professor sees society the other way round. Laws, customs, markets, even constitutions grow out of what countless people do, each for his own reasons, not from any lawgiver's plan. Edinburgh's Enlightenment (Hume, Smith, Ferguson) takes people as they are and asks what lets them live together freely; Paris's asks how to remake them. A Scot, John Witherspoon, brings Scotland's moral philosophy to Princeton, where he will teach the young James Madison.",
+    category: 'idea',
+    freedom: 65,
+    magnitude: 2,
+    icon: '🧭',
+    quote: {
+      text: 'Nations stumble upon establishments, which are indeed the result of human action, but not the execution of any human design.',
+      who: 'Adam Ferguson, An Essay on the History of Civil Society, 1767',
+    },
+    source:
+      'Adam Ferguson, An Essay on the History of Civil Society (1767), Part III, section 2. The two Enlightenments: F. A. Hayek, "Individualism: True and False" (1945); Gertrude Himmelfarb, The Roads to Modernity (2004). Witherspoon became president of the College of New Jersey (Princeton) in 1768; Madison studied there from 1769 to 1772.',
   },
   {
     id: 'lexington-concord',

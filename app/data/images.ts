@@ -401,6 +401,16 @@ export const images: Record<string, SiteImage> = {
     license: 'Public domain',
     page: 'https://commons.wikimedia.org/wiki/File:Portuguese_Carracks_off_a_Rocky_Coast.jpg',
   },
+  ferguson: {
+    src: '/images/history/ferguson.webp',
+    w: 690,
+    h: 900,
+    title:
+      'Henry Raeburn (1756-1823) - Adam Ferguson (1723–1816) - EU0012 - University of Edinburgh Art Collection',
+    artist: 'Henry Raeburn',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Henry_Raeburn_(1756-1823)_-_Adam_Ferguson_(1723%E2%80%931816)_-_EU0012_-_University_of_Edinburgh_Art_Collection.jpg',
+  },
   'french-revolution': {
     src: '/images/history/french-revolution.webp',
     w: 900,
