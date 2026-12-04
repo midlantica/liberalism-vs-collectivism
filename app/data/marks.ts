@@ -1337,6 +1337,7 @@ export const marks: Record<string, Mark> = {
       {
         label: 'The click',
         text: [
+          'The Kaiser\'s message of November 1881, read out by Bismarck and signed by him: the cure for social ills was to come "not only through the repression of Social Democratic excesses but also through the consistent and positive promotion of workers\' welfare."',
           'Sickness insurance in 1883, accident insurance in 1884, old-age insurance in 1889.',
         ],
       },
@@ -1344,10 +1345,19 @@ export const marks: Record<string, Mark> = {
         label: 'What never came back',
         text: [
           'Germany has kept the system through two world wars and several kinds of government, and much of the world copied it.',
+          'Bismarck saw it coming, in June 1881: "State Socialism will make its way. Whoever takes up this idea again will come to power."',
         ],
       },
     ],
     sources: [
+      {
+        name: 'Busch, Bismarck: Some Secret Pages of His History, vol. 2 (1898)',
+        url: 'https://www.gutenberg.org/ebooks/70943',
+      },
+      {
+        name: 'The Imperial Message of November 17, 1881 (GHDI)',
+        url: 'https://germanhistorydocs.org/en/forging-an-empire-bismarckian-germany-1866-1890/ghdi:document-1808',
+      },
       {
         name: 'State Socialism in Germany',
         url: 'https://en.wikipedia.org/wiki/State_Socialism_(Germany)',

@@ -1014,6 +1014,26 @@ export const events: TimelineEvent[] = [
     founding: 'bill-of-rights',
   },
   {
+    id: 'wollstonecraft',
+    year: 1792,
+    yearLabel: '1792',
+    era: 'industrial',
+    track: 'world',
+    title: 'Wollstonecraft — The Rights of Woman',
+    blurb:
+      "France has declared the Rights of Man, and Talleyrand's plan for its new schools lets girls in only until the age of eight; after that, home. A London writer who answered Burke in 1790 now dedicates her book to Talleyrand and holds the Revolution to its word. If rights come from reason, and women reason, then women have them too. She asks for the same schooling, the same law, and the chance to earn a living: as physicians, in business, even in politics. Her target is Rousseau, who wanted girls raised to please men.",
+    category: 'idea',
+    freedom: 75,
+    magnitude: 2,
+    icon: '✒️',
+    quote: {
+      text: "'Educate women like men,' says Rousseau, 'and the more they resemble our sex the less power will they have over us.' This is the very point I aim at. I do not wish them to have power over men; but over themselves.",
+      who: 'Mary Wollstonecraft, A Vindication of the Rights of Woman, 1792',
+    },
+    source:
+      'Mary Wollstonecraft, A Vindication of the Rights of Woman (1792): the dedication to Talleyrand; the answer to Rousseau, ch. 4; physicians, business and politics, ch. 9. Her answer to Burke: A Vindication of the Rights of Men (1790). Rousseau on the education of girls: Emile (1762), Book V. Talleyrand, Rapport sur l\'instruction publique (September 1791), "Education des femmes", article 1: girls admitted to the primary schools only until the age of eight.',
+  },
+  {
     id: 'terror',
     year: 1793,
     yearLabel: '1793–94',
@@ -1109,6 +1129,47 @@ export const events: TimelineEvent[] = [
     person: 'p-marx',
   },
   {
+    id: 'bastiat',
+    year: 1850,
+    yearLabel: '1850',
+    era: 'industrial',
+    track: 'world',
+    title: 'Bastiat — The Law',
+    blurb:
+      "Two years after the Manifesto, a member of France's Assembly, dying of tuberculosis, writes a short book against the socialists of 1848. Our persons and our property came before the law, and the law exists to guard them. When it takes from some to give to others, it does what a citizen would be jailed for, and Bastiat has a name for that: legal plunder. He dies that Christmas Eve, in Rome, at forty-nine.",
+    category: 'idea',
+    freedom: 85,
+    magnitude: 2,
+    icon: '⚖️',
+    person: 'p-bastiat',
+    quote: {
+      text: 'Socialism, like the old policy from which it emanates, confounds Government and society. And so, every time we object to a thing being done by Government, it concludes that we object to its being done at all... They might as well accuse us of wishing men not to eat, because we object to the cultivation of corn by the State.',
+      who: 'Frédéric Bastiat, The Law, 1850',
+    },
+    source:
+      'Frédéric Bastiat, The Law (La Loi, June 1850), in the 19th-century English translation reprinted by the Ludwig von Mises Institute (2007): the test for legal plunder ("See whether the law takes from some persons that which belongs to them, to give to others what does not belong to them"); Government and society. Bastiat died in Rome on 24 December 1850.',
+  },
+  {
+    id: 'mill',
+    year: 1859,
+    yearLabel: '1859',
+    era: 'industrial',
+    track: 'world',
+    title: 'Mill — On Liberty',
+    blurb:
+      'One very simple principle: the only reason to use force on a grown man or woman, by law or by the weight of opinion, is to stop harm to others. Not their own good, and not the majority\'s taste. Mill fears the "tyranny of the majority" Tocqueville saw in America, and the tyranny of opinion more than the law, and defends the right to be eccentric, to be wrong, to try "experiments of living". He calls the book his and Harriet Taylor\'s joint work, and publishes it the year after her death. "Over himself, over his own body and mind, the individual is sovereign."',
+    category: 'idea',
+    freedom: 80,
+    magnitude: 2,
+    icon: '🕊️',
+    quote: {
+      text: 'The only purpose for which power can be rightfully exercised over any member of a civilised community, against his will, is to prevent harm to others. His own good, either physical or moral, is not a sufficient warrant.',
+      who: 'John Stuart Mill, On Liberty, 1859',
+    },
+    source:
+      'John Stuart Mill, On Liberty (1859): "one very simple principle", the harm to others, and the sovereign individual, ch. 1; "experiments of living" and "so few now dare to be eccentric", ch. 3. Harriet Taylor: Mill, Autobiography (1873), ch. 7, "more directly and literally our joint production than anything else which bears my name."',
+  },
+  {
     id: 'civil-war',
     year: 1861,
     yearLabel: '1861–1865',
@@ -1195,7 +1256,13 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'Bismarck Invents the Welfare State',
     blurb:
-      "The first state pensions and social insurance — built not by a socialist but by an arch-monarchist, explicitly to make workers dependent on the state and steal the socialists' thunder. The welfare state is born as a tool of state power. It never forgets its parentage.",
+      "The first national social insurance, built not by a socialist but by an arch-monarchist, to steal the socialists' thunder while his Anti-Socialist Law shut their meetings and newspapers. The welfare state is born as a tool of state power. It never forgets its parentage.",
+    quote: {
+      text: 'Whoever has a pension assured to him for his old age is much more contented and easier to manage than the man who has no such prospect.',
+      who: 'Bismarck to Moritz Busch, January 21, 1881',
+    },
+    source:
+      'Moritz Busch, Bismarck: Some Secret Pages of His History (1898), vol. 2, the conversations of January 21 and June 26, 1881; the Imperial Message of November 17, 1881, Verhandlungen des Reichstags, 5th period, 1st session, tr. Erwin Fink (German History in Documents and Images).',
     category: 'collectivist',
     freedom: 35,
     magnitude: 2,
