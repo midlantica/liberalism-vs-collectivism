@@ -2,6 +2,7 @@
   import type { Era } from '~/data/eras'
   import { eventsForEra } from '~/data/events'
   import { freedomGradient } from '~/utils/freedom'
+  import { darkArt } from '~/data/darkArt'
 
   const props = defineProps<{
     era: Era
@@ -39,17 +40,23 @@
   )
 
   /**
-   * Before the fork, wherever two neighbouring events lie centuries apart the
-   * road between them is marked as such (see TimeGap). `gapBefore[i]` is the
-   * number of years that pass before event i, or 0.
+   * THE LONG DARK (see LongDark.vue): the road before each event, and after
+   * the last, is as long as the years it covers. `stretches[i]` runs from the
+   * event before (or the era's start) to event i, and the last one on to the
+   * era's end. Each carries the pictures dated inside it (data/darkArt.ts).
    */
-  const GAP_MIN_YEARS = 200
-  const gapBefore = computed(() =>
-    displayEvents.value.map((ev, i, all) => {
-      const years = i === 0 ? 0 : ev.year - all[i - 1]!.year
-      return years >= GAP_MIN_YEARS ? Math.round(years) : 0
+  const stretches = computed(() => {
+    const evs = displayEvents.value
+    const ends = [...evs.map((e) => e.year), props.era.end]
+    return ends.map((to, i) => {
+      const from = i === 0 ? props.era.start : evs[i - 1]!.year
+      return {
+        from,
+        to,
+        art: darkArt.filter((a) => a.year > from && a.year < to),
+      }
     })
-  )
+  })
 
   /** the ordinary person's standing in this age, for the sticky header */
   const standing = computed(() =>
@@ -179,14 +186,20 @@
     <div v-else class="era-body">
       <div class="spine" :style="{ background: spineGradient }" />
       <template v-for="(ev, i) in displayEvents" :key="ev.id">
-        <TimeGap
-          v-if="gapBefore[i]"
-          :years="gapBefore[i]!"
+        <LongDark
+          v-bind="stretches[i]!"
+          :bc="era.start < 0"
           :index="i"
           :man="era.commonMan[0]!.figure"
         />
         <EventCard :event="ev" :side="i % 2 === 0 ? 'right' : 'left'" />
       </template>
+      <LongDark
+        v-bind="stretches[displayEvents.length]!"
+        :bc="era.start < 0"
+        :index="displayEvents.length"
+        :man="era.commonMan[0]!.figure"
+      />
     </div>
   </section>
 </template>

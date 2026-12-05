@@ -45,11 +45,14 @@
     if (event.target === posterModal.value) closePoster()
   }
 
-  /** Up the page to a card (each EventCard carries id card-<event id>). */
+  /** Up the page to a card (each EventCard carries id card-<event id>),
+      opened: the reader was sent there to read the whole of it. */
   function toCard(id: string) {
-    document
-      .getElementById(`card-${id}`)
-      ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    const card = document.getElementById(`card-${id}`)
+    card
+      ?.querySelector<HTMLButtonElement>('.more[aria-expanded="false"]')
+      ?.click()
+    card?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     $track?.('act', `to-${id}`)
   }
 </script>

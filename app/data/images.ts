@@ -5,6 +5,8 @@
 //   hero-<era id>           the picture behind that era's gate
 //   man-<era id>[-<lane>]   the picture on that era's Common Man plate
 //   p-<name>                a square portrait for the tyrants / heroes medleys
+//   dark-<name>             a picture of the age in the long dark (data/darkArt.ts)
+//   ren-<name>              a picture in the Renaissance walk-through (data/galleries.ts)
 // To drop a picture, delete its entry. To swap one, replace the file under
 // /public/images/history and correct the credit here.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -460,6 +462,25 @@ export const images: Record<string, SiteImage> = {
     artist: 'Henry Raeburn',
     license: 'Public domain',
     page: 'https://commons.wikimedia.org/wiki/File:Henry_Raeburn_(1756-1823)_-_Adam_Ferguson_(1723%E2%80%931816)_-_EU0012_-_University_of_Edinburgh_Art_Collection.jpg',
+  },
+  'town-air': {
+    src: '/images/history/town-air.webp',
+    w: 900,
+    h: 637,
+    title:
+      'The Effects of Good Government in the City (Siena, 1338-39), detail',
+    artist: 'Ambrogio Lorenzetti',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Ambrogio_Lorenzetti_-_Effects_of_Good_Government_in_the_city_-_Google_Art_Project.jpg',
+  },
+  burke: {
+    src: '/images/history/burke.webp',
+    w: 738,
+    h: 900,
+    title: 'Edmund Burke, 1774',
+    artist: 'Joshua Reynolds',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Sir_Joshua_Reynolds_-_Edmund_Burke,_1729_-_1797._Statesman,_orator_and_author_-_PG_2362_-_National_Galleries_of_Scotland.jpg',
   },
   wollstonecraft: {
     src: '/images/history/wollstonecraft.webp',
@@ -1495,15 +1516,122 @@ export const images: Record<string, SiteImage> = {
     license: 'CC BY 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:Boris_Yeltsin_22_August_1991-1.jpg',
   },
-  'venice-florence': {
-    src: '/images/history/venice-florence.webp',
+  // the Renaissance card's walk-through (data/galleries.ts): a picture for
+  // the card and a larger copy for the full-screen tour
+  'ren-florence': {
+    src: '/images/history/ren-florence.webp',
+    w: 522,
+    h: 900,
+    title:
+      'Palazzo Vecchio, Florence, begun in 1299 as the palace of the priors',
+    artist: 'Jebulon',
+    license: 'CC0',
+    page: 'https://commons.wikimedia.org/wiki/File:Palazzo_vecchio_Florence.jpg',
+    full: { src: '/images/history/ren-florence-full.webp', w: 927, h: 1600 },
+  },
+
+  'ren-venice': {
+    src: '/images/history/ren-venice.webp',
     w: 900,
     h: 622,
-    title:
-      "(Venice) Doge's Palace and campanile of St. Mark's Basilica facing the sea",
+    title: "The Doge's Palace and St Mark's bell tower, Venice, from the water",
     artist: 'Didier Descouens',
     license: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:(Venice)_Doge%27s_Palace_and_campanile_of_St._Mark%27s_Basilica_facing_the_sea.jpg',
+    full: { src: '/images/history/ren-venice-full.webp', w: 1600, h: 1105 },
+  },
+
+  'ren-medici': {
+    src: '/images/history/ren-medici.webp',
+    w: 668,
+    h: 900,
+    title: "Cosimo de' Medici the Elder, painted c. 1519-20 (Uffizi)",
+    artist: 'Pontormo',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Pontormo_-_Ritratto_di_Cosimo_il_Vecchio_-_Google_Art_Project.jpg',
+    full: { src: '/images/history/ren-medici-full.webp', w: 1187, h: 1600 },
+  },
+  'ren-magi': {
+    src: '/images/history/ren-magi.webp',
+    w: 900,
+    h: 671,
+    title:
+      'The procession of the middle king, Magi Chapel, Palazzo Medici Riccardi, c. 1459 (detail)',
+    artist: 'Benozzo Gozzoli; photo Yair Haklai',
+    license: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Procession_of_the_Middle_King_by_Benozzo_Gozzoli.jpg',
+    full: { src: '/images/history/ren-magi-full.webp', w: 1060, h: 790 },
+  },
+  'ren-dome': {
+    src: '/images/history/ren-dome.webp',
+    w: 601,
+    h: 900,
+    title: "Brunelleschi's dome, Florence Cathedral",
+    artist: 'Thomas Roessler',
+    license: 'CC BY-SA 3.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Brunelleschi%27s_Dome,_Florence_Cathedral.jpg',
+    full: { src: '/images/history/ren-dome-full.webp', w: 1068, h: 1600 },
+  },
+  'ren-venus': {
+    src: '/images/history/ren-venus.webp',
+    w: 900,
+    h: 565,
+    title: 'The Birth of Venus, c. 1485 (Uffizi)',
+    artist: 'Sandro Botticelli',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg',
+    full: { src: '/images/history/ren-venus-full.webp', w: 1600, h: 1005 },
+  },
+  'ren-vitruvian': {
+    src: '/images/history/ren-vitruvian.webp',
+    w: 662,
+    h: 900,
+    title: "Vitruvian Man, c. 1490 (Gallerie dell'Accademia, Venice)",
+    artist: 'Leonardo da Vinci; photo Luc Viatour',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Da_Vinci_Vitruve_Luc_Viatour.jpg',
+    full: { src: '/images/history/ren-vitruvian-full.webp', w: 1030, h: 1400 },
+  },
+  'ren-david': {
+    src: '/images/history/ren-david.webp',
+    w: 600,
+    h: 900,
+    title: "David, 1501-04 (Galleria dell'Accademia, Florence)",
+    artist: 'Michelangelo; photo Jörg Bittner Unna',
+    license: 'CC BY 3.0',
+    page: 'https://commons.wikimedia.org/wiki/File:%27David%27_by_Michelangelo_Fir_JBU002.jpg',
+    full: { src: '/images/history/ren-david-full.webp', w: 1067, h: 1600 },
+  },
+  'ren-aldus': {
+    src: '/images/history/ren-aldus.webp',
+    w: 900,
+    h: 684,
+    title:
+      'Aristotle in Greek, printed by Aldus Manutius in Venice, 1495-98 (Bavarian State Library)',
+    artist: 'Aldus Manutius',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Aristoteles_opera_aldus_1495.jpg',
+    full: { src: '/images/history/ren-aldus-full.webp', w: 1600, h: 1217 },
+  },
+  'ren-cosimo': {
+    src: '/images/history/ren-cosimo.webp',
+    w: 694,
+    h: 900,
+    title: "Cosimo I de' Medici, Duke of Florence, in armour, c. 1545",
+    artist: 'Agnolo Bronzino',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Agnolo_Bronzino_-_Cosimo_I_de%27_Medici_in_armour_-_Google_Art_Project.jpg',
+    full: { src: '/images/history/ren-cosimo-full.webp', w: 1233, h: 1600 },
+  },
+  'ren-erasmus': {
+    src: '/images/history/ren-erasmus.webp',
+    w: 632,
+    h: 900,
+    title: 'Erasmus of Rotterdam, 1523 (National Gallery, London)',
+    artist: 'Hans Holbein the Younger',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Holbein,_Hans_(II)_-_Erasmus_-_National_Gallery.jpg',
+    full: { src: '/images/history/ren-erasmus-full.webp', w: 1123, h: 1600 },
   },
   'wealth-of-nations': {
     src: '/images/history/wealth-of-nations.webp',
@@ -1570,5 +1698,121 @@ export const images: Record<string, SiteImage> = {
       'Wyld, William (1806 - 1889) (English) Born in London. Died in Paris. Details on Google Art',
     license: 'Public domain',
     page: 'https://commons.wikimedia.org/wiki/File:Wyld,_William_-_Manchester_from_Kersal_Moor,_with_rustic_figures_and_goats_-_Google_Art_Project.jpg',
+  },
+  // ── THE LONG DARK: pictures of each age, hung at their own dates in the
+  // empty stretches of the road (data/darkArt.ts) ──
+  'dark-warka': {
+    src: '/images/history/dark-warka.webp',
+    w: 383,
+    h: 900,
+    title: 'The Warka Vase (Uruk, c. 3200–3000 BC), Iraq Museum',
+    artist: 'Osama Shukir Muhammed Amin FRCP(Glasg)',
+    license: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Warka_vase_(background_retouched).jpg',
+  },
+  'dark-asmar': {
+    src: '/images/history/dark-asmar.webp',
+    w: 568,
+    h: 900,
+    title: 'Standing male worshipper, Tell Asmar (c. 2900–2600 BC)',
+    artist: 'The Metropolitan Museum of Art',
+    license: 'CC0',
+    page: 'https://commons.wikimedia.org/wiki/File:Standing_male_worshiper_MET_DT850.jpg',
+  },
+  'dark-ur': {
+    src: '/images/history/dark-ur.webp',
+    w: 900,
+    h: 567,
+    title:
+      'The Standard of Ur, the Peace panel (c. 2600–2400 BC), British Museum',
+    artist: 'Juan Carlos Fonseca Mata',
+    license: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Standard_of_Ur_-_Peace_Panel_-_Sumer.jpg',
+  },
+  'dark-naramsin': {
+    src: '/images/history/dark-naramsin.webp',
+    w: 600,
+    h: 900,
+    title: 'The Victory Stele of Naram-Sin (c. 2250 BC), Louvre',
+    artist: 'Rama',
+    license: 'CC BY-SA 3.0 FR',
+    page: 'https://commons.wikimedia.org/wiki/File:Victory_stele_of_Naram_Sin_9064.jpg',
+  },
+  'dark-meketre': {
+    src: '/images/history/dark-meketre.webp',
+    w: 900,
+    h: 774,
+    title:
+      'Model of a granary with scribes, from the tomb of Meketre (c. 1981–1975 BC)',
+    artist: 'The Metropolitan Museum of Art',
+    license: 'CC0',
+    page: 'https://commons.wikimedia.org/wiki/File:Model_of_a_Granary_with_Scribes_MET_DP351557.jpg',
+  },
+  'dark-akrotiri': {
+    src: '/images/history/dark-akrotiri.webp',
+    w: 505,
+    h: 900,
+    title: 'Fresco of a fisherman, Akrotiri, Thera (17th century BC)',
+    artist: 'Unknown painter of Akrotiri',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Fresco_of_a_fisherman,_Akrotiri,_Greece.jpg',
+  },
+  'dark-menna': {
+    src: '/images/history/dark-menna.webp',
+    w: 900,
+    h: 376,
+    title: 'Harvest scenes, tomb of Menna, Thebes (c. 1400–1352 BC), facsimile',
+    artist: 'Charles K. Wilkinson (The Metropolitan Museum of Art)',
+    license: 'CC0',
+    page: 'https://commons.wikimedia.org/wiki/File:Harvest_Scenes,_Tomb_of_Menna_MET_DT207673.jpg',
+  },
+  'dark-ahiram': {
+    src: '/images/history/dark-ahiram.webp',
+    w: 900,
+    h: 621,
+    title: 'The sarcophagus of Ahiram, king of Byblos',
+    artist: 'Matson Photo Service',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:Ahiram_sarcophag_from_Biblos_XIII-XBC.jpg',
+  },
+  'dark-oldwoman': {
+    src: '/images/history/dark-oldwoman.webp',
+    w: 720,
+    h: 900,
+    title:
+      'Marble statue of an old woman (Roman copy of a Greek original of the 2nd century BC)',
+    artist: 'The Metropolitan Museum of Art',
+    license: 'CC0',
+    page: 'https://commons.wikimedia.org/wiki/File:Marble_statue_of_an_old_woman_MET_DT295.jpg',
+  },
+  'dark-trajan': {
+    src: '/images/history/dark-trajan.webp',
+    w: 900,
+    h: 542,
+    title:
+      "Dacian envoys ask Trajan for mercy, detail of Trajan's Column (AD 113)",
+    artist: 'Unknown',
+    license: 'Public domain',
+    page: "https://commons.wikimedia.org/wiki/File:Dacian_ambassadors_ask_Traianus_for_mercy_(Detail_from_Trajan's_Column_in_Rome).jpg",
+  },
+  'dark-edict': {
+    src: '/images/history/dark-edict.webp',
+    w: 900,
+    h: 779,
+    title:
+      "A fragment of Diocletian's Edict on Maximum Prices (AD 301), Berlin; background removed here",
+    artist: 'Matthias Kabel',
+    license: 'CC BY-SA 3.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Edict_on_Maximum_Prices_Diocletian_piece_in_Berlin.jpg',
+  },
+  'dark-lindisfarne': {
+    src: '/images/history/dark-lindisfarne.webp',
+    w: 640,
+    h: 900,
+    title:
+      'The Lindisfarne Gospels, cross-carpet page (f. 26v), c. 715–720, British Library',
+    artist: 'Eadfrith of Lindisfarne (attributed)',
+    license: 'Public domain',
+    page: 'https://commons.wikimedia.org/wiki/File:F26v.jpg',
   },
 }

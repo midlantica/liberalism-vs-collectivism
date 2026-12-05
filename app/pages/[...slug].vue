@@ -241,6 +241,8 @@
 
     <!-- the one quote card: the intro's faces and the timeline's portraits open it -->
     <VoiceCard />
+    <!-- the one walk-through: a card with a gallery (data/galleries.ts) opens it -->
+    <GalleryTour />
 
     <!-- ═══════════════ INTRODUCTION — 5,500 years in one band ═══════════════ -->
     <IntroBand id="intro" data-era="intro" :moments="eventCount" />

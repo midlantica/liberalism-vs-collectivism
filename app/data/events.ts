@@ -31,6 +31,9 @@ export interface TimelineEvent {
   track: 'world' | 'america'
   title: string
   blurb: string
+  /** The card in one sentence, made from its own text. Where set, the card
+   *  shows this and opens to the rest (quote, blurb, sources) with a tap. */
+  line?: string
   category: EventCategory
   freedom: number
   magnitude: 1 | 2 | 3
@@ -60,6 +63,7 @@ export const events: TimelineEvent[] = [
     title: 'The First Cities — Sumer',
     blurb:
       'Uruk, Ur, Lagash: humanity invents the city, writing, the wheel — and the king. Priest-rulers claim the gods gave them the land and everyone on it. Slavery is not controversial. It is the economy.',
+    line: 'Humanity invents the city, writing, the wheel, and the king. Slavery is not controversial. It is the economy.',
     category: 'civilization',
     freedom: 5,
     magnitude: 3,
@@ -74,6 +78,7 @@ export const events: TimelineEvent[] = [
     title: 'Egypt Unified Under the Pharaohs',
     blurb:
       "The pharaoh is not merely a king — he is a living god. No one beneath him is free, so the land, the grain and the labour are all the state's. Three thousand years of divine Monarchy begin. It works magnificently. For the pharaoh.",
+    line: "The pharaoh is a living god, and the land, the grain and the labour are all the state's. It works magnificently. For the pharaoh.",
     category: 'tyranny',
     freedom: 3,
     magnitude: 3,
@@ -88,6 +93,7 @@ export const events: TimelineEvent[] = [
     title: 'Ama-gi: The First Word for Freedom',
     blurb:
       'In the Sumerian city of Lagash, King Enmetena cancels his people\'s grain debts and proclaims their freedom, returning "the child to his mother and the mother to her child." The word he uses is ama-gi, literally "return to the mother": the oldest known written word for freedom. Some decades later King Urukagina frees the citizens of Lagash held for debt, swears to the city\'s god that the orphan and the widow will not be handed over to the powerful, and records that he has "established their freedom." It is a king\'s gift, and within a decade a rival king sacks Lagash. But the word has been written down.',
+    line: 'A Sumerian king cancels his people\'s debts and writes ama-gi, "return to the mother": the oldest known word for freedom.',
     category: 'liberty',
     freedom: 12,
     magnitude: 3,
@@ -108,6 +114,7 @@ export const events: TimelineEvent[] = [
     title: 'The Code of Hammurabi',
     blurb:
       "Not the first written law (Ur-Nammu's is three centuries older), but the fullest to survive: 282 laws carved on a basalt stele and set up for all to see. But note the fine print: penalties differ by class, and the king sits above the code, not under it. Rule by law is not yet rule of law.",
+    line: '282 laws carved in stone for all to see, but the king sits above the code. Rule by law is not yet rule of law.',
     category: 'idea',
     freedom: 10,
     magnitude: 3,
@@ -122,6 +129,7 @@ export const events: TimelineEvent[] = [
     title: 'The Bronze Age Collapse',
     blurb:
       'Within a generation, nearly every great power of the eastern Mediterranean burns. Palaces fall, writing is forgotten in Greece. A reminder that civilization is not a possession but a practice.',
+    line: 'Within a generation nearly every great power of the eastern Mediterranean burns. Civilization is not a possession but a practice.',
     category: 'war',
     freedom: 4,
     magnitude: 2,
@@ -138,6 +146,7 @@ export const events: TimelineEvent[] = [
     title: 'A King Under the Law',
     blurb:
       'In Babylon the king handed down the law. Israel\'s law binds the king. Deuteronomy forbids him to pile up horses, wives, silver or gold, and orders him to copy out the law in his own hand and read it all his life, "that his heart be not lifted up above his brethren." Beside it stands the prophet Samuel\'s warning of what a king will take.',
+    line: "In Babylon the king handed down the law. Israel's law binds the king.",
     category: 'idea',
     freedom: 16,
     magnitude: 2,
@@ -158,6 +167,7 @@ export const events: TimelineEvent[] = [
     title: 'Solon Frees the Debt Slaves',
     blurb:
       "Athens is close to civil war. Poor farmers who borrowed against their own bodies are being enslaved, some sold abroad. Solon, made archon to settle it, cancels the debts, frees the debt slaves and bans any loan secured on a person. He sets the laws up in public, lets any citizen go to court for someone wronged, and has the archons swear to obey the laws. A free man's body is no longer collateral.",
+    line: "Solon cancels the debts and frees the debt slaves. A free man's body is no longer collateral.",
     category: 'liberty',
     freedom: 28,
     magnitude: 2,
@@ -178,6 +188,7 @@ export const events: TimelineEvent[] = [
     title: 'The Twelve Tables',
     blurb:
       "Rome's plebeians have had enough of consuls whose power, a tribune says, is almost harsher than the kings' was. After a decade of agitation they force the law into writing: twelve tables, engraved in bronze and set up in public, one written law for patrician and plebeian alike. Two clauses lay down the rule of law itself. No law may be aimed at a single person, and no citizen's life may be decided except by the full assembly of the people.",
+    line: "Rome's plebeians force the law into writing: one law for patrician and plebeian alike.",
     category: 'liberty',
     freedom: 34,
     magnitude: 3,
@@ -195,6 +206,7 @@ export const events: TimelineEvent[] = [
     title: 'The Greek City-States Emerge',
     blurb:
       'The first recorded Olympiad. Greece is not an empire but hundreds of fiercely independent poleis — a political laboratory the ancient world has never seen before. Experiments will follow.',
+    line: 'Greece is not an empire but hundreds of fiercely independent city-states: a political laboratory.',
     category: 'civilization',
     freedom: 15,
     magnitude: 2,
@@ -209,6 +221,7 @@ export const events: TimelineEvent[] = [
     title: 'The Birth of Philosophy',
     blurb:
       'Thales predicts an eclipse using reason, not omens. Greeks begin explaining the world without recourse to gods or kings. Once you question nature, questioning rulers is only a matter of time.',
+    line: 'Thales predicts an eclipse by reason, not omens. Once you question nature, questioning rulers is only a matter of time.',
     category: 'idea',
     freedom: 20,
     magnitude: 3,
@@ -223,6 +236,7 @@ export const events: TimelineEvent[] = [
     title: 'Rome Expels Its King — The Republic',
     blurb:
       'The Romans throw out Tarquin the Proud and swear never again to be ruled by one man. Consuls, Senate, term limits, veto — the machinery of divided power is invented here.',
+    line: 'Rome throws out its king and swears never again to be ruled by one man. Divided power is invented here.',
     category: 'liberty',
     freedom: 38,
     magnitude: 3,
@@ -237,6 +251,7 @@ export const events: TimelineEvent[] = [
     title: 'Athenian Democracy',
     blurb:
       'Cleisthenes gives Athens rule by the demos — citizens vote directly on law and war. Radical, dazzling, and narrow: no women, no slaves, no foreigners. Roughly one resident in eight gets a voice.',
+    line: 'Citizens vote directly on law and war. Radical, dazzling, and narrow: roughly one resident in eight gets a voice.',
     category: 'liberty',
     freedom: 42,
     magnitude: 3,
@@ -251,6 +266,7 @@ export const events: TimelineEvent[] = [
     title: 'The Trial of Socrates',
     blurb:
       'Athens, the great Democracy, votes to execute its greatest mind for asking questions. A lesson filed away for later: majorities can be tyrants too. Liberty needs more than voting.',
+    line: 'Athens votes to execute its greatest mind for asking questions. Majorities can be tyrants too.',
     category: 'idea',
     freedom: 30,
     magnitude: 2,
@@ -265,6 +281,7 @@ export const events: TimelineEvent[] = [
     title: "Aristotle's Politics",
     blurb:
       'The first systematic comparison of constitutions. Aristotle classifies governments by who rules and for whose benefit — and warns that every pure form decays. The syllabus for every founder since.',
+    line: 'The first systematic comparison of constitutions, with a warning that every pure form decays.',
     category: 'idea',
     freedom: 30,
     magnitude: 2,
@@ -279,6 +296,7 @@ export const events: TimelineEvent[] = [
     title: 'Alexander the Great',
     blurb:
       'A Macedonian in his twenties conquers everything from Greece to India, spreading Hellenic culture at spear-point. He is declared a god, which settles the constitutional question.',
+    line: 'Alexander conquers from Greece to India and is declared a god, which settles the constitutional question.',
     category: 'tyranny',
     freedom: 12,
     magnitude: 2,
@@ -293,6 +311,7 @@ export const events: TimelineEvent[] = [
     title: 'Caesar Crosses the Rubicon',
     blurb:
       'After 460 years, the Republic dies of its own success — too big, too rich, too corrupt, its norms hollowed out one exception at a time. Republics, it turns out, are rarely conquered. They are surrendered.',
+    line: 'Too big, too rich, too corrupt, the Republic dies. Republics are rarely conquered. They are surrendered.',
     category: 'tyranny',
     freedom: 15,
     magnitude: 3,
@@ -307,6 +326,7 @@ export const events: TimelineEvent[] = [
     title: 'Augustus — The Empire',
     blurb:
       'Augustus keeps the Senate, the elections, the republican titles — and quietly takes all the power. The forms of liberty outlive the substance by centuries. Remember this move; it recurs.',
+    line: 'Augustus keeps the Senate and the elections, and quietly takes all the power. Remember this move; it recurs.',
     category: 'tyranny',
     freedom: 10,
     magnitude: 3,
@@ -321,6 +341,7 @@ export const events: TimelineEvent[] = [
     title: 'Christianity: Every Soul Equal Before God',
     blurb:
       "A crucified carpenter's movement teaches that slave and emperor stand equal before God, and that Caesar's claim on you has limits. The idea of the individual — sacred, rights-bearing — is planted here.",
+    line: "Slave and emperor stand equal before God, and Caesar's claim on you has limits.",
     category: 'idea',
     freedom: 25,
     magnitude: 3,
@@ -335,6 +356,7 @@ export const events: TimelineEvent[] = [
     title: 'An Emperor Does Penance',
     blurb:
       "Rioters in Thessalonica kill one of the emperor's commanders, and Theodosius has the city's people cut down in reprisal. It is said seven thousand died. Ambrose, bishop of Milan, refuses him communion until he repents. The ruler of the Roman world does public penance and, by one account, decrees that death sentences must wait thirty days, so that reason can judge what anger ordered. The church has become a check on power. It is also becoming a power: ten years earlier, this same emperor made its faith compulsory.",
+    line: 'A bishop makes the emperor do penance for a massacre. The church has become a check on power, and a power.',
     category: 'liberty',
     freedom: 22,
     magnitude: 2,
@@ -355,6 +377,7 @@ export const events: TimelineEvent[] = [
     title: 'The Fall of Rome',
     blurb:
       'The last western emperor is quietly retired by a Germanic general. Roads decay, cities shrink, literacy retreats to the monasteries. Europe fragments — which, oddly, will one day prove useful.',
+    line: 'The last western emperor is quietly retired. Roads decay, cities shrink, literacy retreats to the monasteries.',
     category: 'war',
     freedom: 8,
     magnitude: 3,
@@ -377,6 +400,7 @@ export const events: TimelineEvent[] = [
     title: "Justinian's Code",
     blurb:
       'The Eastern Empire codifies a thousand years of Roman law. Buried inside: concepts of contracts, property, and legal personhood that Europe will rediscover centuries later and build upon.',
+    line: 'The Eastern Empire codifies a thousand years of Roman law.',
     category: 'idea',
     freedom: 15,
     magnitude: 1,
@@ -391,6 +415,7 @@ export const events: TimelineEvent[] = [
     title: 'Charlemagne Crowned Emperor',
     blurb:
       'On Christmas Day the Pope crowns a Frankish king "Emperor of the Romans." Church and crown fuse into the medieval order: power flows down from God, through kings, onto everyone else.',
+    line: 'Church and crown fuse: power flows down from God, through kings, onto everyone else.',
     category: 'tyranny',
     freedom: 8,
     magnitude: 2,
@@ -405,6 +430,7 @@ export const events: TimelineEvent[] = [
     title: 'The Althing of Iceland',
     blurb:
       "Norse settlers with no king establish an annual assembly of free men to make law — arguably the world's oldest surviving parliament. A flicker of self-rule at the frozen edge of the world.",
+    line: 'Settlers with no king make their own law: a flicker of self-rule at the frozen edge of the world.',
     category: 'liberty',
     freedom: 35,
     magnitude: 1,
@@ -419,6 +445,7 @@ export const events: TimelineEvent[] = [
     title: 'The Norman Conquest',
     blurb:
       "William takes England and audits it down to the last pig (the Domesday Book — history's most thorough tax survey). Yet Norman kings must govern through law and custom. England's long argument with its kings begins.",
+    line: "William takes England, and England's long argument with its kings begins.",
     category: 'tyranny',
     freedom: 12,
     magnitude: 2,
@@ -433,12 +460,34 @@ export const events: TimelineEvent[] = [
     title: 'The Cortes of León',
     blurb:
       'A young king, Alfonso IX, needs support and summons townsmen to sit with his bishops and nobles. His decrees promise a hearing at law, the safety of home and property, and a say before war. Magna Carta is still twenty-seven years away. The parliament has a Spanish ancestor.',
+    line: 'Townsmen sit with bishops and nobles, twenty-seven years before Magna Carta.',
     category: 'liberty',
     freedom: 30,
     magnitude: 2,
     icon: '🦁',
     source:
       'UNESCO, Memory of the World, calls the Decreta of León of 1188 the oldest documentary record of the European parliamentary system.',
+  },
+  {
+    id: 'town-air',
+    year: 1189,
+    yearLabel: 'c. 1188',
+    era: 'medieval',
+    track: 'world',
+    title: 'Town Air Makes Free',
+    blurb:
+      "A serf runs from his lord's manor to a chartered town. If he lives there quietly for a year and a day and is taken into its guild, English law, written down about 1188, says he is free. The Germans put it in three words: Stadtluft macht frei, town air makes free. In English he became a burgess; in French, a bourgeois: the same word, town-dweller. The bourgeois was the serf who got away. In 1848 the Communist Manifesto will make him the enemy.",
+    line: 'A serf who lasts a year and a day in a chartered town goes free. The bourgeois was the serf who got away.',
+    category: 'liberty',
+    freedom: 30,
+    magnitude: 2,
+    icon: '🏘️',
+    quote: {
+      text: 'If a Villein-born peaceably remain during a year and a day in any privileged Town so that he be received in their community or Guild as a Citizen, he shall from such circumstance be freed from Villenage.',
+      who: 'Glanvill, Treatise on the Laws and Customs of England, c. 1188',
+    },
+    source:
+      'Glanvill, Tractatus de legibus et consuetudinibus regni Angliae (c. 1187-89), Book V, ch. 5, trans. John Beames (1812). Bourgeois and burgess are one word, from the Old French burgeis, town-dweller. The Communist Manifesto (1848), Section I: "From the serfs of the Middle Ages sprang the chartered burghers of the earliest towns. From these burgesses the first elements of the bourgeoisie were developed."',
   },
   {
     id: 'magna-carta',
@@ -449,6 +498,7 @@ export const events: TimelineEvent[] = [
     title: 'Magna Carta',
     blurb:
       'At Runnymede, armed barons force King John to concede that even the king is under the law. Most clauses concern feudal privileges — but the principle escapes its cage and never goes back in.',
+    line: 'Even the king is under the law: the principle escapes its cage and never goes back in.',
     category: 'liberty',
     freedom: 30,
     magnitude: 3,
@@ -463,24 +513,11 @@ export const events: TimelineEvent[] = [
     title: "De Montfort's Parliament",
     blurb:
       "For the first time in England, commoners — knights and burgesses — are summoned to consent to the king's business. The Commons is born. Kings will spend the next four centuries regretting it.",
+    line: "Commoners are summoned to consent to the king's business. The Commons is born.",
     category: 'liberty',
     freedom: 32,
     magnitude: 2,
     icon: '🏰',
-  },
-  {
-    id: 'venice-florence',
-    year: 1300,
-    yearLabel: 'c. 1300',
-    era: 'medieval',
-    track: 'world',
-    title: 'The Merchant Republics — Venice & Florence',
-    blurb:
-      'City-states run by merchants, not monarchs, grow richer than kingdoms. Elected doges, councils, banking, double-entry bookkeeping. Where trade rules, liberty tends to follow the money.',
-    category: 'liberty',
-    freedom: 38,
-    magnitude: 2,
-    icon: '🛶',
   },
   {
     id: 'black-death',
@@ -491,6 +528,7 @@ export const events: TimelineEvent[] = [
     title: 'The Black Death',
     blurb:
       'A third to half of Europe dies. Labour becomes scarce and therefore valuable; serfs walk off manors and demand wages. Feudalism never recovers. A grim accident does what no reformer could.',
+    line: 'A third to half of Europe dies. Serfs walk off the manors, demand wages, and feudalism never recovers.',
     category: 'war',
     freedom: 18,
     magnitude: 2,
@@ -498,6 +536,23 @@ export const events: TimelineEvent[] = [
   },
 
   // ══════════════════════ RENAISSANCE & EARLY MODERN ═══════════════════════
+  {
+    id: 'renaissance',
+    year: 1400,
+    yearLabel: 'c. 1400–1530',
+    era: 'earlymodern',
+    track: 'world',
+    title: 'The Renaissance: Florence and Venice',
+    blurb:
+      "Florence and Venice are republics of merchants. Florence bars its old nobility from office, and a banker with no title, Cosimo de' Medici, becomes its first citizen. Greek scholars arrive from Constantinople, and lost Latin books are dug out of monastery libraries. The money that trade makes goes to talent: a goldsmith raises the largest masonry dome ever built, and a notary's illegitimate son becomes Leonardo. Free enterprise, learning and art feed one another. When Florence's liberty ends, the flowering moves north.",
+    line: 'Where merchants rule instead of lords, and talent counts for more than birth, the money goes to genius and the ancient world is reborn.',
+    source:
+      "Florence's Ordinances of Justice (1293); the Medici Bank, founded 1397; Coluccio Salutati's invitation to Manuel Chrysoloras (1396); the Council of Florence (1438-39) and Gozzoli's Magi Chapel (c. 1459); the Arte della Lana's patronage of the cathedral (from 1331) and Brunelleschi's dome (1420-36); Michelangelo's contract for David (16 August 1501) and its unveiling (8 September 1504); Bessarion's gift to Venice (1468); the Aldine Aristotle (1495-98) and Plato (1513); Erasmus at the Aldine Press (1507-08) and at Cambridge (1511-15); Alessandro de' Medici, hereditary duke (1532). Venice's Republic: 697-1797.",
+    category: 'liberty',
+    freedom: 40,
+    magnitude: 3,
+    icon: '🎨',
+  },
   {
     id: 'gutenberg',
     year: 1440,
@@ -507,6 +562,7 @@ export const events: TimelineEvent[] = [
     title: "Gutenberg's Printing Press",
     blurb:
       'Information escapes the control of church and crown. Within fifty years there are more books than in the previous thousand. Every revolution of thought that follows rides on this machine.',
+    line: 'Information escapes the control of church and crown. Every revolution of thought that follows rides on this machine.',
     category: 'idea',
     freedom: 40,
     magnitude: 3,
@@ -521,6 +577,7 @@ export const events: TimelineEvent[] = [
     title: 'Pico and the Dignity of Man',
     blurb:
       'A young Italian scholar writes a speech to open a debate on nine hundred theses. Its claim: every other creature has a fixed nature, but man is left free to make of himself what he chooses. The Renaissance in a sentence. The pope condemns the theses, the debate never happens, and the speech is printed only after its author is dead.',
+    line: 'Every other creature has a fixed nature, but man is free to make of himself what he chooses. The Renaissance in a sentence.',
     category: 'idea',
     freedom: 40,
     magnitude: 2,
@@ -535,6 +592,7 @@ export const events: TimelineEvent[] = [
     title: 'The Age of Exploration',
     blurb:
       'Columbus crosses the Atlantic; da Gama rounds Africa. The world becomes one system — of trade, of empire, of conquest, and of the transatlantic slave trade that will stain the coming centuries: younger than the Arab trades across the Sahara and the Indian Ocean, and fed at the coast by African kingdoms selling their captives.',
+    line: 'Columbus crosses the Atlantic, da Gama rounds Africa, and the world becomes one system: of trade, empire, conquest and slavery.',
     category: 'civilization',
     freedom: 20,
     magnitude: 2,
@@ -549,6 +607,7 @@ export const events: TimelineEvent[] = [
     title: "Machiavelli's The Prince",
     blurb:
       'Politics analysed as it is, not as it ought to be. Power has its own logic, and rulers will follow it. Reading him is the first step toward designing systems that assume rulers cannot be trusted.',
+    line: 'Politics as it is, not as it ought to be: the first step toward systems that assume rulers cannot be trusted.',
     category: 'idea',
     freedom: 25,
     magnitude: 1,
@@ -563,6 +622,7 @@ export const events: TimelineEvent[] = [
     title: "Luther's 95 Theses — The Reformation",
     blurb:
       'A monk with a hammer declares that conscience answers to God, not to the institution. Christendom splits; wars follow. But the precedent — the individual conscience defying authority — is priceless.',
+    line: 'A monk declares that conscience answers to God, not to the institution. The precedent is priceless.',
     category: 'idea',
     freedom: 35,
     magnitude: 3,
@@ -577,6 +637,7 @@ export const events: TimelineEvent[] = [
     title: 'The School of Salamanca',
     blurb:
       'Spanish theologians ask hard questions of their own empire. Francisco de Vitoria argues that the peoples of the Americas were true owners of their property and their own affairs. Later Juan de Mariana attacks the king for debasing the coinage, and is arrested for it. Even a crown has limits.',
+    line: 'Spanish theologians ask hard questions of their own empire and their own king. Even a crown has limits.',
     category: 'idea',
     freedom: 36,
     magnitude: 2,
@@ -591,6 +652,7 @@ export const events: TimelineEvent[] = [
     title: 'The Dutch Republic',
     blurb:
       'The Dutch fire their king (the Act of Abjuration reads like a first draft of 1776), form a merchant Republic, invent the stock exchange, and promptly become the richest people on earth. Noted.',
+    line: 'The Dutch fire their king, form a merchant Republic, invent the stock exchange, and become the richest people on earth.',
     category: 'liberty',
     freedom: 50,
     magnitude: 2,
@@ -605,6 +667,7 @@ export const events: TimelineEvent[] = [
     title: "A Man's House Is His Castle",
     blurb:
       "A quarrel over a dead man's goods, locked in a London house, brings the King's Bench to a question older than the case: when may the sheriff break down your door? Edward Coke reports the answer. The king's officers may still come in on the king's business, but only after knocking, saying why they have come, and being refused. The front door becomes a line the Crown must answer for.",
+    line: "Before the king's officers may break down your door, they must knock, say why, and be refused.",
     category: 'liberty',
     freedom: 52,
     magnitude: 2,
@@ -624,6 +687,7 @@ export const events: TimelineEvent[] = [
     title: 'The Scientific Revolution',
     blurb:
       'Galileo points a telescope at Jupiter and authority loses its monopoly on truth. Nature can be questioned, tested, understood. So, it will shortly occur to people, can governments.',
+    line: 'Galileo points a telescope at Jupiter, and authority loses its monopoly on truth.',
     category: 'idea',
     freedom: 40,
     magnitude: 2,
@@ -638,6 +702,7 @@ export const events: TimelineEvent[] = [
     title: 'Slavery Comes to the English Colonies',
     blurb:
       'Some twenty Africans are sold in Virginia, brought by an English privateer that had taken them from a Portuguese slave ship. The English colonies join a very old crime; their descendants will be among the first to end it.',
+    line: 'Some twenty Africans are sold in Virginia: the English colonies join a very old crime.',
     category: 'tyranny',
     freedom: 15,
     magnitude: 2,
@@ -654,6 +719,7 @@ export const events: TimelineEvent[] = [
     title: 'The Mayflower Compact',
     blurb:
       'The Mayflower reaches Cape Cod, far north of the Virginia lands its patent covers, and some aboard say that once ashore no one will have the power to command them. So before anyone lands, forty-one men sign a promise to one another to make "just and equal laws" and to obey them. They still call themselves King James\'s loyal subjects. But the government they found that day is one they made themselves, by consent, before they had built a single house.',
+    line: 'Before anyone lands, forty-one men promise one another "just and equal laws": a government made by consent.',
     category: 'liberty',
     freedom: 50,
     magnitude: 2,
@@ -674,6 +740,7 @@ export const events: TimelineEvent[] = [
     title: 'The English Civil War',
     blurb:
       'Parliament goes to war with its king and wins. Charles I loses his head; Cromwell becomes a tyrant anyway. Hard lessons, thoroughly learned.',
+    line: 'Parliament goes to war with its king and wins. Cromwell becomes a tyrant anyway.',
     category: 'war',
     freedom: 35,
     magnitude: 3,
@@ -688,6 +755,7 @@ export const events: TimelineEvent[] = [
     title: 'Louis XIV, the Sun King',
     blurb:
       '"L\'État, c\'est moi." He probably never said it, but he ruled as if he had. King at four, he governed alone from 1661 until his death in 1715: fifty-four years in which the state and the man were one, and the man was not you. France centralizes everything — a habit it has never fully broken.',
+    line: 'For fifty-four years the state and the man were one, and the man was not you.',
     category: 'tyranny',
     freedom: 5,
     magnitude: 3,
@@ -704,6 +772,7 @@ export const events: TimelineEvent[] = [
     title: 'The Putney Debates',
     blurb:
       "In a church by the Thames, the army that beat the king sits down to argue how England should be governed. Soldiers and Levellers press for consent, equal law, freedom of conscience and a far wider vote. Cromwell's son-in-law, Henry Ireton, answers that only men of property have a fixed interest in the kingdom. The question of this whole timeline, argued out loud and written down: who rules?",
+    line: 'The army that beat the king argues out the question of this whole timeline: who rules?',
     category: 'liberty',
     freedom: 46,
     magnitude: 3,
@@ -724,6 +793,7 @@ export const events: TimelineEvent[] = [
     title: "Hobbes' Leviathan",
     blurb:
       'Government justified not by God but by contract: men trade obedience for order. Hobbes wanted an absolute sovereign — but he had let the genie out. If consent creates the state, consent can limit it.',
+    line: 'Government justified by contract, not by God. If consent creates the state, consent can limit it.',
     category: 'idea',
     freedom: 30,
     magnitude: 2,
@@ -738,6 +808,7 @@ export const events: TimelineEvent[] = [
     title: 'Amsterdam, the Refuge',
     blurb:
       'Across much of Europe the ruler chooses the faith. Dutch presses print what others will not. Grotius argues that the seas are free to all. Spinoza argues that a free state lets people think what they like and say what they think. Locke, in exile there, writes on toleration.',
+    line: 'Across much of Europe the ruler chooses the faith. Dutch presses print what others will not.',
     category: 'liberty',
     freedom: 52,
     magnitude: 2,
@@ -752,6 +823,7 @@ export const events: TimelineEvent[] = [
     title: 'The First Protest Against Slavery in English America',
     blurb:
       'Four Quakers in Germantown, Pennsylvania, put the question to their meeting and answer it with the Golden Rule: do to all men as you would be done by, whatever their "generation, descent or Colour." The meeting passes it up; the Yearly Meeting declines to judge. Philadelphia\'s Quakers will not forbid their members to own slaves until 1776. Eleven years later, nine of the twelve men who found Britain\'s campaign against the slave trade are Quakers. The campaign that ended slavery began as a question of Christian conscience.',
+    line: 'Four Quakers apply the Golden Rule to slavery. The campaign that ended it began as a question of Christian conscience.',
     category: 'liberty',
     freedom: 55,
     magnitude: 2,
@@ -772,6 +844,7 @@ export const events: TimelineEvent[] = [
     title: 'The Glorious Revolution',
     blurb:
       "England fires another king — almost without a fight on English soil — and hires a replacement on conditions: a Dutchman, William of Orange, who arrived with an army. The message to every future monarch: you serve at Parliament's pleasure.",
+    line: "England fires another king and hires a replacement on conditions. Monarchs now serve at Parliament's pleasure.",
     category: 'liberty',
     freedom: 52,
     magnitude: 3,
@@ -786,6 +859,7 @@ export const events: TimelineEvent[] = [
     title: 'The English Bill of Rights & Locke',
     blurb:
       'Free elections, free speech in Parliament, no standing army without consent. That same year Locke publishes his Two Treatises: life, liberty, and property are natural rights, and a government that violates them may be dissolved. The blueprint is now in print.',
+    line: 'Free elections and free speech in Parliament, and Locke in print: life, liberty and property are natural rights.',
     category: 'liberty',
     freedom: 58,
     magnitude: 3,
@@ -801,6 +875,7 @@ export const events: TimelineEvent[] = [
     title: 'Montesquieu — The Spirit of the Laws',
     blurb:
       'Power must check power: legislative, executive, and judicial functions separated so no one holds them all. The most-cited author in the political writing of the American founding era.',
+    line: 'Power must check power: the making, enforcing and judging of laws split, so no one holds them all.',
     category: 'idea',
     freedom: 55,
     magnitude: 2,
@@ -816,6 +891,7 @@ export const events: TimelineEvent[] = [
     title: 'The Comanche Empire',
     blurb:
       'Long before the U.S. Army reached the southern Plains, they belonged to an empire. Mounted on Spanish horses, the Comanche drove the Apache off the grasslands and for a century ruled from Texas to Kansas, raiding deep into Mexico, almost to Mexico City, for horses and captives, whom they kept, sold or adopted. Smallpox and cholera broke their power in the late 1840s; the U.S. Army ended it in 1875. Conquest on these plains did not begin with the settlers.',
+    line: 'Mounted on Spanish horses, the Comanche rule the southern Plains for a century. Conquest here did not begin with the settlers.',
     category: 'war',
     freedom: 25,
     magnitude: 2,
@@ -832,6 +908,7 @@ export const events: TimelineEvent[] = [
     title: "Rousseau's Social Contract",
     blurb:
       'Man is born free, yet everywhere in chains — stirring stuff. But note the machinery: individuals dissolved into a "general will," and whoever refuses it "will be forced to be free." Even belief is drafted: a civil religion, and death for anyone who professes it and then "behaves as if he does not believe." The Jacobins will take this literally, down to Robespierre\'s Festival of the Supreme Being in 1794. So will others.',
+    line: 'Individuals dissolved into a "general will", and whoever refuses it "will be forced to be free."',
     category: 'idea',
     freedom: 35,
     magnitude: 2,
@@ -853,6 +930,7 @@ export const events: TimelineEvent[] = [
     title: 'Ferguson — Order No One Designed',
     blurb:
       "Five years after The Social Contract, an Edinburgh professor sees society the other way round. Laws, customs, markets, even constitutions grow out of what countless people do, each for his own reasons, not from any lawgiver's plan. Edinburgh's Enlightenment (Hume, Smith, Ferguson) takes people as they are and asks what lets them live together freely; Paris's asks how to remake them. A Scot, John Witherspoon, brings Scotland's moral philosophy to Princeton, where he will teach the young James Madison.",
+    line: "Laws, customs and markets grow out of what countless people do, not from any lawgiver's plan.",
     category: 'idea',
     freedom: 65,
     magnitude: 2,
@@ -873,6 +951,7 @@ export const events: TimelineEvent[] = [
     title: 'Lexington and Concord',
     blurb:
       "By night, some 700 British regulars march out of Boston under orders to seize and destroy the colony's guns and powder at Concord. Paul Revere, William Dawes and Samuel Prescott ride ahead to raise the alarm. At dawn 77 militiamen stand on Lexington Green; a shot rings out, no one knows from whom, and eight of them die. At Concord's North Bridge the farmers fire back, and all the long road back to Boston the countryside turns out against the king's army.",
+    line: "British regulars march to seize the colony's guns and powder. At Concord the farmers fire back.",
     category: 'liberty',
     freedom: 72,
     magnitude: 3,
@@ -893,6 +972,7 @@ export const events: TimelineEvent[] = [
     title: 'Thomas Paine — Common Sense',
     blurb:
       'Barely a year off the boat from England, a twice-sacked excise man publishes, anonymously, the most dangerous pamphlet of the age. In words a farmer can read aloud in a tavern, it says that kings are a fraud, that an island has no business ruling a continent, and that the time to break away is now. Paine claimed 120,000 copies sold in three months. Historians quarrel with the figure; six months later, Congress declares independence.',
+    line: 'In words a farmer can read aloud in a tavern: kings are a fraud, and the time to break away is now.',
     category: 'idea',
     freedom: 80,
     magnitude: 3,
@@ -913,6 +993,7 @@ export const events: TimelineEvent[] = [
     title: 'Adam Smith — The Wealth of Nations',
     blurb:
       "Prosperity comes not from kings hoarding gold but from free people trading freely. Published the same year as the Declaration — liberty's political and economic arguments arrive together.",
+    line: 'Prosperity comes not from kings hoarding gold but from free people trading freely.',
     category: 'idea',
     freedom: 65,
     magnitude: 3,
@@ -927,6 +1008,7 @@ export const events: TimelineEvent[] = [
     title: 'The Declaration of Independence',
     blurb:
       'For the first time in history, a nation is founded on a proposition: all men are created equal, endowed with unalienable rights, and government exists only by consent — to secure those rights, nothing more. Thousands of years of "who rules?" answered with: you do.',
+    line: 'A nation founded on a proposition: all men are created equal. Thousands of years of "who rules?" answered with: you do.',
     category: 'liberty',
     freedom: 90,
     magnitude: 3,
@@ -942,6 +1024,7 @@ export const events: TimelineEvent[] = [
     title: 'Washington Goes Home',
     blurb:
       "The war is won, the army is devoted to him, and some of its officers have talked of turning on Congress. Instead Washington rides to Annapolis, hands his commission back to the people's elected Congress, and goes home to farm. Caesar crossed the Rubicon; Cromwell sent his Parliament packing; Napoleon will crown himself. Washington goes home. Thirteen years later, after two terms as President, he does it again.",
+    line: 'The army is devoted to him, and Washington hands his power back to Congress and goes home to farm.',
     category: 'liberty',
     freedom: 88,
     magnitude: 3,
@@ -963,6 +1046,7 @@ export const events: TimelineEvent[] = [
     title: 'The Constitution',
     blurb:
       'Not a grant of rights to the people but a grant of limited, enumerated powers to a government, split between three branches and between the nation and the states, so that no one holds them all. "We the People" ordain it: power runs up from the governed, not down from a throne. The high-water mark of applied classical Liberalism. The unfinished business, slavery, is written in evasions, and everyone knows it.',
+    line: 'Not a grant of rights to the people but a grant of limited powers to a government, split so no one holds them all.',
     category: 'liberty',
     freedom: 92,
     magnitude: 3,
@@ -987,10 +1071,33 @@ export const events: TimelineEvent[] = [
     title: 'The French Revolution',
     blurb:
       'France breaks with king and church in the name of Liberté. But where America limited power, France transferred it — from the crown to "the Nation," entire and indivisible. Watch what happens to power that answers to an abstraction.',
+    line: 'Where America limited power, France transferred it: from the crown to "the Nation."',
     category: 'war',
     freedom: 45,
     magnitude: 3,
     icon: '🇫🇷',
+  },
+  {
+    id: 'burke',
+    year: 1790.83,
+    yearLabel: '1790',
+    era: 'industrial',
+    track: 'world',
+    title: 'Burke — Reflections on the Revolution in France',
+    blurb:
+      'In 1775 Burke had stood up in the Commons for the Americans and their "fierce spirit of liberty". In 1790 he turns on the French Revolution and says where it will end; nine years later General Bonaparte takes power. His own party, the Whigs, accuse him of betraying everything he stood for. His answer: the Americans stood where England stood against King James in 1688, keeping liberties they already had, while France was tearing everything down to build again from a theory. Burke is called the father of conservatism, and it comes in two kinds. An American conservative conserves a liberal founding. The throne-and-altar kind, Bismarck\'s, does not.',
+    line: 'The Americans kept liberties they already had; France tore everything down to build again from a theory.',
+    category: 'idea',
+    freedom: 70,
+    magnitude: 2,
+    icon: '🌳',
+    person: 'p-burke',
+    quote: {
+      text: 'Some popular general, who understands the art of conciliating the soldiery, and who possesses the true spirit of command, shall draw the eyes of all men upon himself... the person who really commands the army is your master,—the master (that is little) of your king, the master of your Assembly, the master of your whole republic.',
+      who: 'Edmund Burke, Reflections on the Revolution in France, 1790',
+    },
+    source:
+      'Edmund Burke, Speech on Conciliation with America (22 March 1775); Reflections on the Revolution in France (November 1790); An Appeal from the New to the Old Whigs (1791), on the Americans and 1688. Bonaparte\'s coup of 18 Brumaire: 9 November 1799. F. A. Hayek, "Why I Am Not a Conservative", in The Constitution of Liberty (1960).',
   },
   {
     id: 'bill-of-rights',
@@ -1001,6 +1108,7 @@ export const events: TimelineEvent[] = [
     title: 'The Bill of Rights',
     blurb:
       'The Constitution said what the new government may do. Several states ratified it only on the promise of a list of what it may never do, so Madison, who had called such lists "parchment barriers", wrote one. Ten amendments become law: free speech, a free press and free worship; the right to keep and bear arms; no search without a warrant; trial by jury; and every right not listed still the people\'s. Coke\'s castle, with the lock written down.',
+    line: "Ten amendments list what the new government may never do. Coke's castle, with the lock written down.",
     category: 'liberty',
     freedom: 95,
     magnitude: 3,
@@ -1022,6 +1130,7 @@ export const events: TimelineEvent[] = [
     title: 'Wollstonecraft — The Rights of Woman',
     blurb:
       "France has declared the Rights of Man, and Talleyrand's plan for its new schools lets girls in only until the age of eight; after that, home. A London writer who answered Burke in 1790 now dedicates her book to Talleyrand and holds the Revolution to its word. If rights come from reason, and women reason, then women have them too. She asks for the same schooling, the same law, and the chance to earn a living: as physicians, in business, even in politics. Her target is Rousseau, who wanted girls raised to please men.",
+    line: 'If rights come from reason, and women reason, then women have them too.',
     category: 'idea',
     freedom: 75,
     magnitude: 2,
@@ -1042,6 +1151,7 @@ export const events: TimelineEvent[] = [
     title: 'The Reign of Terror',
     blurb:
       'The Republic of Virtue guillotines some 17,000 citizens for insufficient enthusiasm. The first modern ideological purge: the state remaking man for his own good, at any cost. A template, not an aberration.',
+    line: 'The Republic of Virtue guillotines some 17,000 citizens: the state remaking man for his own good, at any cost.',
     category: 'collectivist',
     freedom: 8,
     magnitude: 3,
@@ -1056,6 +1166,7 @@ export const events: TimelineEvent[] = [
     title: 'The Great Enrichment',
     blurb:
       'For five thousand years the way to great wealth was to take it. Then, starting in Holland and Britain, it became possible to get rich by making what other people wanted to buy. Real income per head in the free countries has risen some thirtyfold since 1800, and the share of humanity in extreme poverty has fallen from about three in four to about one in ten. The makers keep a sliver: innovators capture about two cents of every dollar of value they create. The rest goes to everyone else.',
+    line: 'For five thousand years the way to great wealth was to take it. Then you could get rich by making what other people wanted.',
     category: 'idea',
     freedom: 70,
     magnitude: 3,
@@ -1076,6 +1187,7 @@ export const events: TimelineEvent[] = [
     title: 'Napoleon Crowns Himself Emperor',
     blurb:
       'Fifteen years from Bastille to Emperor. The revolution that began by abolishing Monarchy ends by inventing a more efficient one. France will run through fourteen constitutions; America is still on its first.',
+    line: 'The revolution that abolished Monarchy ends by inventing a more efficient one.',
     category: 'tyranny',
     freedom: 15,
     magnitude: 3,
@@ -1090,6 +1202,7 @@ export const events: TimelineEvent[] = [
     title: 'Britain Abolishes the Slave Trade, Then Slavery',
     blurb:
       "The world's strongest navy turns from protecting the slave trade to hunting it, at ruinous cost and no profit. An institution as old as civilization is dismantled by liberal ideas. Brazil, the last in the Americas, follows in 1888; China in 1910; Saudi Arabia in 1962; Mauritania in 1981.",
+    line: "The world's strongest navy turns from protecting the slave trade to hunting it, at ruinous cost and no profit.",
     category: 'liberty',
     freedom: 60,
     magnitude: 3,
@@ -1107,6 +1220,7 @@ export const events: TimelineEvent[] = [
     title: 'Tocqueville — Democracy in America',
     blurb:
       'A French aristocrat tours the young Republic and marvels at its self-governing citizens. He also leaves a warning: Democracies can breed a "soft despotism" — an immense tutelary power that keeps men in perpetual childhood. His warning has had two centuries to come true.',
+    line: 'Tocqueville marvels at America\'s self-governing citizens, and warns of a "soft despotism" that keeps men in perpetual childhood.',
     category: 'idea',
     freedom: 80,
     magnitude: 2,
@@ -1121,12 +1235,19 @@ export const events: TimelineEvent[] = [
     track: 'world',
     title: 'The Communist Manifesto',
     blurb:
-      'Marx and Engels reframe all history as class war and prescribe the cure: abolish private property, centralize everything in the state, and paradise follows. The single most consequential pamphlet of the modern age. The red thread starts here.',
+      'Marx and Engels reframe all history as class war and prescribe the cure: abolish private property, centralize everything in the state, and paradise follows. The enemy is the bourgeois, who, they admit, sprang from "the serfs of the Middle Ages": the serf who got away. The single most consequential pamphlet of the modern age. The red thread starts here.',
+    line: 'Abolish private property, centralize everything in the state, and paradise follows. The red thread starts here.',
     category: 'collectivist',
     freedom: 20,
     magnitude: 3,
     icon: '📕',
     person: 'p-marx',
+    quote: {
+      text: 'The abolition of bourgeois individuality, bourgeois independence, and bourgeois freedom is undoubtedly aimed at.',
+      who: 'The Communist Manifesto, 1848',
+    },
+    source:
+      'Marx and Engels, Manifesto of the Communist Party (1848), trans. Samuel Moore (1888): the serfs and the burghers, Section I; "bourgeois freedom", Section II.',
   },
   {
     id: 'bastiat',
@@ -1137,6 +1258,7 @@ export const events: TimelineEvent[] = [
     title: 'Bastiat — The Law',
     blurb:
       "Two years after the Manifesto, a member of France's Assembly, dying of tuberculosis, writes a short book against the socialists of 1848. Our persons and our property came before the law, and the law exists to guard them. When it takes from some to give to others, it does what a citizen would be jailed for, and Bastiat has a name for that: legal plunder. He dies that Christmas Eve, in Rome, at forty-nine.",
+    line: 'When the law takes from some to give to others, it does what a citizen would be jailed for: legal plunder.',
     category: 'idea',
     freedom: 85,
     magnitude: 2,
@@ -1158,6 +1280,7 @@ export const events: TimelineEvent[] = [
     title: 'Mill — On Liberty',
     blurb:
       'One very simple principle: the only reason to use force on a grown man or woman, by law or by the weight of opinion, is to stop harm to others. Not their own good, and not the majority\'s taste. Mill fears the "tyranny of the majority" Tocqueville saw in America, and the tyranny of opinion more than the law, and defends the right to be eccentric, to be wrong, to try "experiments of living". He calls the book his and Harriet Taylor\'s joint work, and publishes it the year after her death. "Over himself, over his own body and mind, the individual is sovereign."',
+    line: 'The only reason to use force on a grown man or woman is to stop harm to others.',
     category: 'idea',
     freedom: 80,
     magnitude: 2,
@@ -1178,6 +1301,7 @@ export const events: TimelineEvent[] = [
     title: 'The Civil War & the 13th Amendment',
     blurb:
       "Some 750,000 dead to resolve the Founding's great contradiction. The 13th Amendment abolishes slavery; the 14th and 15th promise citizenship and the vote. The promissory note of 1776 is finally — partially — honoured.",
+    line: "Some 750,000 dead to resolve the Founding's great contradiction: slavery is abolished.",
     category: 'liberty',
     freedom: 75,
     magnitude: 3,
@@ -1194,6 +1318,7 @@ export const events: TimelineEvent[] = [
     title: 'The Gettysburg Address',
     blurb:
       'Four months after the battle, the main speaker at the new soldiers\' cemetery talks for two hours. Then the President stands and speaks for about two minutes: ten sentences. He never says slavery, or the South, or I. He says the war is a test of whether any nation "conceived in Liberty" can last, and that the dead will not have died in vain if the nation has a new birth of freedom.',
+    line: 'Ten sentences: the war is a test of whether any nation "conceived in Liberty" can last.',
     category: 'liberty',
     freedom: 78,
     magnitude: 3,
@@ -1215,6 +1340,7 @@ export const events: TimelineEvent[] = [
     title: 'Reconstruction Ends — Jim Crow Begins',
     blurb:
       'Federal troops withdraw and the South builds a legal caste system that will stand for nearly a century. A reminder that state power is the instrument of segregation — every Jim Crow law is a government regulation.',
+    line: 'The troops leave and the South builds a legal caste system. Every Jim Crow law is a government regulation.',
     category: 'tyranny',
     freedom: 55,
     magnitude: 2,
@@ -1229,6 +1355,7 @@ export const events: TimelineEvent[] = [
     title: 'Das Kapital',
     blurb:
       "Marx gives his revolution the prestige of a science. History, he says, is on Socialism's side — inevitable as gravity. Inevitability is a marvelous recruiting tool; it relieves believers of the burden of evidence.",
+    line: 'Marx gives his revolution the prestige of a science, which relieves believers of the burden of evidence.',
     category: 'collectivist',
     freedom: 25,
     magnitude: 2,
@@ -1243,6 +1370,7 @@ export const events: TimelineEvent[] = [
     title: 'The Paris Commune',
     blurb:
       'For two months, revolutionaries govern Paris on socialist lines before being drowned in blood. Marx canonizes it as the first proletarian government. The martyrdom myth proves more powerful than the experiment.',
+    line: 'Revolutionaries govern Paris for two months and are drowned in blood. The martyrdom myth outlives the experiment.',
     category: 'collectivist',
     freedom: 25,
     magnitude: 1,
@@ -1257,6 +1385,7 @@ export const events: TimelineEvent[] = [
     title: 'Bismarck Invents the Welfare State',
     blurb:
       "The first national social insurance, built not by a socialist but by an arch-monarchist, to steal the socialists' thunder while his Anti-Socialist Law shut their meetings and newspapers. The welfare state is born as a tool of state power. It never forgets its parentage.",
+    line: "The first national social insurance, built by an arch-monarchist to steal the socialists' thunder.",
     quote: {
       text: 'Whoever has a pension assured to him for his old age is much more contented and easier to manage than the man who has no such prospect.',
       who: 'Bismarck to Moritz Busch, January 21, 1881',
@@ -1277,6 +1406,7 @@ export const events: TimelineEvent[] = [
     title: 'Liberty Enlightening the World',
     blurb:
       "France gives America a copper giantess with a torch, and a broken chain at her feet. Six years later the immigration station on Ellis Island opens beside her, and through it come more than 12 million people, many with little more than a bag. For most of history the ordinary man's question was whether he could leave. Here, for millions, it was whether he could come in, and the answer was yes.",
+    line: 'For most of history the question was whether a man could leave. Here it was whether he could come in: yes.',
     category: 'liberty',
     freedom: 82,
     magnitude: 3,
@@ -1297,6 +1427,7 @@ export const events: TimelineEvent[] = [
     title: 'The Progressive Era',
     blurb:
       'American intellectuals return from German universities convinced the Constitution is obsolete and society should be managed by scientific experts. Wilson calls checks and balances "Newtonian" relics. The administrative state is conceived here: rule by experts, set apart from politics and out of the voters\' reach.',
+    line: "Rule by experts, set apart from politics and out of the voters' reach: the administrative state is conceived.",
     category: 'collectivist',
     freedom: 65,
     magnitude: 2,
@@ -1313,6 +1444,7 @@ export const events: TimelineEvent[] = [
     title: 'The 16th Amendment & the Federal Reserve',
     blurb:
       'In a single year: a permanent federal income tax (top rate 7%) and a central bank. The two engines of unlimited government — the power to take and the power to print — are installed. Critics saw it coming. Justice Stephen Field, against an earlier income tax in 1895: "The present assault upon capital is but the beginning." By 1918 the top rate was 77%. Federal spending per person, after inflation, will grow more than eightyfold.',
+    line: 'A permanent income tax and a central bank: the power to take and the power to print, installed in one year.',
     source:
       "Field, concurring in Pollock v. Farmers' Loan & Trust Co., 1895, quoted in Ekirch, Cato Journal, 1981. Top rates: Tax Policy Center. Spending: OMB Historical Tables and CBO, 1913 and 2025, per person after inflation.",
     category: 'collectivist',
@@ -1331,6 +1463,7 @@ export const events: TimelineEvent[] = [
     title: 'The First World War',
     blurb:
       'Industrial civilization turns its machinery on itself: 17 million dead. Every belligerent nationalizes, rations, conscripts, and censors. Governments discover what total mobilization makes possible — and file the lesson away.',
+    line: '17 million dead. Governments discover what total mobilization makes possible, and file the lesson away.',
     category: 'war',
     freedom: 25,
     magnitude: 3,
@@ -1345,6 +1478,7 @@ export const events: TimelineEvent[] = [
     title: 'The Bolshevik Revolution',
     blurb:
       'Marx\'s theory gets its country. Lenin seizes Russia, dissolves the elected assembly at bayonet-point, and builds the first totalitarian state: one party, one truth, secret police for everything else. "The dictatorship of the proletariat" turns out to be a dictatorship, full stop.',
+    line: 'Lenin seizes Russia and builds the first totalitarian state: one party, one truth, secret police for everything else.',
     category: 'collectivist',
     freedom: 3,
     magnitude: 3,
@@ -1360,6 +1494,7 @@ export const events: TimelineEvent[] = [
     title: "Mussolini's March on Rome",
     blurb:
       'A former socialist editor invents Fascism: Collectivism in national colours. "Everything within the State, nothing outside the State, nothing against the State" — his words. The quarrel with Communism is a family feud over which collective gets your life.',
+    line: 'A former socialist editor invents Fascism: Collectivism in national colours.',
     category: 'collectivist',
     freedom: 8,
     magnitude: 2,
@@ -1375,6 +1510,7 @@ export const events: TimelineEvent[] = [
     title: 'The New Deal',
     blurb:
       "FDR answers the Depression with alphabet agencies, Social Security and the NLRB. The Supreme Court strikes down the first wave; after he threatens to pack it, the Court upholds the rest. Much of it is popular, and much of it is still here. The federal government's share of American life roughly doubles and never returns.",
+    line: "The federal government's share of American life roughly doubles, and never returns.",
     category: 'collectivist',
     freedom: 55,
     magnitude: 3,
@@ -1389,6 +1525,7 @@ export const events: TimelineEvent[] = [
     title: 'The Holodomor',
     blurb:
       "Stalin collectivizes agriculture; Ukraine's harvest is confiscated at gunpoint. Roughly four million starve in Europe's breadbasket. Western intellectuals visiting on guided tours report that the future works.",
+    line: "Stalin's men confiscate Ukraine's harvest at gunpoint, and roughly four million starve in Europe's breadbasket.",
     category: 'collectivist',
     freedom: 2,
     magnitude: 3,
@@ -1403,6 +1540,7 @@ export const events: TimelineEvent[] = [
     title: 'Hitler Takes Power',
     blurb:
       "National Socialism: race replaces class as the sacred collective, but the machinery is familiar — one party, one leader, the individual as raw material for the state's great project. Within months: censorship, camps, and the Führerprinzip.",
+    line: 'Race replaces class as the sacred collective, but the machinery is familiar: one party, one leader.',
     category: 'collectivist',
     freedom: 2,
     magnitude: 3,
@@ -1418,6 +1556,7 @@ export const events: TimelineEvent[] = [
     title: "Stalin's Great Terror",
     blurb:
       'The revolution eats its own: show trials, quotas for executions, a knock at the door at 3 a.m. Roughly 750,000 shot in two years. Terror is not the system malfunctioning; it is the system.',
+    line: 'Show trials, quotas for executions, a knock at the door at 3 a.m.: roughly 750,000 shot in two years.',
     category: 'collectivist',
     freedom: 1,
     magnitude: 2,
@@ -1433,6 +1572,7 @@ export const events: TimelineEvent[] = [
     title: 'The Second World War & the Holocaust',
     blurb:
       'Germany, Italy and Japan plunge the world into a war that kills 70–85 million people. In its heart, the Holocaust: six million Jews murdered with industrial method. This is where "the individual exists for the collective" arrives, when driven to its terminus.',
+    line: '70 to 85 million dead, and at its heart six million Jews murdered with industrial method.',
     category: 'war',
     freedom: 5,
     magnitude: 3,
@@ -1447,6 +1587,7 @@ export const events: TimelineEvent[] = [
     title: 'Hayek — The Road to Serfdom',
     blurb:
       'Writing amid the rubble, Hayek argues that central planning, however benevolent its intent, concentrates power that tyranny will eventually inherit. Polite society finds this rude. Events keep finding it accurate.',
+    line: 'Central planning, however benevolent its intent, concentrates power that tyranny will eventually inherit.',
     category: 'idea',
     freedom: 60,
     magnitude: 2,
@@ -1462,6 +1603,7 @@ export const events: TimelineEvent[] = [
     title: 'Mao Wins China',
     blurb:
       'A quarter of humanity comes under communist rule. Landlords are liquidated by the million in the first years — a warm-up, as it turns out, for what central planning has in store.',
+    line: 'A quarter of humanity comes under communist rule, and landlords are liquidated by the million.',
     category: 'collectivist',
     freedom: 2,
     magnitude: 3,
@@ -1477,6 +1619,7 @@ export const events: TimelineEvent[] = [
     title: "India's Ten-Year Quotas",
     blurb:
       'India\'s new constitution reserves seats in Parliament for its lowest castes and tribes, victims of real and ancient discrimination, and sets an end date: ten years. Ten years later the date is pushed back ten more. Click. And again, to 1980, 1990, 2000, 2010, 2020 and now 2030. Quotas in jobs and colleges, which never had an end date, spread from the first groups to the "Other Backward Classes" in 1990 and the poorer families of everyone else in 2019. Thomas Sowell found the same in country after country: preferences sold as temporary become permanent, and grow.',
+    line: 'Seats reserved for ten years, then extended every ten years since. Preferences sold as temporary become permanent.',
     category: 'collectivist',
     freedom: 50,
     magnitude: 2,
@@ -1493,6 +1636,7 @@ export const events: TimelineEvent[] = [
     title: 'China Takes Tibet',
     blurb:
       "In October 1950 the People's Liberation Army crosses into Tibet. The next spring Tibet's envoys in Beijing sign an agreement for the \"peaceful liberation\" of their country, without their government's leave. In 1959 Lhasa rises; the rising is crushed, and the Dalai Lama flees to India. By the end of the Cultural Revolution most of Tibet's monasteries lie in ruins. Today, UN experts say, about a million Tibetan children live in state boarding schools, taught in Chinese, far from their families. No court in Beijing has put this conquest on trial.",
+    line: 'China takes Tibet. Today, UN experts say, about a million Tibetan children live in state boarding schools.',
     category: 'collectivist',
     freedom: 5,
     magnitude: 2,
@@ -1509,6 +1653,7 @@ export const events: TimelineEvent[] = [
     title: 'Korea: One People, Two Roads',
     blurb:
       'The Korean War ends where it began, near the 38th parallel. One people, one language, one peninsula, cut in two. The North gets Communism, and one family rules it to this day. The South gets dictators first, then markets, then, from 1987, the vote. Today the average South Korean earns about 28 times what the average North Korean does, and from space at night the difference is plain to see: the South blazes, and the North is dark but for its capital.',
+    line: 'One people, two roads: the South earns about 28 times what the North does, and from space the North is dark.',
     category: 'collectivist',
     freedom: 10,
     magnitude: 3,
@@ -1525,6 +1670,7 @@ export const events: TimelineEvent[] = [
     title: 'The Great Leap Forward',
     blurb:
       'Mao commands China to industrialize by willpower. Peasants melt their tools in backyard furnaces while officials report fictional harvests upward. Between 30 and 45 million starve — the deadliest famine in human history, made entirely of policy.',
+    line: 'Between 30 and 45 million starve: the deadliest famine in human history, made entirely of policy.',
     category: 'collectivist',
     freedom: 1,
     magnitude: 3,
@@ -1539,6 +1685,7 @@ export const events: TimelineEvent[] = [
     title: 'The Frankfurt School Comes to America',
     blurb:
       'Marxist theorists fleeing Hitler set up at Columbia and, since the workers will not revolt, turn to culture. Click. A generation later Marcuse is the New Left\'s philosopher, calling for "intolerance against movements from the Right." The campuses erupt, and many students stay on as professors. Click. Rudi Dutschke calls it "the long march through the institutions." Marcuse agrees, in print. That is the ratchet.',
+    line: 'Marxists fleeing Hitler turn from the workers to the culture, and their students stay on as professors.',
     category: 'collectivist',
     freedom: 65,
     magnitude: 3,
@@ -1556,6 +1703,7 @@ export const events: TimelineEvent[] = [
     title: 'The Civil Rights Act & Voting Rights Act',
     blurb:
       'Jim Crow is dismantled; equality before the law is finally extended to all Americans. The classical-liberal promise of 1776 — judged by character, not category — reaches its fullest legal expression. Hold that definition of equality in mind; it is about to change.',
+    line: 'Jim Crow is dismantled: equality before the law, judged by character, not category.',
     category: 'liberty',
     freedom: 85,
     magnitude: 3,
@@ -1570,6 +1718,7 @@ export const events: TimelineEvent[] = [
     title: "LBJ's Great Society",
     blurb:
       'Medicare, Medicaid, food stamps, HUD: the largest expansion of the state since the New Deal. Johnson promised not merely to relieve poverty but "to cure it and, above all, to prevent it." It was already being cured. Between 1940 and 1960, with almost no federal programs, the share of Black families in poverty fell from 87% to 47%: work and growth were doing it. After 1964 the fall went on, but no faster, and some $22 trillion later the checks relieve want without ending it. Aid that is taken back as earnings rise makes work and marriage barely pay. When the 1996 reform tied welfare to work, employment among never-married mothers rose from 44% to 66% in seven years. Sixty years on, all four are still here.',
+    line: 'The largest expansion of the state since the New Deal. Poverty was already falling; the checks relieve want without ending it.',
     category: 'collectivist',
     freedom: 55,
     magnitude: 3,
@@ -1586,6 +1735,7 @@ export const events: TimelineEvent[] = [
     title: 'The Cultural Revolution',
     blurb:
       'Mao unleashes student Red Guards to destroy the "Four Olds." Teachers are beaten by their pupils, ancient temples smashed, children denounce parents. A decade-long demonstration of what politics looks like when it becomes a religion of the young.',
+    line: 'Pupils beat their teachers, temples are smashed, children denounce their parents: politics as a religion of the young.',
     category: 'collectivist',
     freedom: 1,
     magnitude: 2,
@@ -1600,6 +1750,7 @@ export const events: TimelineEvent[] = [
     title: 'The Regulatory Explosion',
     blurb:
       'EPA, OSHA, CPSC, and dozens more — agencies that write, enforce, and judge their own rules, run by officials no one elected. The Federal Register swells from 20,000 to 80,000+ pages a year. Congress legislates less; the bureaucracy governs more.',
+    line: 'Agencies that write, enforce and judge their own rules, run by officials no one elected.',
     category: 'collectivist',
     freedom: 58,
     magnitude: 2,
@@ -1614,6 +1765,7 @@ export const events: TimelineEvent[] = [
     title: 'Nixon Closes the Gold Window',
     blurb:
       'The dollar\'s last link to gold is severed — "temporarily," Nixon says. One more restraint on government spending is gone; deficits become a permanent lifestyle. From this quiet Sunday announcement on, every debt figure on this timeline is counted in dollars tied to nothing at all.',
+    line: 'The dollar\'s last link to gold is severed, "temporarily". Deficits become a permanent lifestyle.',
     category: 'collectivist',
     freedom: 58,
     magnitude: 2,
@@ -1628,6 +1780,7 @@ export const events: TimelineEvent[] = [
     title: 'The Khmer Rouge — Year Zero',
     blurb:
       "Paris-educated Marxists empty Cambodia's cities overnight to build agrarian Communism from scratch. Roughly a quarter of the population is worked, starved, or beaten to death. Wearing glasses is evidence of bourgeois tendencies. The purest experiment, and the fastest to mass graves.",
+    line: "Marxists empty Cambodia's cities, and roughly a quarter of the population is worked, starved or beaten to death.",
     category: 'collectivist',
     freedom: 0,
     magnitude: 3,
@@ -1642,6 +1795,7 @@ export const events: TimelineEvent[] = [
     title: 'America Puts Its Own Conquest on Trial',
     blurb:
       'In 1868 a treaty promised the Lakota the Black Hills, which they had themselves won from other nations in the late 1700s. Gold was found, and in 1877 Congress took the hills. In 1980 the Supreme Court ruled the taking unlawful and ordered it paid for, with a century of interest, quoting a lower court: "A more ripe and rank case of dishonorable dealings will never, in all probability, be found in our history, which is not, taken as a whole, the disgrace it now pleases some persons to believe." The Sioux refused the money; they want the hills, and the fund now tops a billion dollars. Every people on the Plains had taken land by force. Only one ever judged itself for it.',
+    line: 'The Supreme Court rules the taking of the Black Hills unlawful. Every people on the Plains took land by force; only one judged itself.',
     category: 'liberty',
     freedom: 80,
     magnitude: 2,
@@ -1658,6 +1812,7 @@ export const events: TimelineEvent[] = [
     title: 'The Berlin Wall Falls',
     blurb:
       'The wall built to keep citizens in — the detail that says everything — is torn apart by the citizens themselves. Across Eastern Europe, Communism collapses not to invasion but to exhaustion. The experiment ran seventy years; the results are in.',
+    line: 'The wall built to keep citizens in is torn apart by the citizens themselves.',
     category: 'liberty',
     freedom: 80,
     magnitude: 3,
@@ -1672,6 +1827,7 @@ export const events: TimelineEvent[] = [
     title: 'The Soviet Union Dissolves',
     blurb:
       "The red flag comes down over the Kremlin. Communism's dead across the century: tens of millions, near 100 million by the count in The Black Book of Communism. The ideology, however, is not buried with them — it has already changed clothes.",
+    line: 'The red flag comes down over tens of millions of dead. The ideology has already changed clothes.',
     category: 'liberty',
     freedom: 75,
     magnitude: 3,
@@ -1688,6 +1844,7 @@ export const events: TimelineEvent[] = [
     title: '"The End of History"',
     blurb:
       "Fukuyama declares liberal Democracy the final form of government; the argument is over. The West relaxes, stops teaching its own story, and assumes the inheritance maintains itself. Inheritances don't.",
+    line: "The West declares the argument over and stops teaching its own story. Inheritances don't maintain themselves.",
     category: 'idea',
     freedom: 78,
     magnitude: 2,
@@ -1702,6 +1859,7 @@ export const events: TimelineEvent[] = [
     title: '9/11 & the Surveillance State',
     blurb:
       'Nineteen hijackers murder nearly 3,000 people; the response builds a permanent security apparatus — the Patriot Act, DHS, and mass surveillance later confirmed by Snowden. Emergency powers, as ever, outlive the emergency.',
+    line: 'Nearly 3,000 murdered, and a permanent security apparatus built. Emergency powers outlive the emergency.',
     category: 'tyranny',
     freedom: 60,
     magnitude: 2,
@@ -1716,6 +1874,7 @@ export const events: TimelineEvent[] = [
     title: 'The Financial Crisis & the Bailouts',
     blurb:
       'Wall Street\'s losses are socialized at taxpayer expense; the Fed conjures trillions and calls it "quantitative easing." Profits private, losses public — a hybrid that manages to discredit Capitalism while practicing something else entirely.',
+    line: 'Profits private, losses public: the Fed conjures trillions and calls it quantitative easing.',
     category: 'collectivist',
     freedom: 58,
     magnitude: 2,
@@ -1730,6 +1889,7 @@ export const events: TimelineEvent[] = [
     title: 'The Affordable Care Act',
     blurb:
       'The federal government takes charge of the rules for one-sixth of the economy, complete with an individual mandate to purchase a product. Upheld as a "tax" it was sworn not to be. Another ratchet-click: programs go in; they do not come out.',
+    line: 'The federal government takes charge of the rules for a sixth of the economy. Programs go in; they do not come out.',
     category: 'collectivist',
     freedom: 55,
     magnitude: 2,
@@ -1744,6 +1904,7 @@ export const events: TimelineEvent[] = [
     title: 'Equality Becomes "Equity"',
     blurb:
       'Two letters dropped, and a continent of meaning. Equality meant the same rules for all; equity means engineered outcomes by group — which requires an engineer, with power, forever. DEI bureaucracies and ESG scores spread through institutions that answer to no voter. By the 2020s the long march through the institutions had an office, a budget and a training day in many of them.',
+    line: 'Equality meant the same rules for all; equity means engineered outcomes by group, which needs an engineer, forever.',
     category: 'collectivist',
     freedom: 50,
     magnitude: 3,
@@ -1758,6 +1919,7 @@ export const events: TimelineEvent[] = [
     title: 'What About Denmark, Indeed?',
     blurb:
       'Asked about American praise for Nordic "socialism," Denmark\'s prime minister answers at Harvard: "Denmark is far from a socialist planned economy. Denmark is a market economy." True: Danes are free to speak, vote and trade. But the state takes some 45% of everything they produce and decides how to spend it, a market economy with someone else holding the wallet. Even counting free public services as income, Americans keep $51,147 a year each after tax; Danes keep $33,774. Sweden went further. By 1976 taxes took 102% of Astrid Lindgren\'s last kronor, and Sweden, fourth-richest in the OECD in the 1970s, fell to eleventh by 1993, then cut taxes and spending. "We have been socialists and we\'ve been successful," says the Swedish historian Johan Norberg, "but never at the same time."',
+    line: 'A market economy with someone else holding the wallet: the state takes some 45% of everything Danes produce.',
     category: 'idea',
     freedom: 70,
     magnitude: 2,
@@ -1774,6 +1936,7 @@ export const events: TimelineEvent[] = [
     title: 'COVID: The Emergency State',
     blurb:
       'Businesses ordered shut, churches closed, dissent moderated off the platforms — and $5 trillion in spending conjured in two years, about the inflation-adjusted cost of World War II. It showed how much liberty can be set aside by order in a crisis: most of it. Much of it came back only when the Supreme Court said so, on church services, on evictions, and on a vaccine mandate for 84 million workers.',
+    line: 'Businesses shut, churches closed, $5 trillion spent: how much liberty can be set aside by order in a crisis? Most of it.',
     category: 'collectivist',
     freedom: 45,
     magnitude: 3,
@@ -1790,6 +1953,7 @@ export const events: TimelineEvent[] = [
     title: 'The Present: {Debt} and Counting',
     blurb:
       'The federal debt is now more than {debt}, and interest on it costs more than the military. Even in a year of cutting, the Federal Register ran past 60,000 pages. The word "liberal" now denotes the ideology of state expansion — a perfect inversion of its meaning. The spine of this timeline was red for 5,000 years and blue for a moment. Which way it turns next is not written anywhere. It is chosen.',
+    line: 'The spine of this timeline was red for 5,000 years and blue for a moment. Which way it turns next is chosen.',
     category: 'collectivist',
     freedom: 48,
     magnitude: 3,
@@ -1807,6 +1971,7 @@ export const events: TimelineEvent[] = [
     title: 'The Oldest Law Code Already Has Slaves in It',
     blurb:
       "The Code of Ur-Nammu is the earliest set of laws to survive anywhere. It does not introduce slavery. It assumes it — setting the reward for returning a runaway and the fine for injuring another man's slave. Before history can be read, people are already property.",
+    line: 'The oldest law code to survive does not introduce slavery. It assumes it.',
     category: 'tyranny',
     freedom: 4,
     magnitude: 2,
@@ -1822,6 +1987,7 @@ export const events: TimelineEvent[] = [
     title: 'Sparta and the Helots',
     blurb:
       'Sparta conquers its neighbours in Messenia and turns an entire people into helots — serfs owned by the state, bound to the land, far outnumbering the citizens they feed. Each year Sparta formally declares war on them, so that killing one is no crime. The "free" Greek city rests on this.',
+    line: 'Sparta turns a whole conquered people into serfs owned by the state. The "free" Greek city rests on this.',
     category: 'tyranny',
     freedom: 6,
     magnitude: 2,
@@ -1837,6 +2003,7 @@ export const events: TimelineEvent[] = [
     title: 'Spartacus',
     blurb:
       'A gladiator leads tens of thousands of escaped slaves against Rome and beats legion after legion for two years. When the revolt is finally crushed, some six thousand survivors are crucified along the Appian Way, from Capua to Rome. By this time perhaps a third of Italy is enslaved.',
+    line: 'Escaped slaves beat legion after legion; six thousand survivors are crucified along the Appian Way.',
     category: 'war',
     freedom: 8,
     magnitude: 2,
@@ -1853,6 +2020,7 @@ export const events: TimelineEvent[] = [
     title: 'Domesday: A Kingdom Counted',
     blurb:
       "William the Conqueror has every manor in England surveyed, to know exactly what he owns. The book records about one person in ten as a slave outright. Most of the rest are villeins and cottars: not sold at market, but bound to a lord's land and owing him their labour. The free are a minority.",
+    line: "William counts England: about one in ten a slave, most of the rest bound to a lord's land.",
     category: 'tyranny',
     freedom: 12,
     magnitude: 2,
@@ -1869,6 +2037,7 @@ export const events: TimelineEvent[] = [
     title: 'The Barbary Corsairs',
     blurb:
       "From Algiers, Tunis and Tripoli, corsairs raid the coasts of Italy, Spain, France, England, Ireland — even Iceland — carrying off whole villages. The men are chained to the oars of galleys; the rest are sold in the markets of North Africa. Slavery has never been one people's burden or one people's crime. It was everyone's, everywhere.",
+    line: "North African corsairs carry off whole villages, from Italy to Iceland. Slavery was never one people's crime.",
     category: 'tyranny',
     freedom: 10,
     magnitude: 2,
@@ -1885,6 +2054,7 @@ export const events: TimelineEvent[] = [
     title: 'Russia Frees Its Serfs',
     blurb:
       'Tsar Alexander II emancipates some 23 million privately held serfs — people who until this year could be bought, sold, flogged and mortgaged along with the land. It comes the same year America goes to war over its own bondage. The oldest institution on Earth is dying inside a single lifetime.',
+    line: 'The Tsar frees some 23 million serfs who could be bought, sold, flogged and mortgaged with the land.',
     category: 'liberty',
     freedom: 30,
     magnitude: 2,
@@ -1900,6 +2070,7 @@ export const events: TimelineEvent[] = [
     title: 'Slavery Is Not Over',
     blurb:
       'Some 50 million people are held in what the UN labour agency counts as modern slavery: forced labour and forced marriage. The highest rates are in North Korea, where the state itself is the master, then Eritrea and Mauritania. The oldest institution on Earth has never yet ended everywhere at once.',
+    line: 'Some 50 million people are still held in modern slavery. The highest rate is in North Korea, where the state is the master.',
     category: 'tyranny',
     freedom: 15,
     magnitude: 2,
@@ -1918,6 +2089,7 @@ export const events: TimelineEvent[] = [
     title: 'Canossa: The King in the Snow',
     blurb:
       'Pope Gregory VII forbids kings to appoint bishops. Henry IV, king of Germany and emperor-to-be, calls him "not pope but false monk" and orders him down. Gregory excommunicates him, and Henry\'s princes start to desert him. So in January 1077 the king stands before the gate of Canossa, barefoot and in wool, for three days, until the pope lifts the ban. Neither man was fighting for anyone\'s freedom. Each wanted to be supreme. But the fight left Europe with two powers, each checking the other, and freedom grew in the gap between them.',
+    line: "A king begs a pope's pardon barefoot in the snow. Freedom will grow in the gap between their two powers.",
     category: 'liberty',
     freedom: 18,
     magnitude: 2,
@@ -1938,6 +2110,7 @@ export const events: TimelineEvent[] = [
     title: 'The First Crusade',
     blurb:
       'At Clermont, Pope Urban II calls the knights of Europe to retake Jerusalem; four years later they storm its walls. Whatever one makes of the cause, notice the machinery. A pope can raise armies across a continent, and kings must reckon with him. In the West, power has two heads — crown and altar — and neither ever quite swallows the other. In that gap, liberty will one day find room.',
+    line: 'A pope raises armies across a continent. In the West power has two heads, and neither swallows the other.',
     category: 'war',
     freedom: 12,
     magnitude: 3,
@@ -1955,6 +2128,7 @@ export const events: TimelineEvent[] = [
     title: "Watt's Steam Engine",
     blurb:
       'A Scottish instrument-maker and a Birmingham manufacturer go into business selling power. No ministry commissions it; no guild permits it. Boulton and Watt simply build engines and sell them to anyone who will pay — "I sell here, sir, what all the world desires to have: power." For the first time in history, muscle is no longer the limit of what a free man can produce.',
+    line: 'No ministry commissions it and no guild permits it: two partners simply sell power to anyone who will pay.',
     category: 'idea',
     freedom: 62,
     magnitude: 3,
@@ -1970,6 +2144,7 @@ export const events: TimelineEvent[] = [
     title: 'Cádiz and the Word "Liberal"',
     blurb:
       'With Napoleon\'s armies across Spain, a parliament meets in the besieged port of Cádiz and writes a constitution: sovereignty belongs to the nation, powers are divided, the press is free. It is here that "liberal" first becomes the name of a political side. Two years later the king tears it up.',
+    line: 'In besieged Cádiz a parliament writes a free constitution, and "liberal" first becomes the name of a political side.',
     category: 'liberty',
     freedom: 55,
     magnitude: 2,
@@ -1984,6 +2159,7 @@ export const events: TimelineEvent[] = [
     title: 'The Railway Age',
     blurb:
       "Stephenson's Rocket wins the Rainhill trials at thirty miles an hour, and a year later the Liverpool and Manchester line opens: the first railway to carry passengers and freight between cities by steam alone. It is built with private money, by private companies, in a country that lets them. Within a generation the common man can cross a continent for a week's wages.",
+    line: "Built with private money, by private companies: within a generation the common man can cross a continent for a week's wages.",
     category: 'civilization',
     freedom: 64,
     magnitude: 3,
@@ -1998,6 +2174,7 @@ export const events: TimelineEvent[] = [
     title: 'Cottonopolis — The Factory City',
     blurb:
       "Manchester: a forest of chimneys where there had been a market town. The mills are harsh, the hours long, the air black — and the people keep coming, because what they are leaving was worse. Over the century the real wages of English workers roughly double. The serf's grandson owns a clock, a change of clothes, and a newspaper he can read.",
+    line: 'The mills are harsh and the air is black, and people keep coming, because what they left was worse.',
     category: 'civilization',
     freedom: 60,
     magnitude: 2,
@@ -2016,6 +2193,7 @@ export const events: TimelineEvent[] = [
     title: 'Manifest Destiny',
     blurb:
       "A New York editor gives a name to what Americans are already doing: spreading across a continent, not as an emperor's army but family by family, wagon by wagon. No king grants the land and no lord waits at the end of the trail. For the common man of Europe it is something new under the sun — a place to go where nobody owns you. Not yet for everyone: that same year Texas joins the Union as a slave state.",
+    line: 'Family by family, wagon by wagon: for the common man of Europe, a place to go where nobody owns you.',
     category: 'civilization',
     freedom: 72,
     magnitude: 3,
@@ -2032,6 +2210,7 @@ export const events: TimelineEvent[] = [
     title: 'The Gold Rush',
     blurb:
       "Gold at Sutter's Mill. Some three hundred thousand people — farmhands, clerks, sailors, immigrants from every Monarchy on Earth — drop everything and go. No one assigns them a claim; they stake their own. Most never strike it rich. They build California anyway.",
+    line: 'Three hundred thousand people drop everything and go. No one assigns them a claim; they stake their own.',
     category: 'civilization',
     freedom: 74,
     magnitude: 2,
@@ -2046,6 +2225,7 @@ export const events: TimelineEvent[] = [
     title: '"Go West, Young Man" — The Homestead Act',
     blurb:
       "One hundred and sixty acres to any citizen who will live on the land and farm it for five years. Over the next decades some 1.6 million families take the offer — a tenth of all the land in the United States, handed not to nobles or companies but to whoever would work it. The serf's dream, written into law.",
+    line: "160 acres to any citizen who will farm them for five years. The serf's dream, written into law.",
     category: 'liberty',
     freedom: 78,
     magnitude: 2,
@@ -2062,6 +2242,7 @@ export const events: TimelineEvent[] = [
     title: 'The Price of the Frontier',
     blurb:
       'The land was not empty. From the Indian Removal Act and the Trail of Tears to the last free bands on the plains, the tribes are pushed off it — by treaty, by fraud, and by the army. In 1877 Chief Joseph leads the Nez Perce on a fighting retreat of more than a thousand miles and is stopped forty miles short of Canada. "From where the sun now stands, I will fight no more forever," he is recorded as saying. The Republic\'s promise did not yet reach everyone inside its borders.',
+    line: 'The land was not empty. The tribes are pushed off it, by treaty, by fraud and by the army.',
     category: 'war',
     freedom: 40,
     magnitude: 2,

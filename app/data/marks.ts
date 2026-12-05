@@ -1176,6 +1176,61 @@ export const marks: Record<string, Mark> = {
       },
     ],
   },
+  burke: {
+    kind: 'torch',
+    title: 'Spark: Burke, 1790',
+    rows: [
+      {
+        label: 'Before',
+        text: [
+          "The Revolution in France set out to build liberty from first principles, the Rights of Man, on ground cleared of everything old: the Church's lands taken, the nobility abolished, the old provinces redrawn as departments.",
+        ],
+      },
+      {
+        label: 'The spark',
+        text: [
+          'Liberty is not invented; it is inherited. England, Burke wrote, had always claimed its liberties "as an entailed inheritance derived to us from our forefathers, and to be transmitted to our posterity."',
+          'Society is "a partnership not only between those who are living, but between those who are living, those who are dead, and those who are to be born."',
+        ],
+      },
+      {
+        label: 'What it lit',
+        text: [
+          'He had sided with the Americans, and in 1791 he said why that was no contradiction: he "considered the Americans as standing at that time, and in that controversy, in the same relation to England as England did to King James the Second in 1688."',
+          'Hayek, in 1960: in America "the defender of the American tradition was a liberal in the European sense," and "it is still possible to defend individual liberty by defending long-established institutions."',
+        ],
+      },
+      {
+        label: 'The other side',
+        text: [
+          'Burke defended throne and altar too: the French queen, the nobility, an established church. Paine answered him in 1791: "He pities the plumage, but forgets the dying bird." On the Continent conservatism kept that shape, and in Germany it built the welfare state to guard the crown.',
+          'Hayek drew the line: "even Edmund Burke remained an Old Whig to the end and would have shuddered at the thought of being regarded as a Tory." Hayek called himself "an unrepentant Old Whig."',
+        ],
+      },
+    ],
+    sources: [
+      {
+        name: 'Burke, Reflections on the Revolution in France (Works, vol. 3)',
+        url: 'https://www.gutenberg.org/ebooks/15679',
+      },
+      {
+        name: 'Burke, An Appeal from the New to the Old Whigs (Works, vol. 4)',
+        url: 'https://www.gutenberg.org/ebooks/15700',
+      },
+      {
+        name: 'Burke, Speech on Conciliation with America, 1775',
+        url: 'https://www.gutenberg.org/ebooks/5655',
+      },
+      {
+        name: 'Paine, Rights of Man, 1791',
+        url: 'https://www.gutenberg.org/ebooks/3742',
+      },
+      {
+        name: 'Hayek, "Why I Am Not a Conservative," 1960',
+        url: 'https://fee.org/resources/why-i-am-not-a-conservative/',
+      },
+    ],
+  },
   'abolition-britain': {
     kind: 'torch',
     title: 'Spark: Britain abolishes slavery, 1807 and 1833',

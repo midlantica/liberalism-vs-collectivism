@@ -4,6 +4,7 @@
   import { images } from '~/data/images'
   import { foundingTexts } from '~/data/founding'
   import { marks } from '~/data/marks'
+  import { galleries } from '~/data/galleries'
   import { typo } from '~/utils/typo'
 
   const props = defineProps<{
@@ -39,6 +40,17 @@
     }
   })
 
+  /**
+   * A card that earns more than one picture (data/galleries.ts): its cover
+   * prints lie overlapped where the plate would hang, and open a walk through
+   * them all.
+   */
+  const gallery = computed(() => galleries[props.event.id])
+  const { openTour } = useTour()
+  function tour() {
+    openTour(props.event.id, title.value)
+  }
+
   // the founding text this card can open whole, if it is one of them
   const founding = computed(() =>
     props.event.founding
@@ -63,6 +75,19 @@
   const { openVoice } = useVoice()
   function hear() {
     if (voice.value) openVoice(voice.value.face, voice.value.side)
+  }
+
+  /* a card with a `line` says that one sentence, and opens to the rest
+     (quote, blurb, sources) with a tap. The rest is in the page all along,
+     only hidden, so search engines and find-in-page still reach it. */
+  const line = computed(() => props.event.line && copy(props.event.line))
+  const open = ref(false)
+  const short = computed(() => !!line.value && !open.value)
+  /** a tap on a closed card opens it; only "Less" closes it again, so
+      selecting its words never does */
+  function onCard(e: MouseEvent) {
+    if (!short.value || (e.target as HTMLElement).closest('a, button')) return
+    open.value = true
   }
 
   const dotColor = computed(() => freedomColor(props.event.freedom))
@@ -108,7 +133,11 @@
       `side-${side}`,
       `cat-${event.category}`,
       lane ? `lane-${lane}` : '',
-      { dimmed, visible: revealed, 'has-plate': picture && !lane },
+      {
+        dimmed,
+        visible: revealed,
+        'has-plate': (picture || gallery) && !lane,
+      },
     ]"
   >
     <!-- red blob splat for collectivist events -->
@@ -137,8 +166,12 @@
         boxShadow: `0 0 6px ${freedomColor(event.freedom, 0.5)}`,
       }"
     />
+    <!-- the pictures, across the road from the card -->
+    <figure v-if="gallery && !lane" class="plate plate-stack">
+      <GalleryStack :gallery="gallery" :title="title" @open="tour" />
+    </figure>
     <!-- the picture, across the road from the card -->
-    <figure v-if="picture && !lane" class="plate">
+    <figure v-else-if="picture && !lane" class="plate">
       <component
         :is="voice ? 'button' : 'div'"
         class="frame"
@@ -165,7 +198,7 @@
       </component>
     </figure>
     <!-- card -->
-    <article class="card">
+    <article class="card" :class="{ openable: !!line, short }" @click="onCard">
       <CardMark v-if="mark" :mark="mark" :corner="side" />
       <header class="card-head">
         <span class="icon" aria-hidden="true">{{ event.icon }}</span>
@@ -210,14 +243,35 @@
           >{{ voiceLabel }}</span
         >
       </component>
-      <blockquote v-if="event.quote" class="pull">
-        <p>"{{ event.quote.text }}"</p>
-        <cite>{{ event.quote.who }}</cite>
-      </blockquote>
-      <p class="blurb">{{ typo(blurb) }}</p>
-      <!-- the notes themselves live on the Sources page; a new tab keeps the
-           reader's place on this long road -->
-      <p v-if="event.source || founding" class="card-links">
+      <div v-if="gallery" class="card-pic card-stack">
+        <GalleryStack :gallery="gallery" :title="title" @open="tour" />
+      </div>
+      <p v-if="line" v-show="short" class="line">{{ line }}</p>
+      <!-- closed, the rest is hidden "until found": find-in-page still
+           searches it, and a match opens the card -->
+      <div
+        :id="`full-${event.id}`"
+        :hidden="short ? 'until-found' : undefined"
+        @beforematch="open = true"
+      >
+        <blockquote v-if="event.quote" class="pull">
+          <p>"{{ event.quote.text }}"</p>
+          <cite>{{ event.quote.who }}</cite>
+        </blockquote>
+        <p class="blurb">{{ typo(blurb) }}</p>
+      </div>
+      <!-- a founding text opens from a closed card too: it is a door, not
+           more to read. The notes live on the Sources page; a new tab keeps
+           the reader's place on this long road. -->
+      <p v-if="line || event.source || founding || gallery" class="card-links">
+        <button
+          v-if="gallery"
+          type="button"
+          class="sources-link read-link tour-link"
+          @click="tour"
+        >
+          {{ gallery.slides.length }} pictures
+        </button>
         <a
           v-if="founding"
           class="sources-link read-link"
@@ -227,12 +281,23 @@
         >
         <a
           v-if="event.source"
+          v-show="!short"
           class="sources-link"
           :href="`/sources#card-${event.id}`"
           target="_blank"
           rel="noopener"
           >Sources</a
         >
+        <button
+          v-if="line"
+          type="button"
+          class="more"
+          :aria-expanded="open"
+          :aria-controls="`full-${event.id}`"
+          @click="open = !open"
+        >
+          {{ open ? 'Less' : 'More' }}
+        </button>
       </p>
     </article>
   </div>
@@ -616,6 +681,38 @@
     text-wrap: pretty;
   }
 
+  /* the one line, and the way to the rest */
+  .openable {
+    cursor: pointer;
+  }
+  .line {
+    margin: 0.6rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--era-text);
+    text-wrap: pretty;
+  }
+  .more {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--era-accent);
+    cursor: pointer;
+  }
+  .more::after {
+    content: ' +';
+  }
+  .more[aria-expanded='true']::after {
+    content: ' \2212';
+  }
+
   /* the words that make a card a headline (straight quotes: the face draws
      curly ones like accents) */
   .pull {
@@ -647,6 +744,7 @@
   .card-links {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     gap: 0 1.2rem;
     margin: 0.5rem 0 0;
   }
@@ -669,6 +767,21 @@
   /* the founding text itself leads, in the era's own colour */
   .read-link {
     color: var(--era-accent);
+  }
+  button.tour-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  /* a gallery's prints in the card, on a phone */
+  .card-stack {
+    max-width: 21rem;
+    margin: 0.8rem auto 0.3rem;
+  }
+  /* the stack is squarer than a picture: let it sit a little higher */
+  .plate-stack {
+    top: clamp(0.6rem, 1.5vh, 1.4rem);
   }
 
   /* reveal animation */
