@@ -67,7 +67,7 @@
     margin: 0 0 0.7rem;
     text-align: center;
     font-family: var(--font-ui);
-    font-size: 0.72rem;
+    font-size: 0.86rem;
     font-weight: 700;
     letter-spacing: 0.32em;
     text-transform: uppercase;
